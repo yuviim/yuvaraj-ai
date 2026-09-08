@@ -46,6 +46,16 @@ const independentProjects: IndependentProject[] = [
     accent: "#B45F00",
     accentBg: "#FFF7EC",
   },
+  {
+    slug: "/convoy",
+    eyebrow: "Local-First Data Federation",
+    title: "Convoy",
+    description:
+      "A fleet re-optimization demo running entirely on local, no-cloud Exasol Personal \u2014 live MongoDB vehicle federation via Virtual Schema, an in-database re-optimization UDF, and an XGBoost demand model.",
+    chips: ["Exasol Personal", "MongoDB Federation", "In-DB UDF", "XGBoost"],
+    accent: "#0B7A54",
+    accentBg: "#EAFBF3",
+  },
 ];
 
 function ProjectCard({ project }: { project: IndependentProject }) {
