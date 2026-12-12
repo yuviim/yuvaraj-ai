@@ -4,14 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && prisma db push --skip-generate && next build",
+    "build": "prisma generate && next build",
     "start": "next start",
     "lint": "next lint",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "db:push": "prisma db push"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
     "@prisma/client": "^5.7.0",
-    "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^0.23.0",
     "axios": "^1.6.0",
     "next": "^14.0.0",

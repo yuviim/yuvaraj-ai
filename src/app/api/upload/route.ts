@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
 import sharp from "sharp";
+import { putPublicFile, StorageNotConfiguredError } from "@/lib/storage";
 
 // The article page never displays an image wider than this (see MarkdownRenderer's
 // max-width: 960px for diagrams). Storing anything wider is pure waste — bigger
@@ -9,6 +8,12 @@ import sharp from "sharp";
 // Content Studio editor vs. how it actually renders once published.
 const MAX_WIDTH = 1600; // 2x the display cap, for retina screens
 const JPEG_QUALITY = 82;
+
+// Vercel rejects request bodies over 4.5 MB before this code runs, and Lambda
+// caps them at 6 MB, so anything larger could never arrive anyway. Content
+// Studio resizes PNG/JPEG/WebP in the browser first; this limit mostly
+// matters for SVG and GIF, which are uploaded as-is.
+const MAX_UPLOAD_BYTES = 4.5 * 1024 * 1024;
 
 export async function POST(request: NextRequest) {
   try {
@@ -24,8 +29,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Only images allowed" }, { status: 400 });
     }
 
-    if (file.size > 15 * 1024 * 1024) {
-      return NextResponse.json({ error: "File too large. Max 15MB." }, { status: 400 });
+    if (file.size > MAX_UPLOAD_BYTES) {
+      return NextResponse.json({ error: "File too large. Max 4.5 MB." }, { status: 400 });
     }
 
     const originalBytes = Buffer.from(await file.arrayBuffer());
@@ -78,36 +83,18 @@ export async function POST(request: NextRequest) {
       .slice(0, 50);
     const filename = safeName + "-" + timestamp + "." + outputExt;
 
-    // Production (Vercel): filesystem is read-only, so use Vercel Blob storage.
-    if (process.env.BLOB_READ_WRITE_TOKEN) {
-      const { put } = await import("@vercel/blob");
-      const blob = await put("images/" + filename, outputBuffer, {
-        access: "public",
-        contentType: outputContentType,
-      });
-      return NextResponse.json({
-        url: blob.url,
-        filename,
-        originalSize: file.size,
-        finalSize: outputBuffer.length,
-      });
+    let stored;
+    try {
+      stored = await putPublicFile("images/" + filename, outputBuffer, outputContentType);
+    } catch (err) {
+      if (err instanceof StorageNotConfiguredError) {
+        return NextResponse.json({ error: err.message }, { status: 501 });
+      }
+      throw err;
     }
-
-    // On Vercel without a Blob token: fail with a clear, actionable message.
-    if (process.env.VERCEL) {
-      return NextResponse.json(
-        { error: "Blob storage not configured. In Vercel: Storage \u2192 Create \u2192 Blob \u2192 connect to this project, then redeploy so BLOB_READ_WRITE_TOKEN is available." },
-        { status: 501 }
-      );
-    }
-
-    // Local dev fallback: write to public/images
-    const uploadDir = path.join(process.cwd(), "public", "images");
-    await mkdir(uploadDir, { recursive: true });
-    await writeFile(path.join(uploadDir, filename), outputBuffer);
 
     return NextResponse.json({
-      url: "/images/" + filename,
+      url: stored.url,
       filename,
       originalSize: file.size,
       finalSize: outputBuffer.length,
