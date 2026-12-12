@@ -1,6 +1,7 @@
 import React from "react";
 import { prisma } from "@/lib/db";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { ContentStream } from "@/components/ContentStream";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 const topicColors: Record<string, string> = {
-  DP: "#2563EB",
+  DP: "#0B6B5B",
   ES: "#7C3AED",
   AA: "#F59E0B",
   SV: "#10B981",
@@ -111,11 +112,11 @@ export default async function ResearchPage() {
                     <span style={{
                       display: "inline-flex", alignItems: "center", gap: "6px",
                       fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em",
-                      textTransform: "uppercase", padding: "3px 10px", borderRadius: "99px",
-                      background: (topicColors[pillar] || "#2563EB") + "18",
-                      color: topicColors[pillar] || "#2563EB",
+                      textTransform: "uppercase", padding: "3px 10px", borderRadius: "0",
+                      background: (topicColors[pillar] || "#0B6B5B") + "18",
+                      color: topicColors[pillar] || "#0B6B5B",
                     }}>
-                      <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: topicColors[pillar] || "#2563EB" }} />
+                      <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: topicColors[pillar] || "#0B6B5B" }} />
                       {topicLabels[pillar] || pillar}
                     </span>
                     <span style={{ fontSize: "12px", color: "#9AA3B2", fontWeight: 600 }}>
@@ -160,6 +161,7 @@ export default async function ResearchPage() {
         </div>
 
       </main>
+      <SiteFooter />
     </div>
   );
 }

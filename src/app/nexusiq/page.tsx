@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { getContentByPillar } from "@/lib/content";
 import { ContentStream } from "@/components/ContentStream";
 
@@ -40,7 +41,7 @@ function ArchitectureDiagram() {
             maxWidth: "960px",
             display: "block",
             margin: "0 auto",
-            borderRadius: "12px",
+            borderRadius: "0",
           }}
         />
       </a>
@@ -54,7 +55,7 @@ function ArchitectureDiagram() {
 function VideoEmbed() {
   return (
     <figure style={{ margin: 0, padding: 0 }}>
-      <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, overflow: "hidden", borderRadius: "12px" }}>
+      <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, overflow: "hidden", borderRadius: "0" }}>
         <iframe
           src="https://www.youtube.com/embed/pvXUyB3e-5A"
           title="NexusIQ — architecture walkthrough"
@@ -141,6 +142,7 @@ export default async function NexusIQPage() {
           <Link href="/contact" className="btn btn-pri">Get in touch &#8594;</Link>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 const pillarLabels: Record<string, string> = {
   DP: "Modern AI Data Platforms",
@@ -13,7 +14,7 @@ const pillarLabels: Record<string, string> = {
 };
 
 const pillarColors: Record<string, string> = {
-  DP: "#2563EB", ES: "#7C3AED", AA: "#F59E0B", SV: "#10B981", KX: "#00B894",
+  DP: "#0B6B5B", ES: "#7C3AED", AA: "#F59E0B", SV: "#10B981", KX: "#00B894",
 };
 
 const pillarBgs: Record<string, string> = {
@@ -47,7 +48,7 @@ function VideoCard({ video, episodeNum }: { video: VideoItem; episodeNum?: numbe
   return (
     <Link href={"/" + video.slug} style={{ textDecoration: "none", color: "inherit" }}>
       <div className="card" style={{ overflow: "hidden" }}>
-        <div style={{ aspectRatio: "16/9", position: "relative", overflow: "hidden", background: "linear-gradient(150deg, #0A1628 20%, #1e3a5f 80%)" }}>
+        <div style={{ aspectRatio: "16/9", position: "relative", overflow: "hidden", background: "var(--ink)" }}>
           {thumb && (
             <img
               src={thumb}
@@ -64,10 +65,10 @@ function VideoCard({ video, episodeNum }: { video: VideoItem; episodeNum?: numbe
             />
           )}
           <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: thumb ? "rgba(0,0,0,.12)" : "transparent" }}>
-            <span style={{ width: "44px", height: "44px", borderRadius: "50%", background: "rgba(255,255,255,.92)", display: "flex", alignItems: "center", justifyContent: "center", color: "#0B1220", fontSize: "14px", paddingLeft: "3px", boxShadow: "0 2px 8px rgba(0,0,0,.2)" }}>&#9654;</span>
+            <span style={{ width: "44px", height: "44px", borderRadius: "50%", background: "rgba(255,255,255,.92)", display: "flex", alignItems: "center", justifyContent: "center", color: "#0B1220", fontSize: "14px", paddingLeft: "3px", boxShadow: "none" }}>&#9654;</span>
           </div>
           {episodeNum !== undefined && (
-            <div style={{ position: "absolute", bottom: "8px", left: "10px", fontSize: "11px", fontWeight: 800, color: "rgba(255,255,255,.8)", background: "rgba(0,0,0,.45)", padding: "2px 8px", borderRadius: "6px" }}>
+            <div style={{ position: "absolute", bottom: "8px", left: "10px", fontSize: "11px", fontWeight: 500, color: "rgba(255,255,255,.8)", background: "rgba(0,0,0,.45)", padding: "2px 8px", borderRadius: "0" }}>
               E{String(episodeNum).padStart(2, "0")}
             </div>
           )}
@@ -86,7 +87,7 @@ function VideoCard({ video, episodeNum }: { video: VideoItem; episodeNum?: numbe
 function TopicSection({ pillar, videos }: { pillar: string; videos: VideoItem[] }) {
   const [expanded, setExpanded] = useState(false);
   const label = pillarLabels[pillar] || pillar;
-  const color = pillarColors[pillar] || "#2563EB";
+  const color = pillarColors[pillar] || "#0B6B5B";
   const bg = pillarBgs[pillar] || "#EFF4FF";
   const latest = videos[0];
   const rest = videos.slice(1);
@@ -98,13 +99,13 @@ function TopicSection({ pillar, videos }: { pillar: string; videos: VideoItem[] 
         <span style={{
           display: "inline-flex", alignItems: "center", gap: "6px",
           fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em",
-          textTransform: "uppercase", padding: "3px 10px", borderRadius: "99px",
+          textTransform: "uppercase", padding: "3px 10px", borderRadius: "0",
           backgroundColor: bg, color: color,
         }}>
           <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: color }} />
           {pillar}
         </span>
-        <h2 style={{ fontSize: "20px", fontWeight: 800, letterSpacing: "-0.01em" }}>{label}</h2>
+        <h2 style={{ fontSize: "20px", fontWeight: 500, letterSpacing: "-0.01em" }}>{label}</h2>
         <span style={{ fontSize: "12px", color: "#9AA3B2", fontWeight: 600 }}>{videos.length} video{videos.length !== 1 ? "s" : ""}</span>
       </div>
 
@@ -118,7 +119,7 @@ function TopicSection({ pillar, videos }: { pillar: string; videos: VideoItem[] 
               style={{
                 background: bg,
                 border: `1px solid ${color}20`,
-                borderRadius: "14px",
+                borderRadius: "0",
                 padding: "28px 24px",
                 cursor: "pointer",
                 display: "flex",
@@ -126,7 +127,7 @@ function TopicSection({ pillar, videos }: { pillar: string; videos: VideoItem[] 
                 justifyContent: "center",
               }}
             >
-              <div style={{ fontSize: "36px", fontWeight: 800, color: color, letterSpacing: "-0.02em", marginBottom: "8px" }}>
+              <div style={{ fontSize: "36px", fontWeight: 500, color: color, letterSpacing: "-0.02em", marginBottom: "8px" }}>
                 +{rest.length}
               </div>
               <div style={{ fontSize: "15px", fontWeight: 700, color: "#111827", marginBottom: "6px" }}>
@@ -212,12 +213,7 @@ export default function VideosPage() {
         )}
       </main>
 
-      <footer style={{ background: "#fff", borderTop: "1px solid #E7EAF0", padding: "32px 0 56px" }}>
-        <div className="wrap" style={{ color: "#6B7280", fontSize: "12.5px", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "24px" }}>
-          <div><b style={{ color: "#111827" }}>Yuvaraj</b><br />Enterprise AI Architecture Library</div>
-          <div><Link href="/">Architecture</Link> | <Link href="/videos">Videos</Link> | <Link href="/about">About</Link></div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

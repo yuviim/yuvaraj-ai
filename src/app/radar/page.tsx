@@ -1,6 +1,7 @@
 import React from "react";
 import { prisma } from "@/lib/db";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SIGNAL_CATEGORIES } from "@/lib/signalFeeds";
 import type { Metadata } from "next";
 
@@ -29,8 +30,8 @@ const sourceAccent: Record<string, string> = {
   "Google DeepMind": "#7C3AED",
   "Hugging Face": "#F59E0B",
   AWS: "#F59E0B",
-  "Google Cloud": "#2563EB",
-  Azure: "#2563EB",
+  "Google Cloud": "#0B6B5B",
+  Azure: "#0B6B5B",
   Snowflake: "#63C7DE",
 };
 const defaultAccent = "#6B7280";
@@ -173,6 +174,7 @@ export default async function RadarPage() {
           </div>
         )}
       </main>
+      <SiteFooter />
 
       <style>{`
         @keyframes radar-ping {

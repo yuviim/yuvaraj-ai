@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: "NexusRetail — End-to-End AWS Build with AI Invoice Reconciliation | Yuvaraj",
@@ -55,7 +56,7 @@ function ArchitectureDiagram() {
             maxWidth: "960px",
             display: "block",
             margin: "0 auto",
-            borderRadius: "12px",
+            borderRadius: "0",
           }}
         />
       </a>
@@ -69,7 +70,7 @@ function ArchitectureDiagram() {
 function VideoEmbed() {
   return (
     <figure style={{ margin: 0, padding: 0 }}>
-      <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, overflow: "hidden", borderRadius: "12px" }}>
+      <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, overflow: "hidden", borderRadius: "0" }}>
         <iframe
           src="https://www.youtube.com/embed/K_kagA2orUU"
           title="NexusRetail — full architecture walkthrough"
@@ -94,7 +95,7 @@ export default function NexusRetailPage() {
         <div style={{ maxWidth: "760px", marginBottom: "32px" }}>
           <div style={{
             display: "inline-flex", alignItems: "center", gap: "8px",
-            padding: "7px 14px", borderRadius: "99px", marginBottom: "18px",
+            padding: "7px 14px", borderRadius: "0", marginBottom: "18px",
             background: "#0E1B33", border: "1px solid #FF9900",
           }}>
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#FF9900" }} />
@@ -121,7 +122,7 @@ export default function NexusRetailPage() {
               {["VPC", "ECS Fargate", "ALB", "RDS PostgreSQL", "Cognito", "S3", "CloudFront", "Route 53", "ACM", "Secrets Manager", "Textract", "Bedrock", "CloudWatch", "SNS", "ECR", "WAF"].map((svc) => (
                 <span key={svc} className="mono" style={{
                   fontSize: "11.5px", fontWeight: 600, padding: "6px 12px",
-                  borderRadius: "99px", background: "#FFF7EC", border: "1px solid #FFD699", color: "#B45F00",
+                  borderRadius: "0", background: "#FFF7EC", border: "1px solid #FFD699", color: "#B45F00",
                 }}>
                   {svc}
                 </span>
@@ -233,6 +234,7 @@ export default function NexusRetailPage() {
           <Link href="/contact" className="btn btn-pri">Get in touch &#8594;</Link>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

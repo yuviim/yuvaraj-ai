@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { ContentStream } from "@/components/ContentStream";
 
 export const dynamic = "force-dynamic";
@@ -46,12 +47,13 @@ export default async function SearchPage({
 
         {q && results.length === 0 && (
           <div style={{ textAlign: "center", padding: "60px 0", color: "#6B7280" }}>
-            <p>No results for &ldquo;{q}&rdquo;. Try a broader term, or browse the <Link href="/" style={{ color: "#2563EB", fontWeight: 600 }}>Architecture Library</Link>.</p>
+            <p>No results for &ldquo;{q}&rdquo;. Try a broader term, or browse the <Link href="/" style={{ color: "#0B6B5B", fontWeight: 600 }}>Architecture Library</Link>.</p>
           </div>
         )}
 
         <ContentStream items={results} />
       </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -1,11 +1,11 @@
 import React from "react";
 import { prisma } from "@/lib/db";
 import { PillarPill } from "@/components/PillarPill";
-import { SourceBadge } from "@/components/SourceBadge";
 import { ContentCard } from "@/components/ContentCard";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const revalidate = 60;
 
@@ -16,7 +16,7 @@ const pillarMeta: Record<string, { title: string; desc: string; img: string }> =
     img: "/images/pillar-dp.png",
   },
   ES: {
-    title: "Enterprise AI - NexusIQ",
+    title: "Enterprise AI, in production",
     desc: "AI gateways, policy engines, governance frameworks, audit systems, and operational control planes.",
     img: "/images/pillar-es.png",
   },
@@ -35,10 +35,6 @@ const pillarMeta: Record<string, { title: string; desc: string; img: string }> =
     desc: "Deep technical walkthroughs of Exasol's MPP architecture, query optimizer, virtual schemas, and federation engine.",
     img: "/images/pillar-kx.png",
   },
-};
-
-const pillarColors: Record<string, string> = {
-  DP: "#2563EB", ES: "#7C3AED", AA: "#F59E0B", SV: "#10B981", KX: "#00B894",
 };
 
 const validPillars = ["DP", "ES", "AA", "SV", "KX"];
@@ -89,118 +85,109 @@ export default async function HubPage({ params }: { params: { pillar: string } }
 
   const totalCount = articles.length + videos.length + others.length;
 
+  const sectionHead = (title: string, count: number) => (
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "24px", borderBottom: "1px solid var(--ink)", paddingBottom: "14px", marginBottom: "40px" }}>
+      <h2 style={{ fontSize: "32px" }}>{title}</h2>
+      <span className="lab">{count}</span>
+    </div>
+  );
+
   return (
     <div>
-      <SiteHeader active="architecture" />
+      <SiteHeader active="library" />
 
-      <main className="wrap" style={{ paddingTop: "48px", paddingBottom: "72px" }}>
-        {/* HERO BANNER */}
-        <div className="hero-grid" style={{ marginBottom: "48px", alignItems: "center" }}>
+      <main className="wrap" style={{ paddingTop: "72px", paddingBottom: "96px" }}>
+        <div style={{ marginBottom: "40px" }}>
+          <Link href="/articles" className="ulink" style={{ fontSize: "14px", fontWeight: 600 }}>&larr; Library</Link>
+        </div>
+
+        <div className="hero-grid" style={{ marginBottom: "96px", alignItems: "end" }}>
           <div>
-            <Link href="/" style={{ fontSize: "13px", color: "#2563EB", fontWeight: 600, marginBottom: "16px", display: "inline-block" }}>&#8592; All Topics</Link>
-            <div style={{ marginTop: "8px" }}>
+            <div style={{ marginBottom: "18px" }}>
               <PillarPill pillar={pillar} />
             </div>
-            <h1 style={{ fontSize: "32px", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.15, margin: "12px 0" }}>{meta.title}</h1>
-            <p style={{ fontSize: "15px", color: "#6B7280", lineHeight: 1.7, marginBottom: "16px" }}>{meta.desc}</p>
-            <div style={{ display: "flex", gap: "16px", fontSize: "13px", color: "#9AA3B2" }}>
-              <span><b style={{ color: "#111827" }}>{totalCount}</b> items</span>
-              <span><b style={{ color: "#111827" }}>{articles.length}</b> articles</span>
-              <span><b style={{ color: "#111827" }}>{videos.length}</b> videos</span>
+            <h1 style={{ marginBottom: "24px" }}>{meta.title}</h1>
+            <p className="lede" style={{ marginBottom: "28px", maxWidth: "560px" }}>{meta.desc}</p>
+            <div className="lab" style={{ display: "flex", gap: "24px", flexWrap: "wrap", borderTop: "1px solid var(--line)", paddingTop: "14px" }}>
+              <span>{totalCount} pieces</span>
+              <span>{articles.length} articles</span>
+              <span>{videos.length} videos</span>
             </div>
           </div>
-          <div style={{ borderRadius: "16px", overflow: "hidden", aspectRatio: "16/10" }}>
-            <img src={meta.img} alt={meta.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          <div style={{ border: "1px solid var(--line)", overflow: "hidden", aspectRatio: "16/10", background: "var(--band)" }}>
+            <img src={meta.img} alt={meta.title} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
           </div>
         </div>
 
-        {/* ARTICLES */}
         {articles.length > 0 && (
-          <div style={{ marginBottom: "48px" }}>
-            <h2 style={{ fontSize: "20px", fontWeight: 800, marginBottom: "18px" }}>Articles</h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
+          <section style={{ marginBottom: "96px" }}>
+            {sectionHead("Articles", articles.length)}
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", columnGap: "40px", rowGap: "56px" }}>
               {articles.map((item: HubContentItem) => (
                 <ContentCard key={item.id} item={item} />
               ))}
             </div>
-          </div>
+          </section>
         )}
 
-        {/* VIDEOS */}
         {videos.length > 0 && (
-          <div style={{ marginBottom: "48px" }}>
-            <h2 style={{ fontSize: "20px", fontWeight: 800, marginBottom: "18px" }}>Videos</h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "16px" }}>
+          <section style={{ marginBottom: "96px" }}>
+            {sectionHead("Videos", videos.length)}
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", columnGap: "40px", rowGap: "56px" }}>
               {videos.map((video: HubContentItem) => {
                 const ytMatch = (video.body || "").match(/youtube\.com\/watch\?v=([^&\s]+)/) || (video.body || "").match(/youtu\.be\/([^?\s]+)/);
                 const ytId = ytMatch ? ytMatch[1] : null;
                 const thumb = ytId ? `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg` : null;
 
                 return (
-                  <Link key={video.id} href={"/" + video.slug} style={{ textDecoration: "none", color: "inherit" }}>
-                    <div className="card" style={{ overflow: "hidden" }}>
-                      <div style={{ aspectRatio: "16/9", position: "relative", overflow: "hidden", background: "linear-gradient(150deg, #0A1628, #1e3a5f)" }}>
-                        {thumb && <img src={thumb} alt={video.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
-                        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: thumb ? "rgba(0,0,0,.12)" : "transparent" }}>
-                          <span style={{ width: "44px", height: "44px", borderRadius: "50%", background: "rgba(255,255,255,.92)", display: "flex", alignItems: "center", justifyContent: "center", color: "#0B1220", fontSize: "14px", paddingLeft: "3px" }}>&#9654;</span>
-                        </div>
-                      </div>
-                      <div style={{ padding: "14px 16px" }}>
-                        <h4 style={{ fontSize: "14px", fontWeight: 700, lineHeight: 1.35, margin: "0 0 6px" }}>{video.title}</h4>
-                        <span style={{ fontSize: "11px", color: "#9AA3B2" }}>
-                          {video.publishedAt ? new Date(video.publishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Draft"}
-                        </span>
-                      </div>
+                  <Link key={video.id} href={"/" + video.slug} className="ed-card" style={{ display: "block", color: "inherit" }}>
+                    <div style={{ aspectRatio: "16/9", position: "relative", overflow: "hidden", border: "1px solid var(--line)", background: "var(--ink)", marginBottom: "16px" }}>
+                      {thumb && <img src={thumb} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />}
+                      <span className="lab" style={{ position: "absolute", left: "12px", bottom: "10px", color: "#fff", background: "rgba(14,22,33,.8)", padding: "3px 8px" }}>
+                        &#9654; Watch
+                      </span>
                     </div>
+                    <h4 className="ed-card-title" style={{ fontSize: "21px", lineHeight: 1.25, marginBottom: "8px" }}>{video.title}</h4>
+                    <span className="lab" style={{ fontSize: "11px" }}>
+                      {video.publishedAt ? new Date(video.publishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Draft"}
+                    </span>
                   </Link>
                 );
               })}
             </div>
-          </div>
+          </section>
         )}
 
-        {/* OTHER CONTENT */}
         {others.length > 0 && (
-          <div style={{ marginBottom: "48px" }}>
-            <h2 style={{ fontSize: "20px", fontWeight: 800, marginBottom: "18px" }}>Notes &amp; Diagrams</h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
+          <section style={{ marginBottom: "96px" }}>
+            {sectionHead("Notes and diagrams", others.length)}
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", columnGap: "40px", rowGap: "56px" }}>
               {others.map((item: HubContentItem) => (
                 <ContentCard key={item.id} item={item} />
               ))}
             </div>
-          </div>
+          </section>
         )}
 
-        {/* EMPTY STATE */}
         {totalCount === 0 && (
-          <div style={{ textAlign: "center", padding: "60px 0", color: "#6B7280" }}>
-            <p>No content published in this topic yet.</p>
-          </div>
+          <p className="body" style={{ padding: "48px 0" }}>Nothing published in this topic yet.</p>
         )}
 
-        {/* OTHER HUBS */}
-        <div style={{ marginTop: "48px", paddingTop: "32px", borderTop: "1px solid #E7EAF0" }}>
-          <h3 style={{ fontSize: "16px", fontWeight: 800, marginBottom: "16px" }}>Explore other topics</h3>
-          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-            {validPillars.filter((p) => p !== pillar).map((p) => (
-              <Link key={p} href={"/hub/" + p.toLowerCase()} style={{
-                padding: "8px 16px", borderRadius: "10px", fontSize: "13px", fontWeight: 600,
-                background: "#F8FAFC", border: "1px solid #E7EAF0", color: "#374151",
-                textDecoration: "none",
-              }}>
-                <PillarPill pillar={p} /> {pillarMeta[p].title}
+        <section>
+          <span className="eyebrow">Other topics</span>
+          <div style={{ borderTop: "1px solid var(--ink)" }}>
+            {validPillars.filter((p) => p !== pillar).map((p, i) => (
+              <Link key={p} href={"/hub/" + p.toLowerCase()} className="index-row" style={{ gridTemplateColumns: "64px 1fr auto", padding: "20px 0" }}>
+                <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="title" style={{ fontSize: "22px" }}>{pillarMeta[p].title}</span>
+                <span className="lab" aria-hidden>&rarr;</span>
               </Link>
             ))}
           </div>
-        </div>
+        </section>
       </main>
 
-      <footer style={{ background: "#fff", borderTop: "1px solid #E7EAF0", padding: "32px 0 56px" }}>
-        <div className="wrap" style={{ color: "#6B7280", fontSize: "12.5px", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "24px" }}>
-          <div><b style={{ color: "#111827" }}>Yuvaraj</b><br />Enterprise AI Architecture Library</div>
-          <div><Link href="/">Architecture</Link> | <Link href="/videos">Videos</Link> | <Link href="/about">About</Link></div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

@@ -22,7 +22,7 @@ function parseInline(text: string): React.ReactNode[] {
           key={key++}
           src={imgMatch[2]}
           alt={imgMatch[1]}
-          style={{ maxWidth: "100%", borderRadius: "10px", margin: "12px 0" }}
+          style={{ maxWidth: "100%", border: "1px solid var(--line)", margin: "16px 0" }}
         />
       );
       remaining = remaining.slice(imgMatch[0].length);
@@ -38,7 +38,7 @@ function parseInline(text: string): React.ReactNode[] {
           href={linkMatch[2]}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: "#2563EB", fontWeight: 600, textDecoration: "underline" }}
+          className="ulink ulink-teal"
         >
           {linkMatch[1]}
         </a>
@@ -70,12 +70,11 @@ function parseInline(text: string): React.ReactNode[] {
         <code
           key={key++}
           style={{
-            background: "#F3F4F6",
-            padding: "2px 6px",
-            borderRadius: "4px",
-            fontSize: "0.9em",
-            fontFamily: "monospace",
-            color: "#E11D48",
+            background: "var(--band)",
+            padding: "1px 6px",
+            fontSize: "0.82em",
+            fontFamily: "var(--mono)",
+            color: "var(--ink)",
           }}
         >
           {codeMatch[1]}
@@ -133,15 +132,14 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           <pre
             key={key++}
             style={{
-              background: "#1E293B",
-              color: "#E2E8F0",
-              padding: "16px 20px",
-              borderRadius: "10px",
-              fontSize: "13px",
-              lineHeight: 1.6,
+              background: "var(--ink)",
+              color: "#E6E9EE",
+              padding: "20px 24px",
+              fontSize: "14px",
+              lineHeight: 1.65,
               overflowX: "auto",
-              margin: "16px 0",
-              fontFamily: "monospace",
+              margin: "28px 0",
+              fontFamily: "var(--mono)",
             }}
           >
             <code>{codeLines.join("\n")}</code>
@@ -164,7 +162,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     const youtubeId = getYouTubeId(line.trim());
     if (youtubeId && line.trim().length < 100) {
       elements.push(
-        <div key={key++} style={{ margin: "24px 0", borderRadius: "12px", overflow: "hidden", aspectRatio: "16/9" }}>
+        <div key={key++} style={{ margin: "32px 0", border: "1px solid var(--line)", overflow: "hidden", aspectRatio: "16/9" }}>
           <iframe
             width="100%"
             height="100%"
@@ -187,7 +185,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     // Heading 1: # text
     if (line.startsWith("# ")) {
       elements.push(
-        <h1 key={key++} style={{ fontSize: "28px", fontWeight: 800, letterSpacing: "-0.02em", margin: "32px 0 12px", lineHeight: 1.2 }}>
+        <h1 key={key++} style={{ fontSize: "38px", margin: "56px 0 18px", lineHeight: 1.15 }}>
           {parseInline(line.slice(2))}
         </h1>
       );
@@ -197,7 +195,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     // Heading 2: ## text
     if (line.startsWith("## ")) {
       elements.push(
-        <h2 key={key++} style={{ fontSize: "22px", fontWeight: 800, letterSpacing: "-0.01em", margin: "28px 0 10px", lineHeight: 1.25 }}>
+        <h2 key={key++} style={{ fontSize: "31px", margin: "52px 0 16px", lineHeight: 1.2 }}>
           {parseInline(line.slice(3))}
         </h2>
       );
@@ -207,7 +205,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     // Heading 3: ### text
     if (line.startsWith("### ")) {
       elements.push(
-        <h3 key={key++} style={{ fontSize: "18px", fontWeight: 700, margin: "24px 0 8px", lineHeight: 1.3 }}>
+        <h3 key={key++} style={{ fontSize: "24px", margin: "40px 0 12px", lineHeight: 1.3 }}>
           {parseInline(line.slice(4))}
         </h3>
       );
@@ -220,12 +218,14 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         <blockquote
           key={key++}
           style={{
-            borderLeft: "3px solid #2563EB",
-            paddingLeft: "16px",
-            color: "#6B7280",
-            margin: "16px 0",
+            borderLeft: "2px solid var(--teal)",
+            paddingLeft: "24px",
+            color: "var(--ink)",
+            margin: "32px 0",
             fontStyle: "italic",
-            fontSize: "15px",
+            fontFamily: "var(--serif)",
+            fontSize: "23px",
+            lineHeight: 1.45,
           }}
         >
           {parseInline(line.slice(2))}
@@ -237,7 +237,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     // Unordered list: - text
     if (line.startsWith("- ")) {
       elements.push(
-        <li key={key++} style={{ marginLeft: "20px", marginBottom: "6px", lineHeight: 1.7 }}>
+        <li key={key++} style={{ marginLeft: "24px", marginBottom: "10px", lineHeight: 1.7 }}>
           {parseInline(line.slice(2))}
         </li>
       );
@@ -248,7 +248,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     const olMatch = line.match(/^(\d+)\.\s(.+)/);
     if (olMatch) {
       elements.push(
-        <li key={key++} style={{ marginLeft: "20px", marginBottom: "6px", lineHeight: 1.7, listStyleType: "decimal" }}>
+        <li key={key++} style={{ marginLeft: "24px", marginBottom: "10px", lineHeight: 1.7, listStyleType: "decimal" }}>
           {parseInline(olMatch[2])}
         </li>
       );
@@ -258,7 +258,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     // Horizontal rule: ---
     if (line.trim() === "---" || line.trim() === "***") {
       elements.push(
-        <hr key={key++} style={{ border: "none", borderTop: "1px solid #E7EAF0", margin: "24px 0" }} />
+        <hr key={key++} style={{ border: "none", borderTop: "1px solid var(--line)", margin: "48px 0" }} />
       );
       continue;
     }
@@ -290,15 +290,15 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
               style={{
                 width: "100%",
                 maxWidth: isDiagram ? "960px" : "900px",
-                borderRadius: "10px",
-                border: "1px solid #E7EAF0",
+                border: "1px solid var(--line)",
+                background: "#fff",
                 display: "block",
                 margin: "0 auto",
               }}
             />
           </a>
           {alt && (
-            <figcaption style={{ fontSize: "12px", color: "#9AA3B2", marginTop: "6px", textAlign: "center" }}>
+            <figcaption className="lab" style={{ fontSize: "11.5px", marginTop: "12px", textAlign: "center", textTransform: "none", letterSpacing: "0.02em" }}>
               {alt} — click to view full size
             </figcaption>
           )}
@@ -309,7 +309,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
 
     // Regular paragraph
     elements.push(
-      <p key={key++} style={{ marginBottom: "16px", lineHeight: 1.8 }}>
+      <p key={key++} style={{ marginBottom: "24px", lineHeight: 1.75 }}>
         {parseInline(line)}
       </p>
     );

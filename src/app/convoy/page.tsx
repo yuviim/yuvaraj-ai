@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: "Convoy — Fleet Re-Optimization on Exasol Personal | Yuvaraj",
@@ -45,7 +46,7 @@ const decisions = [
 
 function ArchitectureDiagram() {
   const cardStyle = { fill: "#fff", stroke: "#E3DFD3" };
-  const titleStyle = { fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 15, fill: "#111827" };
+  const titleStyle = { fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: 15, fill: "#111827" };
   const subStyle = { fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, fill: "#6B7280" };
 
   return (
@@ -71,7 +72,7 @@ function ArchitectureDiagram() {
 
       {/* Center: Exasol Personal */}
       <rect x="370" y="150" width="260" height="200" rx="14" fill="#FFF7EC" stroke="#FFD699" strokeWidth="1.5" />
-      <text x="500" y="184" textAnchor="middle" fontFamily="'Space Grotesk', sans-serif" fontWeight="700" fontSize="17" fill="#B45F00">Exasol Personal</text>
+      <text x="500" y="184" textAnchor="middle" fontFamily="'Plus Jakarta Sans', sans-serif" fontWeight="700" fontSize="17" fill="#B45F00">Exasol Personal</text>
       <text x="500" y="204" textAnchor="middle" style={subStyle} fill="#8A5C1E">local &middot; no cloud account</text>
 
       <rect x="390" y="222" width="220" height="46" rx="8" fill="#fff" stroke="#FFD699" />
@@ -120,7 +121,7 @@ function ArchitectureDiagram() {
 function VideoEmbed() {
   return (
     <figure style={{ margin: 0, padding: 0 }}>
-      <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, overflow: "hidden", borderRadius: "12px" }}>
+      <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, overflow: "hidden", borderRadius: "0" }}>
         <iframe
           src="https://www.youtube.com/embed/M8TyGZJfQsc"
           title="Convoy — live demo"
@@ -145,7 +146,7 @@ export default function ConvoyPage() {
         <div style={{ maxWidth: "760px", marginBottom: "32px" }}>
           <div style={{
             display: "inline-flex", alignItems: "center", gap: "8px",
-            padding: "7px 14px", borderRadius: "99px", marginBottom: "18px",
+            padding: "7px 14px", borderRadius: "0", marginBottom: "18px",
             background: "#0E1B33", border: "1px solid #0E9F6E",
           }}>
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#0E9F6E" }} />
@@ -170,7 +171,7 @@ export default function ConvoyPage() {
               {["Exasol Personal", "MongoDB", "Virtual Schema", "FastAPI", "XGBoost", "Leaflet", "OSRM", "dash-server"].map((svc) => (
                 <span key={svc} className="mono" style={{
                   fontSize: "11.5px", fontWeight: 600, padding: "6px 12px",
-                  borderRadius: "99px", background: "#EAFBF3", border: "1px solid #A7E9CE", color: "#0B7A54",
+                  borderRadius: "0", background: "#EAFBF3", border: "1px solid #A7E9CE", color: "#0B7A54",
                 }}>
                   {svc}
                 </span>
@@ -242,6 +243,7 @@ export default function ConvoyPage() {
           <Link href="/contact" className="btn btn-pri">Get in touch &#8594;</Link>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }
