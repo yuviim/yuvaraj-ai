@@ -8,3 +8,7 @@ public/images/*
 .DS_Store
 .vercel
 .env*
+
+# SST / OpenNext build output
+.sst
+.open-next
