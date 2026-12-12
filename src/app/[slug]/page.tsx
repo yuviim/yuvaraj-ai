@@ -8,10 +8,20 @@ import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/SiteHeader";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { ADMIN_COOKIE, isValidAdminCookie } from "@/lib/adminAuth";
+
+// Published items are public. Drafts render only for a signed-in admin, so the
+// "View" link in Content Studio still works as a preview. cookies() is only
+// read for unpublished items, so published pages render exactly as before.
+async function canView(status: string): Promise<boolean> {
+  if (status === "PUBLISHED") return true;
+  return isValidAdminCookie(cookies().get(ADMIN_COOKIE)?.value);
+}
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const item = await prisma.contentItem.findUnique({ where: { slug: params.slug } });
-  if (!item) return {};
+  if (!item || !(await canView(item.status))) return {};
   const description = item.excerpt || item.subtitle || (item.body ? item.body.replace(/[#*`>\[\]]/g, "").slice(0, 155) : undefined);
   const image = item.coverImage || "/og-image.png";
   return {
@@ -34,7 +44,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
     where: { slug: params.slug },
   });
 
-  if (!item) return notFound();
+  if (!item || !(await canView(item.status))) return notFound();
 
   return (
     <div>
