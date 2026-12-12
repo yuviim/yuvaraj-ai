@@ -7,7 +7,7 @@
 // rewritten no longer match.
 //
 //   AWS_PROFILE=yuvarajai AWS_REGION=eu-central-1 \
-//   S3_BUCKET=<bucket> S3_PUBLIC_BASE_URL=https://<bucket>.s3.amazonaws.com \
+//   S3_BUCKET=<bucket> S3_PUBLIC_BASE_URL=https://<bucket>.s3.eu-central-1.amazonaws.com \
 //   DATABASE_URL=<target db> \
 //   node scripts/migrate-blob-to-s3.mjs [--apply]
 //

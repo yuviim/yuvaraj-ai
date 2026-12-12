@@ -45,7 +45,9 @@ export default $config({
         DATABASE_URL_UNPOOLED: databaseUrlUnpooled.value,
         ADMIN_PASSWORD: adminPassword.value,
         S3_BUCKET: uploads.name,
-        S3_PUBLIC_BASE_URL: $interpolate`https://${uploads.domain}`,
+        // Regional address: the global one (<bucket>.s3.amazonaws.com) can answer
+        // with a 307 redirect, and this URL is saved into article content.
+        S3_PUBLIC_BASE_URL: $interpolate`https://${uploads.nodes.bucket.bucketRegionalDomainName}`,
       },
       server: {
         // x86_64 matches the rhel-openssl-3.0.x Prisma engine in schema.prisma.
