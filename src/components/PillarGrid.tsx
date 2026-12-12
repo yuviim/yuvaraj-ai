@@ -1,30 +1,27 @@
 import React from "react";
-import { PillarPill } from "./PillarPill";
 import Link from "next/link";
 
-
 const pillars = [
-  { p: "DP", t: "Modern AI Data Platforms", d: "Your AI is only as good as the data layer beneath it.", img: "/images/pillar-dp.png" },
-  { p: "ES", t: "Enterprise AI \u2014 NexusIQ", d: "What it takes to put AI into production with governance.", img: "/images/pillar-es.png" },
-  { p: "AA", t: "Enterprise Agentic AI", d: "Agents that plan, use tools, and operate under policy.", img: "/images/pillar-aa.png" },
-  { p: "SV", t: "Sovereign AI Systems", d: "When your data can\u2019t leave the building.", img: "/images/pillar-sv.png" },
-  { p: "KX", t: "Know Exasol", d: "Inside the MPP engine \u2014 architecture to execution.", img: "/images/pillar-kx.png" },
+  { p: "DP", t: "Modern AI Data Platforms", d: "Your AI is only as good as the data layer beneath it." },
+  { p: "ES", t: "Enterprise AI, in production", d: "What it takes to run AI with governance and audit." },
+  { p: "AA", t: "Enterprise Agentic AI", d: "Agents that plan, use tools and operate under policy." },
+  { p: "SV", t: "Sovereign AI Systems", d: "When your data can’t leave the building, or the country." },
+  { p: "KX", t: "Know Exasol", d: "Inside the MPP engine, from architecture to execution." },
 ];
 
-export function PillarGrid() {
+export function PillarGrid({ counts }: { counts?: Record<string, number> }) {
   return (
-    <div className="pillar-grid" style={{ marginBottom: "60px" }}>
-      {pillars.map((hub) => (
-        <Link key={hub.p} href={"/hub/" + hub.p.toLowerCase()} className="card" style={{ overflow: "hidden", cursor: "pointer", transition: "transform .15s, box-shadow .15s", display: "block" }}>
-          <div style={{ aspectRatio: "4/3", position: "relative", overflow: "hidden" }}>
-            <img src={hub.img} alt={hub.t} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+    <div className="pillar-grid" style={{ marginBottom: "0" }}>
+      {pillars.map((hub, i) => (
+        <Link key={hub.p} href={"/hub/" + hub.p.toLowerCase()} className="pillar-cell">
+          <div className="lab" style={{ marginBottom: "28px", display: "flex", justifyContent: "space-between", gap: "8px" }}>
+            <span>{String(i + 1).padStart(2, "0")}</span>
+            {counts && typeof counts[hub.p] === "number" ? <span>{counts[hub.p]} pieces</span> : null}
           </div>
-          <div style={{ padding: "14px" }}>
-            <PillarPill pillar={hub.p} />
-            <h4 style={{ fontSize: "14px", fontWeight: 700, margin: "8px 0 4px", lineHeight: 1.3 }}>{hub.t}</h4>
-            <p style={{ fontSize: "11.5px", color: "#6B7280", lineHeight: 1.5 }}>{hub.d}</p>
-            <span style={{ fontSize: "12px", fontWeight: 600, color: "#2563EB", display: "inline-block", marginTop: "10px" }}>Open Hub &#8594;</span>
-          </div>
+          <h4 className="pillar-title" style={{ fontSize: "22px", lineHeight: 1.25, marginBottom: "10px" }}>
+            {hub.t}
+          </h4>
+          <p className="body" style={{ fontSize: "14.5px", lineHeight: 1.55 }}>{hub.d}</p>
         </Link>
       ))}
     </div>
