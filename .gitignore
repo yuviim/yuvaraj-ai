@@ -12,3 +12,7 @@ public/images/*
 # SST / OpenNext build output
 .sst
 .open-next
+sst-env.d.ts
+
+# Blob -> S3 migration logs (contain URL mappings)
+blob-migration-*.json

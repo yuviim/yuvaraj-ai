@@ -58,6 +58,28 @@ export default $config({
       warm: 1,
     });
 
+    // Radar feed sync, daily at 01:30 UTC (same schedule as the old Vercel cron).
+    // Prisma's Lambda engine is copied in next to the bundle and pointed to
+    // explicitly, because esbuild bundles the client JS but not the .so.node file.
+    const prismaEngine = "libquery_engine-rhel-openssl-3.0.x.so.node";
+    new sst.aws.Cron("SignalSync", {
+      schedule: "cron(30 1 * * ? *)",
+      function: {
+        handler: "src/cron/signalSync.handler",
+        runtime: "nodejs22.x",
+        architecture: "x86_64",
+        timeout: "2 minutes",
+        environment: {
+          DATABASE_URL: databaseUrl.value,
+          PRISMA_QUERY_ENGINE_LIBRARY: `/var/task/${prismaEngine}`,
+        },
+        copyFiles: [
+          { from: `node_modules/.prisma/client/${prismaEngine}`, to: prismaEngine },
+          { from: "prisma/schema.prisma", to: "schema.prisma" },
+        ],
+      },
+    });
+
     return {
       url: site.url,
       uploadsBucket: uploads.name,

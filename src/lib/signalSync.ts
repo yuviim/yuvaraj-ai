@@ -1,6 +1,8 @@
 import Parser from "rss-parser";
-import { prisma } from "@/lib/db";
-import { SIGNAL_FEEDS } from "@/lib/signalFeeds";
+// Relative imports (not "@/") so this file also bundles cleanly for the
+// standalone cron Lambda, outside the Next.js build.
+import { prisma } from "./db";
+import { SIGNAL_FEEDS } from "./signalFeeds";
 
 // Feed ingestion for the Radar, kept free of Next.js request objects so it can
 // run from the API route (Vercel cron, admin "Sync" button) or from a
