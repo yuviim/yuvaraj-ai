@@ -182,7 +182,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
 
     // Empty line
     if (line.trim().length === 0) {
-      elements.push(<div key={key++} style={{ height: "8px" }} />);
+      elements.push(<div key={key++} style={{ height: "6px" }} />);
       continue;
     }
 
@@ -191,7 +191,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     const section = headingText(line);
     if (section) {
       elements.push(
-        <h2 key={key++} id={slugify(section)} style={{ fontSize: "26px", fontWeight: 600, margin: "52px 0 16px", lineHeight: 1.3, letterSpacing: "-0.01em" }}>
+        <h2 key={key++} id={slugify(section)} style={{ fontSize: "26px", fontWeight: 600, margin: "36px 0 10px", lineHeight: 1.3, letterSpacing: "-0.01em" }}>
           {parseInline(section)}
         </h2>
       );
@@ -201,7 +201,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     // Heading 3: ### text
     if (line.startsWith("### ")) {
       elements.push(
-        <h3 key={key++} style={{ fontSize: "21px", fontWeight: 600, margin: "40px 0 12px", lineHeight: 1.3 }}>
+        <h3 key={key++} style={{ fontSize: "21px", fontWeight: 600, margin: "24px 0 8px", lineHeight: 1.3 }}>
           {parseInline(line.slice(4))}
         </h3>
       );
@@ -217,7 +217,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
             borderLeft: "1px solid var(--ink)",
             padding: "8px 0 8px 32px",
             color: "var(--ink)",
-            margin: "36px 0",
+            margin: "20px 0",
             fontStyle: "italic",
             fontFamily: "var(--serif)",
             fontSize: "clamp(25px, 2.6vw, 34px)",
@@ -233,7 +233,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     // Unordered list: - text
     if (line.startsWith("- ")) {
       elements.push(
-        <li key={key++} style={{ marginLeft: "24px", marginBottom: "10px", lineHeight: 1.7 }}>
+        <li key={key++} style={{ marginLeft: "24px", marginBottom: "6px", lineHeight: 1.65 }}>
           {parseInline(line.slice(2))}
         </li>
       );
@@ -244,7 +244,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     const olMatch = line.match(/^(\d+)\.\s(.+)/);
     if (olMatch) {
       elements.push(
-        <li key={key++} style={{ marginLeft: "24px", marginBottom: "10px", lineHeight: 1.7, listStyleType: "decimal" }}>
+        <li key={key++} style={{ marginLeft: "24px", marginBottom: "6px", lineHeight: 1.65, listStyleType: "decimal", counterSet: `list-item ${olMatch[1]}` }}>
           {parseInline(olMatch[2])}
         </li>
       );
@@ -314,7 +314,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         borderBottom: "1px solid var(--line)",
       });
       elements.push(
-        <div key={key++} role="region" aria-label="Table" tabIndex={0} style={{ overflowX: "auto", margin: "28px 0" }}>
+        <div key={key++} role="region" aria-label="Table" tabIndex={0} style={{ overflowX: "auto", margin: "14px 0 20px" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.88em", lineHeight: 1.5 }}>
             <thead>
               <tr>
@@ -343,7 +343,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
 
     // Regular paragraph
     elements.push(
-      <p key={key++} style={{ marginBottom: "24px", lineHeight: 1.75 }}>
+      <p key={key++} style={{ marginBottom: "12px", lineHeight: 1.65 }}>
         {parseInline(line)}
       </p>
     );

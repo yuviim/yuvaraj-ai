@@ -97,14 +97,12 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           </header>
 
           <div className="wrap" style={{ paddingBottom: "96px" }}>
-            <div className="article-grid">
-              {headings.length > 1 ? (
+            <div className={headings.length > 1 ? "article-grid" : undefined}>
+              {headings.length > 1 && (
                 <nav aria-label="In this article" className="toc hide-m">
                   <span className="lab" style={{ marginBottom: "6px" }}>In this article</span>
                   {headings.map((h, i) => <a key={h.id + i} href={"#" + h.id}>{h.text}</a>)}
                 </nav>
-              ) : (
-                <div className="hide-m" />
               )}
               <div className="reading article-body">
                 <MarkdownRenderer content={item.body || ""} />

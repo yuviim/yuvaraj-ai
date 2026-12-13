@@ -425,7 +425,7 @@ a.row:hover .t, a:hover > .t, a:hover .t { color: var(--teal); }
 .toc a:hover { color: var(--teal); }
 .reading { max-width: 680px; min-width: 0; font-size: 21px; line-height: 1.7; color: #1E2733; overflow-wrap: break-word; }
 .reading h2, .reading h3 { font-family: var(--sans); scroll-margin-top: 32px; }
-.reading .article-diagram { margin: 36px -150px 36px 0 !important; }
+.reading .article-diagram { margin: 20px -150px 24px 0 !important; }
 
 @media (max-width: 1180px) {
   .reading .article-diagram { margin-right: 0 !important; }

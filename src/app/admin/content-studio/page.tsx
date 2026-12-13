@@ -393,9 +393,9 @@ export default function ContentStudio() {
         .cs-settings .field { gap: 6px; }
         .cs-settings .field select, .cs-settings .field input { font-size: 15px; padding: 8px 0; }
         .cs-main { padding: 40px 56px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
-        .cs-title { border: 0; background: transparent; font-family: var(--serif); font-size: 44px; line-height: 1.15; color: var(--ink); width: 100%; padding: 0; resize: none; overflow: hidden; }
+        .cs-title { border: 0; background: transparent; font-family: var(--serif); font-size: 44px; line-height: 1.15; color: var(--ink); width: 100%; padding: 0; resize: none; field-sizing: content; overflow: hidden; }
         .cs-title::placeholder, .cs-body::placeholder { color: var(--muted); }
-        .cs-body { flex: 1; min-height: 55vh; width: 100%; max-width: 720px; border: 0; background: transparent; resize: vertical; font-family: var(--serif); font-size: 20px; line-height: 1.7; color: #1E2733; padding: 0; }
+        .cs-body { flex: 1; min-height: 55vh; width: 100%; border: 0; background: transparent; resize: vertical; font-family: var(--serif); font-size: 20px; line-height: 1.7; color: #1E2733; padding: 0; }
         .cs-row { display: grid; grid-template-columns: 110px 40px minmax(0, 1fr) 100px auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
         .cs-spinner { width: 13px; height: 13px; border-radius: 50%; border: 2px solid rgba(11,107,91,.25); border-top-color: var(--teal); animation: cs-spin .7s linear infinite; display: inline-block; }
         @keyframes cs-spin { to { transform: rotate(360deg); } }

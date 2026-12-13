@@ -8,7 +8,7 @@ import { enterpriseProjects } from "@/lib/work-data";
 export const metadata: Metadata = {
   title: "Work: Enterprise AI and Data Systems",
   description:
-    "Independent reference platforms (NexusIQ, NexusRetail, Convoy) and six enterprise AI and data systems delivered across financial services, healthcare and fintech.",
+    "Independent reference platforms (NexusIQ, FirstPass, NexusRetail, Convoy) and six enterprise AI and data systems delivered across financial services, healthcare and fintech.",
   openGraph: {
     title: "Work | Yuvaraj, Enterprise AI Architect",
     description: "Reference platforms built end to end, and enterprise AI systems delivered in production.",
@@ -25,6 +25,16 @@ const LAYERS = [
 const ENGINES = ["Databricks", "Snowflake", "MySQL", "Exasol"];
 
 const BUILDS = [
+  {
+    href: "/firstpass",
+    label: "Independent builds · Healthcare AI",
+    title: "FirstPass",
+    text: "A claim denial prevention engine that scores, explains and fixes healthcare claims before submission, on one Exasol database. Built on synthetic data.",
+    facts: [
+      ["Database", "Exasol Personal"], ["Models", "XGBoost, LightGBM"], ["Explainability", "TreeSHAP"],
+      ["Federation", "PostgreSQL, FHIR"], ["Streaming", "Kafka"], ["AI agent", "Claude over MCP"],
+    ],
+  },
   {
     href: "/nexusretail",
     label: "Independent builds · On AWS",
@@ -59,7 +69,7 @@ export default function WorkPage() {
             <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
               <h1 className="d-page">Systems I&rsquo;ve designed and delivered.</h1>
               <p className="intro" style={{ maxWidth: "640px" }}>
-                Six production systems in financial services, healthcare and fintech, and three platforms I built
+                Six production systems in financial services, healthcare and fintech, and four platforms I built
                 on my own, from architecture to a running deployment.
               </p>
             </div>
