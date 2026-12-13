@@ -4,10 +4,10 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 
 const pillarColors: Record<string, string> = {
-  DP: "#2563EB", ES: "#7C3AED", AA: "#F59E0B", SV: "#10B981", KX: "#00B894",
+  DP: "#0B6B5B", ES: "#7C3AED", AA: "#F59E0B", SV: "#10B981", KX: "#00B894",
 };
 const pillarBgs: Record<string, string> = {
-  DP: "#EFF4FF", ES: "#F3EEFE", AA: "#FEF6E7", SV: "#E9FAF3", KX: "#E6FAF4",
+  DP: "#E3EFEB", ES: "#F3EEFE", AA: "#FEF6E7", SV: "#E9FAF3", KX: "#E6FAF4",
 };
 const pillarLabels: Record<string, string> = {
   DP: "Data Platforms", ES: "Enterprise AI - NexusIQ", AA: "Agentic AI", SV: "Sovereign AI", KX: "Know Exasol",
@@ -364,15 +364,15 @@ export default function ContentStudio() {
 
   const renderPreviewLine = (line: string, i: number) => {
     if (line.trim().length === 0) return <br key={i} />;
-    if (line.startsWith("## ")) return <h2 key={i} style={{ fontSize: "22px", fontWeight: 800, margin: "28px 0 12px" }}>{line.slice(3)}</h2>;
-    if (line.startsWith("# ")) return <h1 key={i} style={{ fontSize: "28px", fontWeight: 800, margin: "28px 0 12px" }}>{line.slice(2)}</h1>;
+    if (line.startsWith("## ")) return <h2 key={i} style={{ fontSize: "22px", fontWeight: 500, margin: "28px 0 12px" }}>{line.slice(3)}</h2>;
+    if (line.startsWith("# ")) return <h1 key={i} style={{ fontSize: "28px", fontWeight: 500, margin: "28px 0 12px" }}>{line.slice(2)}</h1>;
     if (line.startsWith("- ")) return <li key={i} style={{ marginLeft: "20px", marginBottom: "6px" }}>{renderInline(line.slice(2))}</li>;
-    if (line.startsWith("> ")) return <blockquote key={i} style={{ borderLeft: "3px solid #2563EB", paddingLeft: "16px", color: "#6B7280", margin: "16px 0" }}>{line.slice(2)}</blockquote>;
+    if (line.startsWith("> ")) return <blockquote key={i} style={{ borderLeft: "3px solid #0B6B5B", paddingLeft: "16px", color: "#5E6672", margin: "16px 0" }}>{line.slice(2)}</blockquote>;
 
     const ytId = extractYouTubeId(line.trim());
     if (ytId && line.trim().length < 100) {
       return (
-        <div key={i} style={{ margin: "20px 0", borderRadius: "12px", overflow: "hidden", aspectRatio: "16/9", maxWidth: "640px" }}>
+        <div key={i} style={{ margin: "20px 0", borderRadius: "0", overflow: "hidden", aspectRatio: "16/9", maxWidth: "640px" }}>
           <iframe width="100%" height="100%" src={"https://www.youtube.com/embed/" + ytId} style={{ border: "none" }} allowFullScreen />
         </div>
       );
@@ -382,8 +382,8 @@ export default function ContentStudio() {
     if (imgMatch) {
       return (
         <div key={i} style={{ margin: "16px 0", textAlign: "center" }}>
-          <img src={imgMatch[2]} alt={imgMatch[1]} style={{ width: "100%", maxWidth: "620px", borderRadius: "10px", border: "1px solid #E7EAF0" }} />
-          {imgMatch[1] && <div style={{ fontSize: "12px", color: "#9AA3B2", marginTop: "6px", textAlign: "center" }}>{imgMatch[1]}</div>}
+          <img src={imgMatch[2]} alt={imgMatch[1]} style={{ width: "100%", maxWidth: "620px", borderRadius: "0", border: "1px solid #D8D3C8" }} />
+          {imgMatch[1] && <div style={{ fontSize: "12px", color: "#8A8F98", marginTop: "6px", textAlign: "center" }}>{imgMatch[1]}</div>}
         </div>
       );
     }
@@ -410,14 +410,14 @@ export default function ContentStudio() {
       const linkMatch = remaining.match(/\[([^\]]+)\]\(([^)]+)\)/);
       if (linkMatch && linkMatch.index !== undefined) {
         if (linkMatch.index > 0) parts.push(remaining.substring(0, linkMatch.index));
-        parts.push(<a key={key++} href={linkMatch[2]} target="_blank" rel="noopener noreferrer" style={{ color: "#2563EB", fontWeight: 600 }}>{linkMatch[1]}</a>);
+        parts.push(<a key={key++} href={linkMatch[2]} target="_blank" rel="noopener noreferrer" style={{ color: "#0B6B5B", fontWeight: 600 }}>{linkMatch[1]}</a>);
         remaining = remaining.substring(linkMatch.index + linkMatch[0].length);
         continue;
       }
       const codeMatch = remaining.match(/`([^`]+)`/);
       if (codeMatch && codeMatch.index !== undefined) {
         if (codeMatch.index > 0) parts.push(remaining.substring(0, codeMatch.index));
-        parts.push(<code key={key++} style={{ background: "#F3F4F6", padding: "2px 6px", borderRadius: "4px", fontSize: "0.9em", fontFamily: "monospace" }}>{codeMatch[1]}</code>);
+        parts.push(<code key={key++} style={{ background: "#EFECE4", padding: "2px 6px", borderRadius: "0", fontSize: "0.9em", fontFamily: "monospace" }}>{codeMatch[1]}</code>);
         remaining = remaining.substring(codeMatch.index + codeMatch[0].length);
         continue;
       }
@@ -436,42 +436,42 @@ export default function ContentStudio() {
 
   return (
     <div>
-      <header style={{ background: "linear-gradient(135deg, #0E1B33, #142943)", position: "sticky", top: 0, zIndex: 50, boxShadow: "0 2px 12px rgba(0,0,0,.2)" }}>
+      <header style={{ background: "#0E1621", position: "sticky", top: 0, zIndex: 50, borderBottom: "1px solid #24303F" }}>
         <style dangerouslySetInnerHTML={{ __html: `
-          .cs-toolbar-btn { transition: background .12s, border-color .12s, transform .1s; }
-          .cs-toolbar-btn:hover { background: #EEF2F6 !important; transform: translateY(-1px); }
-          .cs-toolbar-btn:active { transform: translateY(0); }
+          .cs-toolbar-btn { transition: background .12s, border-color .12s; }
+          .cs-toolbar-btn:hover { background: #EFECE4 !important; }
+          
           .cs-spinner {
             width: 13px; height: 13px; border-radius: 50%;
-            border: 2px solid rgba(44,110,140,.25); border-top-color: #2C6E8C;
+            border: 2px solid rgba(11,107,91,.25); border-top-color: #0B6B5B;
             animation: cs-spin .7s linear infinite; display: inline-block;
           }
           @keyframes cs-spin { to { transform: rotate(360deg); } }
-          .cs-lib-item { transition: transform .15s, box-shadow .15s; }
-          .cs-lib-item:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(14,27,51,.08); }
+          .cs-lib-item { transition: border-color .15s; }
+          .cs-lib-item:hover { border-color: #0E1621 !important; }
           @keyframes cs-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
           @keyframes cs-modal-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
           @keyframes cs-overlay-in { from { opacity: 0; } to { opacity: 1; } }
         `}} />
         <div style={{ maxWidth: "1400px", margin: "0 auto", padding: "0 20px", display: "flex", alignItems: "center", justifyContent: "space-between", height: "60px" }}>
           <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <div style={{ width: "32px", height: "32px", borderRadius: "9px", background: "linear-gradient(135deg, #63C7DE, #2C6E8C)", color: "#0A1628", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: "13px", fontFamily: "'Space Grotesk', sans-serif" }}>Y</div>
+            <div style={{ width: "32px", height: "32px", borderRadius: "0", background: "transparent", border: "1px solid rgba(255,255,255,.35)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 400, fontSize: "16px", fontFamily: "var(--serif)" }}>Y</div>
             <div>
-              <div style={{ fontWeight: 700, fontSize: "13px", lineHeight: 1.2, color: "#fff", fontFamily: "'Space Grotesk', sans-serif" }}>YuvarajAI CMS</div>
-              <div className="mono" style={{ fontSize: "10px", color: "#6C7A99", letterSpacing: "0.03em" }}>ARCHITECTURE PUBLISHING</div>
+              <div style={{ fontWeight: 700, fontSize: "13px", lineHeight: 1.2, color: "#fff", fontFamily: "var(--serif)" }}>YuvarajAI CMS</div>
+              <div className="mono" style={{ fontSize: "10px", color: "#A3ACB8", letterSpacing: "0.03em" }}>ARCHITECTURE PUBLISHING</div>
             </div>
           </Link>
           <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-            <span className="mono" style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "0.08em", padding: "4px 10px", borderRadius: "99px", background: editingId ? "rgba(255,176,32,.15)" : "rgba(255,255,255,.1)", color: editingId ? "#FFB020" : "#9AA3B2", border: editingId ? "1px solid rgba(255,176,32,.3)" : "1px solid rgba(255,255,255,.15)" }}>
+            <span className="mono" style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "0.08em", padding: "4px 10px", borderRadius: "0", background: editingId ? "rgba(255,176,32,.15)" : "rgba(255,255,255,.1)", color: editingId ? "#FFB020" : "#8A8F98", border: editingId ? "1px solid rgba(255,176,32,.3)" : "1px solid rgba(255,255,255,.15)" }}>
               {editingId ? "EDITING" : "NEW"}
             </span>
             {view === "editor" && (
-              <button onClick={() => setPreview(!preview)} style={{ fontSize: "12px", padding: "8px 14px", fontWeight: 600, borderRadius: "9px", border: "1px solid rgba(255,255,255,.2)", background: "rgba(255,255,255,.06)", color: "#fff", cursor: "pointer", fontFamily: "inherit" }}>
+              <button onClick={() => setPreview(!preview)} style={{ fontSize: "12px", padding: "8px 14px", fontWeight: 600, borderRadius: "0", border: "1px solid rgba(255,255,255,.2)", background: "rgba(255,255,255,.06)", color: "#fff", cursor: "pointer", fontFamily: "inherit" }}>
                 {preview ? "\u270E Edit" : "\uD83D\uDC41 Preview"}
               </button>
             )}
-            <button onClick={() => handleSave("DRAFT")} disabled={saving} style={{ fontSize: "12px", padding: "8px 14px", fontWeight: 600, borderRadius: "9px", border: "1px solid rgba(255,255,255,.2)", background: "rgba(255,255,255,.06)", color: "#fff", cursor: "pointer", fontFamily: "inherit" }}>Save draft</button>
-            <button onClick={() => handleSave("PUBLISHED")} disabled={saving} style={{ fontSize: "12px", padding: "8px 16px", fontWeight: 700, borderRadius: "9px", border: "none", background: "linear-gradient(135deg, #63C7DE, #2C8FAD)", color: "#0A1628", cursor: "pointer", fontFamily: "inherit" }}>
+            <button onClick={() => handleSave("DRAFT")} disabled={saving} style={{ fontSize: "12px", padding: "8px 14px", fontWeight: 600, borderRadius: "0", border: "1px solid rgba(255,255,255,.2)", background: "rgba(255,255,255,.06)", color: "#fff", cursor: "pointer", fontFamily: "inherit" }}>Save draft</button>
+            <button onClick={() => handleSave("PUBLISHED")} disabled={saving} style={{ fontSize: "12px", padding: "8px 16px", fontWeight: 700, borderRadius: "0", border: "none", background: "#F7F5F0", color: "#0E1621", cursor: "pointer", fontFamily: "inherit" }}>
               {saving ? "Saving..." : "Publish \u2192"}
             </button>
           </div>
@@ -480,31 +480,29 @@ export default function ContentStudio() {
 
       <div style={{
         display: "grid", gridTemplateColumns: "208px 1fr 272px", gap: 0,
-        borderTop: "1px solid #E7EAF0", minHeight: "calc(100vh - 60px)",
-        background: "#F5F3EC",
-        backgroundImage: "radial-gradient(rgba(14,27,51,.05) 1px, transparent 1px)",
-        backgroundSize: "22px 22px",
-      }}>
+        borderTop: "1px solid #D8D3C8", minHeight: "calc(100vh - 60px)",
+        background: "#F7F5F0",
+              }}>
         {/* LEFT SIDEBAR */}
-        <aside style={{ background: "#fff", borderRight: "1px solid #E7EAF0", padding: "20px 14px" }}>
-          <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#9AA3B2", padding: "14px 10px 6px" }}>Create</div>
+        <aside style={{ background: "#fff", borderRight: "1px solid #D8D3C8", padding: "20px 14px" }}>
+          <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A8F98", padding: "14px 10px 6px" }}>Create</div>
           <div onClick={handleNew} style={{
-            display: "flex", alignItems: "center", gap: "9px", padding: "8px 10px", borderRadius: "8px",
+            display: "flex", alignItems: "center", gap: "9px", padding: "8px 10px", borderRadius: "0",
             fontSize: "13px", fontWeight: 600, cursor: "pointer", marginBottom: "2px",
             transition: "background .3s ease, color .3s ease",
-            color: view === "editor" && !editingId ? "#fff" : "#6B7280",
+            color: view === "editor" && !editingId ? "#fff" : "#5E6672",
             background: view === "editor" && !editingId ? pillarColors[content.pillar] : "transparent",
           }}>
             &#9998; New Article
           </div>
-          <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#9AA3B2", padding: "20px 10px 6px" }}>Library</div>
-          <div onClick={() => { setView("library"); fetchLibrary(); }} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px", borderRadius: "8px", fontSize: "13px", fontWeight: view === "library" ? 600 : 500, color: view === "library" ? "#111827" : "#6B7280", background: view === "library" ? "#F3F4F6" : "transparent", cursor: "pointer" }}>
+          <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A8F98", padding: "20px 10px 6px" }}>Library</div>
+          <div onClick={() => { setView("library"); fetchLibrary(); }} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px", borderRadius: "0", fontSize: "13px", fontWeight: view === "library" ? 600 : 500, color: view === "library" ? "#0E1621" : "#5E6672", background: view === "library" ? "#EFECE4" : "transparent", cursor: "pointer" }}>
             <span>All Content</span>
-            <span style={{ fontSize: "11px", color: "#9AA3B2", fontWeight: 600 }}>{library.length}</span>
+            <span style={{ fontSize: "11px", color: "#8A8F98", fontWeight: 600 }}>{library.length}</span>
           </div>
-          <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#9AA3B2", padding: "20px 10px 6px" }}>Topic Hubs</div>
+          <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A8F98", padding: "20px 10px 6px" }}>Topic Hubs</div>
           {Object.keys(pillarLabels).map((p) => (
-            <div key={p} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 10px", fontSize: "13px", color: "#6B7280", cursor: "pointer" }}>
+            <div key={p} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 10px", fontSize: "13px", color: "#5E6672", cursor: "pointer" }}>
               <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: pillarColors[p] }} />
               {pillarLabels[p]}
             </div>
@@ -516,20 +514,20 @@ export default function ContentStudio() {
           {view === "library" ? (
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
-                <h2 style={{ fontSize: "20px", fontWeight: 800 }}>All Content</h2>
+                <h2 style={{ fontSize: "20px", fontWeight: 500 }}>All Content</h2>
                 <button onClick={handleNew} className="btn btn-pri" style={{ fontSize: "12px", padding: "8px 16px" }}>+ New Article</button>
               </div>
               {library.length === 0 ? (
-                <div style={{ textAlign: "center", padding: "64px 0", color: "#9AA3B2" }}>
+                <div style={{ textAlign: "center", padding: "64px 0", color: "#8A8F98" }}>
                   <div style={{ fontSize: "34px", marginBottom: "14px", opacity: 0.4 }}>&#9998;</div>
-                  <div style={{ fontWeight: 700, fontSize: "15px", color: "#374151", marginBottom: "6px" }}>Nothing published yet</div>
+                  <div style={{ fontWeight: 700, fontSize: "15px", color: "#3A4350", marginBottom: "6px" }}>Nothing published yet</div>
                   <div style={{ fontSize: "13px" }}>Start your first article from the left sidebar.</div>
                 </div>
               ) : (
                 <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                   {library.map((item) => (
                     <div key={item.id} className="card cs-lib-item" style={{ padding: "16px 20px", display: "flex", alignItems: "center", gap: "16px" }}>
-                      <div style={{ width: "52px", height: "52px", borderRadius: "10px", background: pillarBgs[item.pillar] || "#F3F4F6", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: 700, color: pillarColors[item.pillar] || "#6B7280", flexShrink: 0, overflow: "hidden" }}>
+                      <div style={{ width: "52px", height: "52px", borderRadius: "0", background: pillarBgs[item.pillar] || "#EFECE4", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: 700, color: pillarColors[item.pillar] || "#5E6672", flexShrink: 0, overflow: "hidden" }}>
                         {item.coverImage ? (
                           <img src={item.coverImage} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                         ) : (
@@ -538,20 +536,20 @@ export default function ContentStudio() {
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontSize: "14px", fontWeight: 700, lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.title}</div>
-                        <div style={{ fontSize: "11.5px", color: "#9AA3B2", marginTop: "3px", display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
-                          <span style={{ padding: "1px 6px", borderRadius: "4px", background: pillarBgs[item.pillar], color: pillarColors[item.pillar], fontWeight: 700, fontSize: "10px" }}>{item.pillar}</span>
+                        <div style={{ fontSize: "11.5px", color: "#8A8F98", marginTop: "3px", display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+                          <span style={{ padding: "1px 6px", borderRadius: "0", background: pillarBgs[item.pillar], color: pillarColors[item.pillar], fontWeight: 700, fontSize: "10px" }}>{item.pillar}</span>
                           <span>{item.format.toLowerCase()}</span>
                           <span>{item.source.toLowerCase()}</span>
-                          <span style={{ padding: "1px 6px", borderRadius: "4px", background: item.status === "PUBLISHED" ? "#E9FAF3" : "#F3F4F6", color: item.status === "PUBLISHED" ? "#047857" : "#6B7280", fontWeight: 600, fontSize: "10px", textTransform: "uppercase" }}>{item.status}</span>
+                          <span style={{ padding: "1px 6px", borderRadius: "0", background: item.status === "PUBLISHED" ? "#E9FAF3" : "#EFECE4", color: item.status === "PUBLISHED" ? "#047857" : "#5E6672", fontWeight: 600, fontSize: "10px", textTransform: "uppercase" }}>{item.status}</span>
                           {item.publishedAt && (
                             <span>{new Date(item.publishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
                           )}
                         </div>
                       </div>
                       <div style={{ display: "flex", gap: "8px", flexShrink: 0 }}>
-                        <a href={"/" + item.slug} target="_blank" rel="noopener noreferrer" style={{ fontSize: "12px", fontWeight: 600, color: "#6B7280", padding: "6px 12px", borderRadius: "8px", border: "1px solid #E7EAF0", background: "#fff", textDecoration: "none" }}>View</a>
-                        <button onClick={() => handleEdit(item)} style={{ fontSize: "12px", fontWeight: 600, color: "#2563EB", padding: "6px 12px", borderRadius: "8px", border: "1px solid #C7D7FE", background: "#EFF4FF", cursor: "pointer", fontFamily: "inherit" }}>Edit</button>
-                        <button onClick={() => setConfirmDeleteId(item.id)} style={{ fontSize: "12px", fontWeight: 600, color: "#EF4444", padding: "6px 12px", borderRadius: "8px", border: "1px solid #FECACA", background: "#FEF2F2", cursor: "pointer", fontFamily: "inherit" }}>Delete</button>
+                        <a href={"/" + item.slug} target="_blank" rel="noopener noreferrer" style={{ fontSize: "12px", fontWeight: 600, color: "#5E6672", padding: "6px 12px", borderRadius: "0", border: "1px solid #D8D3C8", background: "#fff", textDecoration: "none" }}>View</a>
+                        <button onClick={() => handleEdit(item)} style={{ fontSize: "12px", fontWeight: 600, color: "#0B6B5B", padding: "6px 12px", borderRadius: "0", border: "1px solid #C7D7FE", background: "#E3EFEB", cursor: "pointer", fontFamily: "inherit" }}>Edit</button>
+                        <button onClick={() => setConfirmDeleteId(item.id)} style={{ fontSize: "12px", fontWeight: 600, color: "#EF4444", padding: "6px 12px", borderRadius: "0", border: "1px solid #FECACA", background: "#FEF2F2", cursor: "pointer", fontFamily: "inherit" }}>Delete</button>
                       </div>
                     </div>
                   ))}
@@ -560,18 +558,18 @@ export default function ContentStudio() {
             </div>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }}>
-              <div style={{ fontSize: "12.5px", color: "#6B7280", marginBottom: "16px" }}>
+              <div style={{ fontSize: "12.5px", color: "#5E6672", marginBottom: "16px" }}>
                 Content Studio / <b>{editingId ? "Edit Article" : "New Article"}</b>
               </div>
               {preview ? (
                 <div className="card" style={{ padding: "32px 36px", maxWidth: "780px" }}>
                   <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
-                    <span style={{ padding: "3px 10px", borderRadius: "99px", background: pillarBgs[content.pillar], color: pillarColors[content.pillar], fontSize: "11px", fontWeight: 700 }}>{content.pillar}</span>
-                    <span style={{ fontSize: "11px", color: "#9AA3B2", padding: "3px 8px", border: "1px solid #E7EAF0", borderRadius: "6px" }}>{content.format}</span>
-                    <span style={{ fontSize: "11px", color: "#9AA3B2", padding: "3px 8px", border: "1px solid #E7EAF0", borderRadius: "6px" }}>{content.publishDate}</span>
+                    <span style={{ padding: "3px 10px", borderRadius: "0", background: pillarBgs[content.pillar], color: pillarColors[content.pillar], fontSize: "11px", fontWeight: 700 }}>{content.pillar}</span>
+                    <span style={{ fontSize: "11px", color: "#8A8F98", padding: "3px 8px", border: "1px solid #D8D3C8", borderRadius: "0" }}>{content.format}</span>
+                    <span style={{ fontSize: "11px", color: "#8A8F98", padding: "3px 8px", border: "1px solid #D8D3C8", borderRadius: "0" }}>{content.publishDate}</span>
                   </div>
-                  <h1 style={{ fontSize: "32px", fontWeight: 800, letterSpacing: "-0.02em", marginBottom: "20px", lineHeight: 1.2 }}>{content.title || "Untitled"}</h1>
-                  <div style={{ fontSize: "15px", lineHeight: 1.8, color: "#374151" }}>
+                  <h1 style={{ fontSize: "32px", fontWeight: 500, letterSpacing: "-0.02em", marginBottom: "20px", lineHeight: 1.2 }}>{content.title || "Untitled"}</h1>
+                  <div style={{ fontSize: "15px", lineHeight: 1.8, color: "#3A4350" }}>
                     {content.body.split("\n").map((line, i) => renderPreviewLine(line, i))}
                   </div>
                 </div>
@@ -583,12 +581,12 @@ export default function ContentStudio() {
                   {/* Brand accent bar — tints toward the selected pillar's color */}
                   <div style={{
                     height: "3px", flexShrink: 0, transition: "background .35s ease",
-                    background: `linear-gradient(90deg, ${pillarColors[content.pillar]}, #63C7DE)`,
+                    background: pillarColors[content.pillar],
                   }} />
 
                   <div style={{ padding: "26px 32px 20px", flexShrink: 0 }}>
-                    <input type="text" value={content.title} onChange={(e) => setContent({ ...content, title: e.target.value })} placeholder="Article title..." style={{ fontSize: "25px", fontWeight: 800, letterSpacing: "-0.02em", border: "none", outline: "none", width: "100%", fontFamily: "'Space Grotesk', inherit", color: "#0E1B33", marginBottom: "6px", background: "transparent" }} />
-                    <div style={{ fontSize: "12px", color: "#9AA3B2", marginBottom: "18px" }}>
+                    <input type="text" value={content.title} onChange={(e) => setContent({ ...content, title: e.target.value })} placeholder="Article title..." style={{ fontSize: "30px", fontWeight: 400, letterSpacing: "-0.01em", border: "none", outline: "none", width: "100%", fontFamily: "var(--serif)", color: "#0E1621", marginBottom: "6px", background: "transparent" }} />
+                    <div style={{ fontSize: "12px", color: "#8A8F98", marginBottom: "18px" }}>
                       Will appear in the <b style={{ color: pillarColors[content.pillar] }}>{pillarLabels[content.pillar]}</b> hub automatically
                     </div>
 
@@ -598,12 +596,12 @@ export default function ContentStudio() {
                           key={t.cmd}
                           onClick={() => insertMarkdown(t.cmd)}
                           className="cs-toolbar-btn"
-                          style={{ fontSize: "12px", fontWeight: 600, color: "#374151", padding: "6px 12px", borderRadius: "8px", background: "#F8FAFC", border: "1px solid #E7EAF0", cursor: "pointer", fontFamily: "inherit" }}
+                          style={{ fontSize: "12px", fontWeight: 600, color: "#3A4350", padding: "6px 12px", borderRadius: "0", background: "#F7F5F0", border: "1px solid #D8D3C8", cursor: "pointer", fontFamily: "inherit" }}
                         >
                           {t.label}
                         </button>
                       ))}
-                      <span style={{ width: "1px", height: "20px", background: "#E7EAF0", margin: "0 4px" }} />
+                      <span style={{ width: "1px", height: "20px", background: "#D8D3C8", margin: "0 4px" }} />
                       {specialButtons.map((t) => (
                         <button
                           key={t.cmd}
@@ -611,7 +609,7 @@ export default function ContentStudio() {
                           className="cs-toolbar-btn"
                           style={{
                             fontSize: "12px", fontWeight: 700, color: pillarColors[content.pillar],
-                            padding: "6px 12px", borderRadius: "8px", background: pillarBgs[content.pillar],
+                            padding: "6px 12px", borderRadius: "0", background: pillarBgs[content.pillar],
                             border: `1px solid ${pillarColors[content.pillar]}40`, cursor: "pointer", fontFamily: "inherit",
                             transition: "background .3s ease, color .3s ease, border-color .3s ease",
                           }}
@@ -623,7 +621,7 @@ export default function ContentStudio() {
 
                     <input type="file" id="image-upload" accept="image/*" style={{ display: "none" }} onChange={handleImageUpload} />
                     {uploading && (
-                      <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 14px", background: "#EAF7FB", borderRadius: "9px", marginTop: "12px", fontSize: "12.5px", color: "#2C6E8C", fontWeight: 600 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 14px", background: "#EFECE4", borderRadius: "0", marginTop: "12px", fontSize: "12.5px", color: "#0B6B5B", fontWeight: 600 }}>
                         <span className="cs-spinner" />
                         Optimizing &amp; uploading image&hellip;
                       </div>
@@ -639,7 +637,7 @@ export default function ContentStudio() {
                   >
                     {isDraggingImage && (
                       <div style={{
-                        position: "absolute", inset: "8px", zIndex: 5, borderRadius: "12px",
+                        position: "absolute", inset: "8px", zIndex: 5, borderRadius: "0",
                         border: `2px dashed ${pillarColors[content.pillar]}`,
                         background: pillarBgs[content.pillar], opacity: 0.92,
                         display: "flex", alignItems: "center", justifyContent: "center",
@@ -668,7 +666,7 @@ export default function ContentStudio() {
                   <div style={{
                     flexShrink: 0, display: "flex", justifyContent: "space-between", alignItems: "center",
                     padding: "10px 32px", borderTop: "1px solid #F0F2F5", background: "#FAFBFC",
-                    fontSize: "11.5px", color: "#9AA3B2",
+                    fontSize: "11.5px", color: "#8A8F98",
                   }}>
                     <span>
                       {content.body.trim().split(/\s+/).filter(Boolean).length} words
@@ -684,18 +682,18 @@ export default function ContentStudio() {
         </main>
 
         {/* RIGHT PANEL */}
-        <aside style={{ background: "#fff", borderLeft: "1px solid #E7EAF0", padding: "20px 18px", overflowY: "auto" }}>
-          <div style={{ display: "flex", gap: "4px", background: "#F8FAFC", border: "1px solid #E7EAF0", borderRadius: "9px", padding: "3px", marginBottom: "18px" }}>
+        <aside style={{ background: "#fff", borderLeft: "1px solid #D8D3C8", padding: "20px 18px", overflowY: "auto" }}>
+          <div style={{ display: "flex", gap: "4px", background: "#F7F5F0", border: "1px solid #D8D3C8", borderRadius: "0", padding: "3px", marginBottom: "18px" }}>
             {(["publish", "sources"] as const).map((tab) => (
-              <span key={tab} onClick={() => setActiveTab(tab)} style={{ flex: 1, textAlign: "center", fontSize: "11.5px", fontWeight: 600, color: activeTab === tab ? "#111827" : "#6B7280", padding: "6px 0", borderRadius: "7px", background: activeTab === tab ? "#fff" : "transparent", boxShadow: activeTab === tab ? "0 1px 2px rgba(16,24,40,.06)" : "none", cursor: "pointer", textTransform: "capitalize" }}>{tab}</span>
+              <span key={tab} onClick={() => setActiveTab(tab)} style={{ flex: 1, textAlign: "center", fontSize: "11.5px", fontWeight: 600, color: activeTab === tab ? "#0E1621" : "#5E6672", padding: "6px 0", borderRadius: "0", background: activeTab === tab ? "#fff" : "transparent", boxShadow: activeTab === tab ? "0 1px 2px rgba(16,24,40,.06)" : "none", cursor: "pointer", textTransform: "capitalize" }}>{tab}</span>
             ))}
           </div>
           {activeTab === "publish" ? (
             <div>
               {/* Format */}
               <div style={{ marginBottom: "16px" }}>
-                <div style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#9AA3B2", marginBottom: "6px" }}>Format</div>
-                <select value={content.format} onChange={(e) => setContent({ ...content, format: e.target.value })} style={{ width: "100%", border: "1px solid #E7EAF0", borderRadius: "9px", padding: "9px 12px", fontSize: "12.5px", fontWeight: 500, background: "#fff", fontFamily: "inherit" }}>
+                <div style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#8A8F98", marginBottom: "6px" }}>Format</div>
+                <select value={content.format} onChange={(e) => setContent({ ...content, format: e.target.value })} style={{ width: "100%", border: "1px solid #D8D3C8", borderRadius: "0", padding: "9px 12px", fontSize: "12.5px", fontWeight: 500, background: "#fff", fontFamily: "inherit" }}>
                   <option value="ARTICLE">Article</option>
                   <option value="VIDEO">Video</option>
                   <option value="NOTE">Note</option>
@@ -706,10 +704,10 @@ export default function ContentStudio() {
 
               {/* Topic Hub */}
               <div style={{ marginBottom: "16px" }}>
-                <div style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#9AA3B2", marginBottom: "6px" }}>Topic Hub <span style={{ color: "#EF4444" }}>*</span></div>
+                <div style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#8A8F98", marginBottom: "6px" }}>Topic Hub <span style={{ color: "#EF4444" }}>*</span></div>
                 <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
                   {Object.keys(pillarColors).map((p) => (
-                    <div key={p} onClick={() => setContent({ ...content, pillar: p })} style={{ padding: "4px 12px", borderRadius: "99px", background: content.pillar === p ? pillarBgs[p] : "#fff", border: content.pillar === p ? `2px solid ${pillarColors[p]}` : "1px solid #E7EAF0", fontSize: "11px", fontWeight: 700, color: content.pillar === p ? pillarColors[p] : "#6B7280", cursor: "pointer" }}>
+                    <div key={p} onClick={() => setContent({ ...content, pillar: p })} style={{ padding: "4px 12px", borderRadius: "0", background: content.pillar === p ? pillarBgs[p] : "#fff", border: content.pillar === p ? `2px solid ${pillarColors[p]}` : "1px solid #D8D3C8", fontSize: "11px", fontWeight: 700, color: content.pillar === p ? pillarColors[p] : "#5E6672", cursor: "pointer" }}>
                       {p} &mdash; {pillarLabels[p]}
                     </div>
                   ))}
@@ -718,11 +716,11 @@ export default function ContentStudio() {
 
               {/* Cover Image */}
               <div style={{ marginBottom: "16px" }}>
-                <div style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#9AA3B2", marginBottom: "6px" }}>Cover Image <span style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0 }}>(optional)</span></div>
+                <div style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#8A8F98", marginBottom: "6px" }}>Cover Image <span style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0 }}>(optional)</span></div>
 
                 {content.coverImage ? (
                   <div style={{ marginBottom: "8px" }}>
-                    <div style={{ position: "relative", borderRadius: "9px", overflow: "hidden", border: "1px solid #E7EAF0", aspectRatio: "16/9", background: "#F8FAFC" }}>
+                    <div style={{ position: "relative", borderRadius: "0", overflow: "hidden", border: "1px solid #D8D3C8", aspectRatio: "16/9", background: "#F7F5F0" }}>
                       <img src={content.coverImage} alt="Cover preview" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                     </div>
                     <button
@@ -740,9 +738,9 @@ export default function ContentStudio() {
                       htmlFor="cover-image-upload"
                       style={{
                         display: "flex", alignItems: "center", justifyContent: "center", gap: "8px",
-                        width: "100%", border: "1px dashed #E7EAF0", borderRadius: "9px", padding: "18px 12px",
-                        fontSize: "12.5px", fontWeight: 600, color: coverUploading ? "#9AA3B2" : "#2563EB",
-                        background: "#F8FAFC", cursor: coverUploading ? "default" : "pointer",
+                        width: "100%", border: "1px dashed #D8D3C8", borderRadius: "0", padding: "18px 12px",
+                        fontSize: "12.5px", fontWeight: 600, color: coverUploading ? "#8A8F98" : "#0B6B5B",
+                        background: "#F7F5F0", cursor: coverUploading ? "default" : "pointer",
                       }}
                     >
                       {coverUploading ? "Uploading..." : "\uD83D\uDCF7 Upload cover image"}
@@ -750,15 +748,15 @@ export default function ContentStudio() {
                   </>
                 )}
 
-                <div style={{ fontSize: "10.5px", color: "#9AA3B2", marginTop: "5px", lineHeight: 1.5 }}>
+                <div style={{ fontSize: "10.5px", color: "#8A8F98", marginTop: "5px", lineHeight: 1.5 }}>
                   Uploads directly to storage &mdash; leave blank to use the topic hub&rsquo;s default image.
                 </div>
               </div>
 
               {/* Status */}
               <div style={{ marginBottom: "16px" }}>
-                <div style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#9AA3B2", marginBottom: "6px" }}>Status</div>
-                <select value={content.status} onChange={(e) => setContent({ ...content, status: e.target.value })} style={{ width: "100%", border: "1px solid #E7EAF0", borderRadius: "9px", padding: "9px 12px", fontSize: "12.5px", fontWeight: 500, background: "#fff", fontFamily: "inherit" }}>
+                <div style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#8A8F98", marginBottom: "6px" }}>Status</div>
+                <select value={content.status} onChange={(e) => setContent({ ...content, status: e.target.value })} style={{ width: "100%", border: "1px solid #D8D3C8", borderRadius: "0", padding: "9px 12px", fontSize: "12.5px", fontWeight: 500, background: "#fff", fontFamily: "inherit" }}>
                   <option value="DRAFT">Draft</option>
                   <option value="WORKING">Working</option>
                   <option value="PUBLISHED">Published</option>
@@ -767,29 +765,29 @@ export default function ContentStudio() {
 
               {/* Publish Date */}
               <div style={{ marginBottom: "16px" }}>
-                <div style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#9AA3B2", marginBottom: "6px" }}>Publish Date</div>
+                <div style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#8A8F98", marginBottom: "6px" }}>Publish Date</div>
                 <input
                   type="date"
                   value={content.publishDate}
                   onChange={(e) => setContent({ ...content, publishDate: e.target.value })}
-                  style={{ width: "100%", border: "1px solid #E7EAF0", borderRadius: "9px", padding: "9px 12px", fontSize: "12.5px", fontWeight: 500, background: "#fff", fontFamily: "inherit" }}
+                  style={{ width: "100%", border: "1px solid #D8D3C8", borderRadius: "0", padding: "9px 12px", fontSize: "12.5px", fontWeight: 500, background: "#fff", fontFamily: "inherit" }}
                 />
               </div>
 
               {/* Markdown Tips */}
-              <div style={{ marginTop: "24px", padding: "14px", background: "#F8FAFC", borderRadius: "10px", border: "1px solid #E7EAF0" }}>
-                <div style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#9AA3B2", marginBottom: "8px" }}>Markdown Tips</div>
-                <div style={{ fontSize: "11.5px", color: "#6B7280", lineHeight: 1.7 }}>
-                  <div><code style={{ background: "#E5E7EB", padding: "1px 4px", borderRadius: "3px", fontSize: "10px" }}>**bold**</code> for <strong>bold</strong></div>
-                  <div><code style={{ background: "#E5E7EB", padding: "1px 4px", borderRadius: "3px", fontSize: "10px" }}>*italic*</code> for <em>italic</em></div>
-                  <div><code style={{ background: "#E5E7EB", padding: "1px 4px", borderRadius: "3px", fontSize: "10px" }}># Heading</code> for headings</div>
-                  <div><code style={{ background: "#E5E7EB", padding: "1px 4px", borderRadius: "3px", fontSize: "10px" }}>- item</code> for bullets</div>
-                  <div><code style={{ background: "#E5E7EB", padding: "1px 4px", borderRadius: "3px", fontSize: "10px" }}>[text](url)</code> for links</div>
+              <div style={{ marginTop: "24px", padding: "14px", background: "#F7F5F0", borderRadius: "0", border: "1px solid #D8D3C8" }}>
+                <div style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#8A8F98", marginBottom: "8px" }}>Markdown Tips</div>
+                <div style={{ fontSize: "11.5px", color: "#5E6672", lineHeight: 1.7 }}>
+                  <div><code style={{ background: "#D8D3C8", padding: "1px 4px", borderRadius: "0", fontSize: "10px" }}>**bold**</code> for <strong>bold</strong></div>
+                  <div><code style={{ background: "#D8D3C8", padding: "1px 4px", borderRadius: "0", fontSize: "10px" }}>*italic*</code> for <em>italic</em></div>
+                  <div><code style={{ background: "#D8D3C8", padding: "1px 4px", borderRadius: "0", fontSize: "10px" }}># Heading</code> for headings</div>
+                  <div><code style={{ background: "#D8D3C8", padding: "1px 4px", borderRadius: "0", fontSize: "10px" }}>- item</code> for bullets</div>
+                  <div><code style={{ background: "#D8D3C8", padding: "1px 4px", borderRadius: "0", fontSize: "10px" }}>[text](url)</code> for links</div>
                 </div>
               </div>
             </div>
           ) : (
-            <div style={{ padding: "10px 0", color: "#6B7280", fontSize: "13px" }}>
+            <div style={{ padding: "10px 0", color: "#5E6672", fontSize: "13px" }}>
               <p style={{ marginBottom: "12px" }}>Use <strong>Upload Image</strong> to add images from your computer.</p>
               <p style={{ marginBottom: "12px" }}>Use <strong>YouTube Embed</strong> to paste a YouTube URL.</p>
               <p>Use <strong>Link</strong> to add clickable links.</p>
@@ -805,11 +803,11 @@ export default function ContentStudio() {
             key={t.id}
             style={{
               animation: "cs-toast-in .2s ease-out",
-              padding: "12px 18px", borderRadius: "10px", fontSize: "13px", fontWeight: 600,
-              color: t.type === "error" ? "#991B1B" : t.type === "info" ? "#374151" : "#065F46",
-              background: t.type === "error" ? "#FEF2F2" : t.type === "info" ? "#F3F4F6" : "#ECFDF5",
-              border: "1px solid " + (t.type === "error" ? "#FECACA" : t.type === "info" ? "#E5E7EB" : "#A7F3D0"),
-              boxShadow: "0 8px 24px rgba(14,27,51,.12)", maxWidth: "320px",
+              padding: "12px 18px", borderRadius: "0", fontSize: "13px", fontWeight: 600,
+              color: t.type === "error" ? "#991B1B" : t.type === "info" ? "#3A4350" : "#065F46",
+              background: t.type === "error" ? "#FEF2F2" : t.type === "info" ? "#EFECE4" : "#ECFDF5",
+              border: "1px solid " + (t.type === "error" ? "#FECACA" : t.type === "info" ? "#D8D3C8" : "#A7F3D0"),
+              boxShadow: "none", maxWidth: "320px",
             }}
           >
             {t.text}
@@ -830,24 +828,24 @@ export default function ContentStudio() {
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: "#fff", borderRadius: "14px", padding: "26px", width: "340px",
-              boxShadow: "0 20px 50px rgba(14,27,51,.3)", animation: "cs-modal-in .18s ease-out",
+              background: "#fff", borderRadius: "0", padding: "26px", width: "340px",
+              border: "1px solid #0E1621", animation: "cs-modal-in .18s ease-out",
             }}
           >
-            <div style={{ fontSize: "16px", fontWeight: 800, color: "#111827", marginBottom: "8px" }}>Delete this content?</div>
-            <div style={{ fontSize: "13px", color: "#6B7280", marginBottom: "20px", lineHeight: 1.5 }}>
+            <div style={{ fontSize: "16px", fontWeight: 500, color: "#0E1621", marginBottom: "8px" }}>Delete this content?</div>
+            <div style={{ fontSize: "13px", color: "#5E6672", marginBottom: "20px", lineHeight: 1.5 }}>
               This can&rsquo;t be undone. The article, video, or note will be permanently removed from the library.
             </div>
             <div style={{ display: "flex", gap: "8px", justifyContent: "flex-end" }}>
               <button
                 onClick={() => setConfirmDeleteId(null)}
-                style={{ fontSize: "12.5px", fontWeight: 600, color: "#374151", padding: "8px 16px", borderRadius: "8px", border: "1px solid #E7EAF0", background: "#fff", cursor: "pointer", fontFamily: "inherit" }}
+                style={{ fontSize: "12.5px", fontWeight: 600, color: "#3A4350", padding: "8px 16px", borderRadius: "0", border: "1px solid #D8D3C8", background: "#fff", cursor: "pointer", fontFamily: "inherit" }}
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleDelete(confirmDeleteId)}
-                style={{ fontSize: "12.5px", fontWeight: 700, color: "#fff", padding: "8px 16px", borderRadius: "8px", border: "none", background: "#DC2626", cursor: "pointer", fontFamily: "inherit" }}
+                style={{ fontSize: "12.5px", fontWeight: 700, color: "#fff", padding: "8px 16px", borderRadius: "0", border: "none", background: "#DC2626", cursor: "pointer", fontFamily: "inherit" }}
               >
                 Delete
               </button>

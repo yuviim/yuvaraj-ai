@@ -175,18 +175,18 @@ export default function SignalAdminPage() {
   const sourceOrder = Object.keys(grouped).sort((a, b) => grouped[b].length - grouped[a].length);
 
   return (
-    <div style={{ minHeight: "100vh", background: "#F5F3EC" }}>
-      <header style={{ background: "linear-gradient(135deg, #0E1B33, #142943)", padding: "18px 32px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+    <div style={{ minHeight: "100vh", background: "#F7F5F0" }}>
+      <header style={{ background: "#0E1621", padding: "18px 32px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div>
-          <div style={{ color: "#fff", fontWeight: 700, fontSize: "16px", fontFamily: "'Space Grotesk', sans-serif" }}>AI Signal Radar</div>
-          <div style={{ color: "#6C7A99", fontSize: "11px", fontFamily: "'IBM Plex Mono', monospace" }}>CURATION</div>
+          <div style={{ color: "#fff", fontWeight: 700, fontSize: "16px", fontFamily: "var(--serif)" }}>AI Signal Radar</div>
+          <div style={{ color: "#A3ACB8", fontSize: "11px", fontFamily: "var(--mono)" }}>CURATION</div>
         </div>
         <button
           onClick={handleSyncNow}
           disabled={syncing}
           style={{
-            fontSize: "13px", fontWeight: 700, padding: "9px 18px", borderRadius: "9px",
-            background: "linear-gradient(135deg, #63C7DE, #2C8FAD)", color: "#0A1628",
+            fontSize: "13px", fontWeight: 700, padding: "9px 18px", borderRadius: "0",
+            background: "#F7F5F0", color: "#0E1621",
             border: "none", cursor: syncing ? "default" : "pointer", opacity: syncing ? 0.6 : 1,
           }}
         >
@@ -199,8 +199,8 @@ export default function SignalAdminPage() {
           <button
             onClick={() => setTab("pending")}
             style={{
-              fontSize: "13px", fontWeight: 700, padding: "8px 16px", borderRadius: "8px", border: "1px solid #E7EAF0",
-              background: tab === "pending" ? "#0E1B33" : "#fff", color: tab === "pending" ? "#fff" : "#374151", cursor: "pointer",
+              fontSize: "13px", fontWeight: 700, padding: "8px 16px", borderRadius: "0", border: "1px solid #D8D3C8",
+              background: tab === "pending" ? "#0E1621" : "#fff", color: tab === "pending" ? "#fff" : "#3A4350", cursor: "pointer",
             }}
           >
             Pending review ({pending.length})
@@ -208,8 +208,8 @@ export default function SignalAdminPage() {
           <button
             onClick={() => setTab("published")}
             style={{
-              fontSize: "13px", fontWeight: 700, padding: "8px 16px", borderRadius: "8px", border: "1px solid #E7EAF0",
-              background: tab === "published" ? "#0E1B33" : "#fff", color: tab === "published" ? "#fff" : "#374151", cursor: "pointer",
+              fontSize: "13px", fontWeight: 700, padding: "8px 16px", borderRadius: "0", border: "1px solid #D8D3C8",
+              background: tab === "published" ? "#0E1621" : "#fff", color: tab === "published" ? "#fff" : "#3A4350", cursor: "pointer",
             }}
           >
             Published ({published.length})
@@ -217,7 +217,7 @@ export default function SignalAdminPage() {
         </div>
 
         {list.length === 0 && (
-          <div style={{ textAlign: "center", padding: "60px 0", color: "#9AA3B2" }}>
+          <div style={{ textAlign: "center", padding: "60px 0", color: "#8A8F98" }}>
             {tab === "pending" ? "Nothing pending — click Sync now to check feeds." : "Nothing published yet."}
           </div>
         )}
@@ -235,9 +235,9 @@ export default function SignalAdminPage() {
                   textAlign: "left",
                 }}
               >
-                <span style={{ fontSize: "11px", color: "#9AA3B2", transform: collapsed ? "rotate(-90deg)" : "none", display: "inline-block", transition: "transform .15s" }}>▾</span>
-                <span style={{ fontSize: "13px", fontWeight: 700, color: "#0E1B33", textTransform: "uppercase", letterSpacing: "0.05em" }}>{source}</span>
-                <span style={{ fontSize: "11.5px", fontWeight: 600, color: "#6B7280", background: "#EDEEF2", borderRadius: "99px", padding: "2px 9px" }}>{items.length}</span>
+                <span style={{ fontSize: "11px", color: "#8A8F98", transform: collapsed ? "rotate(-90deg)" : "none", display: "inline-block", transition: "transform .15s" }}>▾</span>
+                <span style={{ fontSize: "13px", fontWeight: 700, color: "#0E1621", textTransform: "uppercase", letterSpacing: "0.05em" }}>{source}</span>
+                <span style={{ fontSize: "11.5px", fontWeight: 600, color: "#5E6672", background: "#D8D3C8", borderRadius: "0", padding: "2px 9px" }}>{items.length}</span>
               </button>
               {tab === "pending" && (
                 <div style={{ marginBottom: "10px" }}>
@@ -253,21 +253,21 @@ export default function SignalAdminPage() {
               {!collapsed && items.map((item) => {
                 const draft = drafts[item.id] || { category: "", whyMatters: "" };
                 return (
-                  <div key={item.id} style={{ background: "#fff", borderRadius: "12px", border: "1px solid #E7EAF0", padding: "18px 20px", marginBottom: "14px" }}>
+                  <div key={item.id} style={{ background: "#fff", borderRadius: "0", border: "1px solid #D8D3C8", padding: "18px 20px", marginBottom: "14px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", gap: "12px", marginBottom: "8px" }}>
                       <div>
                         {item.feedPublishedAt && (
-                          <span style={{ fontSize: "11px", color: "#9AA3B2" }}>
+                          <span style={{ fontSize: "11px", color: "#8A8F98" }}>
                             {new Date(item.feedPublishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
                           </span>
                         )}
                       </div>
                     </div>
-                    <a href={item.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: "15px", fontWeight: 700, color: "#111827", lineHeight: 1.4, display: "block", marginBottom: "6px" }}>
+                    <a href={item.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: "15px", fontWeight: 700, color: "#0E1621", lineHeight: 1.4, display: "block", marginBottom: "6px" }}>
                       {item.title}
                     </a>
                     {item.summary && (
-                      <p style={{ fontSize: "12.5px", color: "#6B7280", lineHeight: 1.6, marginBottom: "14px" }}>{item.summary}</p>
+                      <p style={{ fontSize: "12.5px", color: "#5E6672", lineHeight: 1.6, marginBottom: "14px" }}>{item.summary}</p>
                     )}
 
                     {tab === "pending" ? (
@@ -276,10 +276,10 @@ export default function SignalAdminPage() {
                           <button
                             onClick={() => updateDraft(item.id, "category", "")}
                             style={{
-                              fontSize: "11.5px", fontWeight: 600, padding: "5px 12px", borderRadius: "99px",
-                              border: draft.category === "" ? "1px solid #111827" : "1px solid #E7EAF0",
-                              background: draft.category === "" ? "#111827" : "#fff",
-                              color: draft.category === "" ? "#fff" : "#6B7280", cursor: "pointer",
+                              fontSize: "11.5px", fontWeight: 600, padding: "5px 12px", borderRadius: "0",
+                              border: draft.category === "" ? "1px solid #0E1621" : "1px solid #D8D3C8",
+                              background: draft.category === "" ? "#0E1621" : "#fff",
+                              color: draft.category === "" ? "#fff" : "#5E6672", cursor: "pointer",
                             }}
                           >
                             No tag
@@ -289,10 +289,10 @@ export default function SignalAdminPage() {
                               key={cat.value}
                               onClick={() => updateDraft(item.id, "category", cat.value)}
                               style={{
-                                fontSize: "11.5px", fontWeight: 600, padding: "5px 12px", borderRadius: "99px",
-                                border: draft.category === cat.value ? `1px solid ${cat.color}` : "1px solid #E7EAF0",
+                                fontSize: "11.5px", fontWeight: 600, padding: "5px 12px", borderRadius: "0",
+                                border: draft.category === cat.value ? `1px solid ${cat.color}` : "1px solid #D8D3C8",
                                 background: draft.category === cat.value ? cat.bg : "#fff",
-                                color: draft.category === cat.value ? cat.color : "#6B7280", cursor: "pointer",
+                                color: draft.category === cat.value ? cat.color : "#5E6672", cursor: "pointer",
                               }}
                             >
                               {cat.label}
@@ -304,20 +304,20 @@ export default function SignalAdminPage() {
                           onChange={(e) => updateDraft(item.id, "whyMatters", e.target.value)}
                           placeholder="Why this matters (optional, one line)..."
                           style={{
-                            width: "100%", fontSize: "13px", padding: "9px 12px", borderRadius: "8px",
-                            border: "1px solid #E7EAF0", fontFamily: "inherit", resize: "vertical", minHeight: "44px", marginBottom: "10px",
+                            width: "100%", fontSize: "13px", padding: "9px 12px", borderRadius: "0",
+                            border: "1px solid #D8D3C8", fontFamily: "inherit", resize: "vertical", minHeight: "44px", marginBottom: "10px",
                           }}
                         />
                         <div style={{ display: "flex", gap: "8px" }}>
                           <button
                             onClick={() => handlePublish(item.id)}
-                            style={{ fontSize: "12.5px", fontWeight: 700, padding: "7px 16px", borderRadius: "8px", border: "none", background: "#0E1B33", color: "#fff", cursor: "pointer" }}
+                            style={{ fontSize: "12.5px", fontWeight: 700, padding: "7px 16px", borderRadius: "0", border: "none", background: "#0E1621", color: "#fff", cursor: "pointer" }}
                           >
                             Publish
                           </button>
                           <button
                             onClick={() => handleDiscard(item.id)}
-                            style={{ fontSize: "12.5px", fontWeight: 600, padding: "7px 16px", borderRadius: "8px", border: "1px solid #FECACA", background: "#FEF2F2", color: "#EF4444", cursor: "pointer" }}
+                            style={{ fontSize: "12.5px", fontWeight: 600, padding: "7px 16px", borderRadius: "0", border: "1px solid #FECACA", background: "#FEF2F2", color: "#EF4444", cursor: "pointer" }}
                           >
                             Discard
                           </button>
@@ -325,13 +325,13 @@ export default function SignalAdminPage() {
                       </>
                     ) : (
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "8px" }}>
-                        <span style={{ fontSize: "11.5px", color: "#9AA3B2" }}>
+                        <span style={{ fontSize: "11.5px", color: "#8A8F98" }}>
                           {item.category ? SIGNAL_CATEGORIES.find((c) => c.value === item.category)?.label : "No tag"}
                           {item.whyMatters ? " — " + item.whyMatters : ""}
                         </span>
                         <button
                           onClick={() => handleUnpublish(item.id)}
-                          style={{ fontSize: "11.5px", fontWeight: 600, padding: "5px 12px", borderRadius: "7px", border: "1px solid #E7EAF0", background: "#fff", color: "#6B7280", cursor: "pointer" }}
+                          style={{ fontSize: "11.5px", fontWeight: 600, padding: "5px 12px", borderRadius: "0", border: "1px solid #D8D3C8", background: "#fff", color: "#5E6672", cursor: "pointer" }}
                         >
                           Unpublish
                         </button>
@@ -350,11 +350,11 @@ export default function SignalAdminPage() {
           <div
             key={t.id}
             style={{
-              padding: "12px 18px", borderRadius: "10px", fontSize: "13px", fontWeight: 600,
+              padding: "12px 18px", borderRadius: "0", fontSize: "13px", fontWeight: 600,
               color: t.type === "error" ? "#991B1B" : "#065F46",
               background: t.type === "error" ? "#FEF2F2" : "#ECFDF5",
               border: "1px solid " + (t.type === "error" ? "#FECACA" : "#A7F3D0"),
-              boxShadow: "0 8px 24px rgba(14,27,51,.12)", maxWidth: "320px",
+              boxShadow: "none", maxWidth: "320px",
             }}
           >
             {t.text}
