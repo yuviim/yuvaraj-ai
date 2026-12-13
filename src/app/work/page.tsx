@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { enterpriseProjects, independentProjects } from "@/lib/work-data";
+import { enterpriseProjects } from "@/lib/work-data";
 
 export const metadata: Metadata = {
   title: "Work: Enterprise AI and Data Systems",
@@ -16,101 +16,143 @@ export const metadata: Metadata = {
   },
 };
 
+const LAYERS = [
+  { name: "Interface", detail: "Chat · Knowledge · Data" },
+  { name: "Agents", detail: "Text-to-SQL · RAG", accent: true },
+  { name: "Governance", detail: "Role-based access · Sovereign routing" },
+  { name: "Federated query", detail: "Exasol Virtual Schema" },
+];
+const ENGINES = ["Databricks", "Snowflake", "MySQL", "Exasol"];
+
+const BUILDS = [
+  {
+    href: "/nexusretail",
+    label: "Independent builds · On AWS",
+    title: "NexusRetail",
+    text: "A full AWS system, not just a diagram. Every layer designed, deployed and operated in a real account.",
+    facts: [
+      ["Network", "VPC"], ["Compute", "ECS Fargate"], ["Identity", "Cognito"],
+      ["Edge", "WAF"], ["Documents", "Textract"], ["Delivery", "CI/CD"],
+    ],
+  },
+  {
+    href: "/convoy",
+    label: "Independent builds · Local-first",
+    title: "Convoy",
+    text: "A fleet re-optimisation demo running entirely on local Exasol Personal, with live MongoDB federation and no cloud.",
+    facts: [
+      ["Database", "Exasol Personal"], ["Federation", "MongoDB"], ["Access", "Virtual Schema"],
+      ["Optimiser", "In-database UDF"], ["Demand model", "XGBoost"], ["Runs on", "One machine"],
+    ],
+  },
+];
+
 export default function WorkPage() {
   return (
     <div>
       <SiteHeader active="work" />
 
       <main>
-        {/* Intro */}
-        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "64px" }}>
-          <span className="eyebrow">Work</span>
-          <h1 style={{ maxWidth: "880px", marginBottom: "28px" }}>
-            Systems I&rsquo;ve designed, built and <em>delivered</em>.
-          </h1>
-          <p className="lede" style={{ maxWidth: "640px" }}>
-            Two kinds of work. Reference platforms I build end to end on my own, and production systems
-            I&rsquo;ve architected and delivered for enterprise teams in financial services, healthcare
-            and fintech.
-          </p>
+        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "88px" }}>
+          <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", alignItems: "end" }}>
+            <div className="lab">Work</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
+              <h1 className="d-page">Systems I&rsquo;ve designed and delivered.</h1>
+              <p className="intro" style={{ maxWidth: "640px" }}>
+                Six production systems in financial services, healthcare and fintech, and three platforms I built
+                on my own, from architecture to a running deployment.
+              </p>
+            </div>
+          </div>
         </section>
 
-        {/* Independent builds */}
-        <section className="wrap" id="independent" style={{ paddingBottom: "96px" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "24px", borderBottom: "1px solid var(--ink)", paddingBottom: "14px", marginBottom: "0" }}>
-            <h2 style={{ fontSize: "32px" }}>Independent builds</h2>
-            <span className="lab">Built solo, end to end</span>
+        <section className="navy" id="independent">
+          <div className="wrap" style={{ paddingTop: "104px", paddingBottom: "104px" }}>
+            <div className="lab" style={{ marginBottom: "40px" }}>Independent builds &middot; Flagship</div>
+            <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 5fr) minmax(0, 7fr)", gap: "48px 72px", alignItems: "start" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+                <h2 className="d-page">NexusIQ</h2>
+                <p style={{ fontSize: "18px", lineHeight: 1.65, color: "var(--navy-muted)" }}>
+                  A multi-agent AI control plane. Text-to-SQL, RAG and federated query across four data platforms,
+                  with role-based governance and sovereign AI request classification.
+                </p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 28px", paddingTop: "8px" }}>
+                  <Link href="/nexusiq" className="alink">Architecture walkthrough &rarr;</Link>
+                  <Link href="/videos#es" className="alink">Watch the demo</Link>
+                </div>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                {LAYERS.map((l) => (
+                  <div key={l.name} style={{ border: "1px solid " + (l.accent ? "var(--teal-bright)" : "#3A4757"), padding: "18px 24px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: "4px 16px" }}>
+                    <span style={{ fontWeight: 600 }}>{l.name}</span>
+                    <span className={l.accent ? "lab lab-teal" : "lab"}>{l.detail}</span>
+                  </div>
+                ))}
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: "8px" }}>
+                  {ENGINES.map((e) => (
+                    <div key={e} style={{ border: "1px dashed #3A4757", padding: "16px", textAlign: "center", fontSize: "14px" }}>{e}</div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-          {independentProjects.map((p, i) => (
-            <Link key={p.slug} href={p.slug} className="index-row index-row-wide" style={{ padding: "36px 0" }}>
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <div className="lab lab-teal" style={{ marginBottom: "10px" }}>{p.eyebrow}</div>
-                <div className="title" style={{ fontSize: "34px" }}>{p.title}</div>
+        </section>
+
+        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "104px", display: "flex", flexDirection: "column", gap: "88px" }}>
+          {BUILDS.map((b) => (
+            <div key={b.href} className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 5fr) minmax(0, 7fr)", gap: "40px 72px", alignItems: "start", borderTop: "1px solid var(--ink)", paddingTop: "40px" }}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "18px" }}>
+                <span className="lab">{b.label}</span>
+                <h2 className="d-section" style={{ lineHeight: 1.05 }}>{b.title}</h2>
+                <p className="body" style={{ fontSize: "17px" }}>{b.text}</p>
+                <Link href={b.href} className="alink">See the build &rarr;</Link>
               </div>
-              <div>
-                <p className="body" style={{ fontSize: "15.5px", marginBottom: "14px" }}>{p.description}</p>
-                <div className="lab" style={{ fontSize: "11px", lineHeight: 1.8 }}>{p.chips.join(" · ")}</div>
-              </div>
-            </Link>
+              <dl style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", borderTop: "1px solid var(--line)" }}>
+                {b.facts.map(([k, v]) => (
+                  <div key={k} style={{ padding: "22px 20px 22px 0", borderBottom: "1px solid var(--line)" }}>
+                    <dt className="lab">{k}</dt>
+                    <dd style={{ marginTop: "8px", fontSize: "17px", fontWeight: 600 }}>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           ))}
         </section>
 
-        {/* Enterprise delivery */}
-        <section className="band" id="enterprise">
-          <div className="wrap section">
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "24px", borderBottom: "1px solid var(--ink)", paddingBottom: "14px" }}>
-              <h2 style={{ fontSize: "32px" }}>Enterprise delivery</h2>
-              <span className="lab">Six production systems &middot; $16M+ impact</span>
-            </div>
-
+        <section className="wrap" id="enterprise" style={{ paddingBottom: "104px" }}>
+          <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", marginBottom: "32px" }}>
+            <div className="lab">Enterprise case studies</div>
+            <h2 className="d-section">Six production systems, $16M+ in measured business impact.</h2>
+          </div>
+          <div style={{ borderTop: "1px solid var(--ink)" }}>
             {enterpriseProjects.map((p, i) => (
-              <article
-                key={p.title}
-                className="grid-2"
-                style={{ padding: "56px 0", borderBottom: "1px solid var(--line)", alignItems: "start", gap: "56px" }}
-              >
-                <a
-                  href={p.diagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ display: "block", background: "#fff", border: "1px solid var(--line)", aspectRatio: "4/3", cursor: "zoom-in" }}
-                >
-                  <img src={p.diagram} alt={p.diagramAlt} style={{ width: "100%", height: "100%", objectFit: "contain", padding: "20px", display: "block" }} />
-                </a>
-                <div>
-                  <div className="lab" style={{ marginBottom: "14px" }}>
-                    {String(i + 1).padStart(2, "0")} &middot; {p.category}
-                  </div>
-                  <h3 style={{ fontSize: "30px", marginBottom: "16px" }}>{p.title}</h3>
-                  <p className="body" style={{ fontSize: "15.5px", marginBottom: "14px" }}>{p.description}</p>
-                  <p style={{ fontFamily: "var(--serif)", fontStyle: "italic", fontSize: "18px", lineHeight: 1.45, marginBottom: "24px" }}>
-                    {p.impact}
-                  </p>
-                  <dl style={{ borderTop: "1px solid var(--line)", marginBottom: "20px" }}>
-                    {p.metrics.map((m) => (
-                      <div key={m.label} style={{ display: "flex", justifyContent: "space-between", gap: "16px", padding: "10px 0", borderBottom: "1px solid var(--line)" }}>
-                        <dt className="body" style={{ fontSize: "14.5px" }}>{m.label}</dt>
-                        <dd style={{ fontFamily: "var(--serif)", fontSize: "20px" }}>{m.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <div className="lab" style={{ fontSize: "11px", lineHeight: 1.8 }}>{p.stack.join(" · ")}</div>
+              <article key={p.name} className="row stack" style={{ gridTemplateColumns: "72px minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr)", gap: "32px", alignItems: "start", padding: "40px 0" }}>
+                <span className="lab" style={{ paddingTop: "8px" }}>{String(i + 1).padStart(2, "0")}</span>
+                <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <h3 style={{ fontSize: "32px", lineHeight: 1.15 }}>{p.name}</h3>
+                  <span className="lab">{p.sector}</span>
                 </div>
+                <div className="body" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <p>{p.summary}</p>
+                  <span className="mono muted" style={{ fontSize: "13px" }}>{p.tools}</span>
+                  <details className="case-more">
+                    <summary>How it was built</summary>
+                    <p style={{ fontSize: "15px", margin: "12px 0" }}>{p.description}</p>
+                    <a href={p.diagram} target="_blank" rel="noopener noreferrer" className="alink" style={{ fontSize: "14px" }} aria-label={"Architecture diagram: " + p.name}>
+                      Architecture diagram &rarr;
+                    </a>
+                  </details>
+                </div>
+                <span style={{ fontSize: "17px", fontWeight: 600, lineHeight: 1.5, color: "var(--teal)" }}>{p.outcome}</span>
               </article>
             ))}
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="wrap section" style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: "32px", flexWrap: "wrap" }}>
-          <div style={{ maxWidth: "640px" }}>
-            <span className="eyebrow">Hiring in India?</span>
-            <h2>Need someone who has shipped this kind of system before?</h2>
-          </div>
-          <div style={{ display: "flex", gap: "28px", alignItems: "center", flexWrap: "wrap" }}>
-            <Link href="/contact" className="btn btn-pri">Start a conversation</Link>
-            <a href="/cv/Yuvaraj-CV.pdf" download className="ulink" style={{ fontWeight: 600 }}>Download CV</a>
+        <section className="band" style={{ borderTop: "1px solid var(--line)" }}>
+          <div className="wrap" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: "24px", paddingTop: "80px", paddingBottom: "80px" }}>
+            <h2 className="d-cta" style={{ maxWidth: "760px" }}>Want the architecture behind one of these?</h2>
+            <Link href="/contact" className="alink" style={{ fontSize: "18px" }}>Get in touch &rarr;</Link>
           </div>
         </section>
       </main>

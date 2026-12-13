@@ -1,91 +1,81 @@
 import React from "react";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Yuvaraj about senior enterprise AI and data platform architecture roles in India, collaborations or architecture conversations.",
+    "Get in touch with Yuvaraj about senior enterprise AI and data platform architecture roles in India and abroad, collaborations or architecture conversations.",
 };
 
-const LINKS = [
-  { label: "Email", url: "mailto:yuvarajarch17@gmail.com", desc: "yuvarajarch17@gmail.com" },
-  { label: "LinkedIn", url: "https://www.linkedin.com/in/yuvim/", desc: "Connect and message me" },
-  { label: "YouTube", url: "https://www.youtube.com/@yuvarajplatforms", desc: "Architecture deep-dives and walkthroughs" },
-  { label: "GitHub", url: "https://github.com/yuviim", desc: "NexusIQ, this site and other projects" },
-  { label: "Medium", url: "https://medium.com/@yuvii336_72159", desc: "Technical articles and analysis" },
+const EMAIL = "yuvarajarch17@gmail.com";
+
+const REASONS = [
+  "Enterprise AI architecture roles, in India and abroad",
+  "Data platform strategy and federation",
+  "AI governance and sovereign AI",
+  "Exasol evaluations and demos",
+  "Talks and podcasts",
 ];
 
-const TOPICS = [
-  "Enterprise AI architecture",
-  "Data platform strategy",
-  "Agentic AI systems",
-  "MPP databases",
-  "AI governance",
-  "Federated query",
-  "Sovereign AI",
-  "LangGraph and MCP",
+const LINKS = [
+  { label: "Email", text: EMAIL, href: "mailto:" + EMAIL },
+  { label: "Elsewhere", text: "LinkedIn", href: "https://www.linkedin.com/in/yuvim/" },
+  { label: "Watch", text: "YouTube", href: "https://www.youtube.com/@yuvarajplatforms" },
+  { label: "Résumé", text: "Download CV ↓", href: "/cv/Yuvaraj-CV.pdf" },
 ];
 
 export default function ContactPage() {
   return (
     <div>
-      <SiteHeader active="none" />
-
-      <main className="wrap" style={{ paddingTop: "96px", paddingBottom: "112px" }}>
-        <div className="grid-2" style={{ alignItems: "start" }}>
-          <div>
-            <span className="eyebrow">Contact</span>
-            <h1 style={{ marginBottom: "28px" }}>Let&rsquo;s talk <em>architecture</em>.</h1>
-            <p className="lede" style={{ marginBottom: "40px", maxWidth: "520px" }}>
-              I&rsquo;m open to senior enterprise AI and data platform architecture roles across India.
-              Whether you&rsquo;re hiring, want to collaborate or just want to talk through a system
-              design, I&rsquo;d be glad to hear from you.
-            </p>
-
-            <div style={{ borderTop: "1px solid var(--ink)", paddingTop: "24px", marginBottom: "36px" }}>
-              <span className="eyebrow">Looking for</span>
-              <p className="body" style={{ fontSize: "16.5px", maxWidth: "520px" }}>
-                Enterprise AI architecture and data platform roles with product companies, global
-                capability centres and enterprise teams in India. 18+ years of hands-on experience
-                building the systems behind enterprise AI, from analytical databases to multi-agent
-                orchestration. Based in Chennai.
+      <SiteHeader active="contact" />
+      <main>
+        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "112px" }}>
+          <div className="stack" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "40px 96px", alignItems: "start" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
+              <div className="lab">Contact</div>
+              <h1 className="d-page">Let&rsquo;s talk about architecture.</h1>
+              <p className="intro" style={{ maxWidth: "520px" }}>
+                Hiring for an AI architecture role, weighing a data platform decision, or curious how Exasol fits
+                your stack. Write a few lines and I&rsquo;ll come back to you.
               </p>
+              <div style={{ borderTop: "1px solid var(--ink)", paddingTop: "20px" }}>
+                <span className="lab">Good reasons to write</span>
+                <ul style={{ listStyle: "none", marginTop: "8px" }}>
+                  {REASONS.map((r) => (
+                    <li key={r} style={{ fontSize: "17px", padding: "14px 0", borderBottom: "1px solid var(--line)" }}>{r}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
-
-            <div>
-              <span className="eyebrow">Topics I work on</span>
-              <p className="body" style={{ fontSize: "16px", maxWidth: "520px" }}>{TOPICS.join(" · ")}</p>
-            </div>
+            <ContactForm email={EMAIL} />
           </div>
-
-          <div style={{ borderTop: "1px solid var(--ink)" }}>
-            {LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.url}
-                target={link.url.startsWith("mailto:") ? undefined : "_blank"}
-                rel={link.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                className="index-row ed-card"
-                style={{ gridTemplateColumns: "1fr auto", padding: "26px 0" }}
-              >
-                <div>
-                  <div className="ed-card-title" style={{ fontFamily: "var(--serif)", fontSize: "28px", lineHeight: 1.2 }}>{link.label}</div>
-                  <div className="body" style={{ fontSize: "15px", marginTop: "4px" }}>{link.desc}</div>
-                </div>
-                <span className="lab" aria-hidden>&rarr;</span>
-              </a>
+        </section>
+        <section className="band" style={{ borderTop: "1px solid var(--line)" }}>
+          <div className="wrap stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) repeat(4, minmax(0, 1fr))", gap: "32px", paddingTop: "56px", paddingBottom: "56px", fontSize: "17px" }}>
+            {LINKS.map((l) => (
+              <div key={l.label} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "8px" }}>
+                <span className="lab">{l.label}</span>
+                <a
+                  href={l.href}
+                  className="alink"
+                  style={{ overflowWrap: "anywhere" }}
+                  download={l.href.endsWith(".pdf") ? true : undefined}
+                  {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {l.text}
+                </a>
+              </div>
             ))}
-            <div style={{ marginTop: "28px", display: "flex", gap: "28px", flexWrap: "wrap" }}>
-              <a href="/cv/Yuvaraj-CV.pdf" download className="btn btn-pri">Download CV</a>
-              <Link href="/work" className="ulink" style={{ fontWeight: 600, alignSelf: "center" }}>See the work</Link>
+            <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+              <span className="lab">Time zone</span>
+              <span>Chennai, UTC+5:30</span>
             </div>
           </div>
-        </div>
+        </section>
       </main>
-
       <SiteFooter />
     </div>
   );

@@ -1,194 +1,113 @@
 import React from "react";
+import Link from "next/link";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SIGNAL_CATEGORIES } from "@/lib/signalFeeds";
-import type { Metadata } from "next";
-
-export const revalidate = 300;
+import { SIGNAL_CATEGORIES, SIGNAL_FEEDS } from "@/lib/signalFeeds";
 
 export const metadata: Metadata = {
-  title: "Radar — Daily AI Architecture Signal",
-  description: "A running log of what matters in enterprise AI and data platforms — curated, not aggregated.",
+  title: "Signals — What shipped in AI, for architects",
+  description: "What matters in enterprise AI and data platforms, with an architect's read on each item. Curated, not aggregated.",
 };
 
-interface SignalItemRow {
-  id: string;
-  title: string;
-  url: string;
-  source: string;
-  summary: string | null;
-  category: string | null;
-  whyMatters: string | null;
-  publishedAt: Date | null;
+const TZ = "Asia/Kolkata";
+const dayKey = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: TZ });
+
+function dayHeading(d: Date) {
+  const sameYear = dayKey(d).slice(0, 4) === dayKey(new Date()).slice(0, 4);
+  return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: sameYear ? undefined : "numeric", timeZone: TZ });
 }
 
-// Source accent colors — drawn from the site's existing palette family
-// rather than each company's own brand colors.
-const sourceAccent: Record<string, string> = {
-  OpenAI: "#10B981",
-  "Google DeepMind": "#7C3AED",
-  "Hugging Face": "#F59E0B",
-  AWS: "#F59E0B",
-  "Google Cloud": "#0B6B5B",
-  Azure: "#0B6B5B",
-  Snowflake: "#63C7DE",
-};
-const defaultAccent = "#6B7280";
-
-function dayKey(d: Date) {
-  return d.toISOString().slice(0, 10);
-}
-
-function formatDayHeading(d: Date) {
-  const today = new Date();
-  const key = dayKey(d);
-  if (key === dayKey(today)) return "Today";
-  const yesterday = new Date(today);
-  yesterday.setDate(yesterday.getDate() - 1);
-  if (key === dayKey(yesterday)) return "Yesterday";
-  return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
-}
-
-export default async function RadarPage() {
-  const items: SignalItemRow[] = await prisma.signalItem.findMany({
+export default async function SignalsPage({ searchParams }: { searchParams: { source?: string } }) {
+  const all = await prisma.signalItem.findMany({
     where: { status: "PUBLISHED" },
-    orderBy: [{ publishedAt: "desc" }],
+    orderBy: { publishedAt: "desc" },
     take: 60,
   });
+  const sources = Array.from(new Set(all.map((i) => i.source))).sort();
+  const active = sources.find((s) => s === searchParams.source);
+  const items = active ? all.filter((i) => i.source === active) : all;
 
-  // Group into date buckets — this is a log, so the date is real structure,
-  // not decoration.
-  const groups: { key: string; date: Date; items: SignalItemRow[] }[] = [];
+  const days: { key: string; date: Date; items: typeof items }[] = [];
   for (const item of items) {
-    const d = item.publishedAt ? new Date(item.publishedAt) : new Date();
-    const key = dayKey(d);
-    const existing = groups.find((g) => g.key === key);
-    if (existing) existing.items.push(item);
-    else groups.push({ key, date: d, items: [item] });
+    const date = item.publishedAt ?? item.createdAt;
+    const key = dayKey(date);
+    const day = days.find((d) => d.key === key);
+    if (day) day.items.push(item);
+    else days.push({ key, date, items: [item] });
   }
 
   return (
     <div>
-      <SiteHeader active="radar" />
-      <main className="wrap" style={{ paddingTop: "48px", paddingBottom: "72px" }}>
-        <div style={{ marginBottom: "8px", maxWidth: "640px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
-            <span style={{ position: "relative", display: "inline-flex", width: "9px", height: "9px" }}>
-              <span
-                style={{
-                  position: "absolute", inset: 0, borderRadius: "50%",
-                  background: "var(--cyan)", opacity: 0.5,
-                  animation: "radar-ping 2.2s cubic-bezier(0,0,0.2,1) infinite",
-                }}
-              />
-              <span style={{ position: "relative", width: "9px", height: "9px", borderRadius: "50%", background: "var(--cyan)" }} />
-            </span>
-            <div className="eyebrow" style={{ margin: 0 }}>Daily AI Architecture</div>
-          </div>
-          <h1 style={{ marginBottom: "14px" }}>Radar.</h1>
-          <p style={{ color: "#6B7280", fontSize: "15px", lineHeight: 1.7 }}>
-            A running log of what matters in enterprise AI and data platforms &mdash; releases,
-            architecture shifts, and the occasional career note. Curated by hand, not aggregated.
-          </p>
-        </div>
-
-        <div style={{ display: "flex", gap: "18px", flexWrap: "wrap", margin: "28px 0 40px", alignItems: "center" }}>
-          {SIGNAL_CATEGORIES.map((cat) => (
-            <div key={cat.value} style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#6B7280" }}>
-              <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: cat.color, display: "inline-block" }} />
-              {cat.label}
+      <SiteHeader active="signals" />
+      <main>
+        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "72px" }}>
+          <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", alignItems: "end" }}>
+            <div className="lab">Signals &middot; Curated by hand</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+              <h1 className="d-page">What shipped in AI, and what it means for enterprise architecture.</h1>
+              <p className="intro" style={{ maxWidth: "640px" }}>
+                Picked from vendor release notes and research feeds. What changed, and why an architect should care.
+              </p>
             </div>
-          ))}
-          <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#9AA3B2" }}>
-            <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#D1D5DB", display: "inline-block" }} />
-            No tag
           </div>
-        </div>
+        </section>
 
-        {groups.length === 0 ? (
-          <div style={{ textAlign: "center", padding: "60px 0", color: "#9AA3B2" }}>
-            Nothing published yet — check back soon.
-          </div>
-        ) : (
-          <div style={{ display: "flex", flexDirection: "column", gap: "36px", maxWidth: "760px" }}>
-            {groups.map((group) => (
-              <div key={group.key}>
-                <div
-                  className="mono"
-                  style={{
-                    fontSize: "11px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase",
-                    color: "#9AA3B2", marginBottom: "14px", display: "flex", alignItems: "center", gap: "12px",
-                  }}
-                >
-                  {formatDayHeading(group.date)}
-                  <span style={{ flex: 1, height: "1px", background: "var(--line)" }} />
-                </div>
-
-                <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                  {group.items.map((item) => {
-                    const cat = SIGNAL_CATEGORIES.find((c) => c.value === item.category);
-                    const accent = sourceAccent[item.source] || defaultAccent;
-                    return (
-                      <a
-                        key={item.id}
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="card"
-                        style={{
-                          display: "block", padding: "16px 18px 16px 16px", textDecoration: "none", color: "inherit",
-                          borderLeft: `3px solid ${accent}`, transition: "box-shadow .15s, transform .15s",
-                        }}
-                      >
-                        <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px", flexWrap: "wrap" }}>
-                          <span
-                            className="mono"
-                            style={{ fontSize: "11px", fontWeight: 700, color: accent, textTransform: "uppercase", letterSpacing: "0.05em" }}
-                          >
-                            {item.source}
-                          </span>
-                          {cat && (
-                            <span style={{ width: "5px", height: "5px", borderRadius: "50%", background: cat.color, display: "inline-block" }} />
-                          )}
-                          {item.publishedAt && (
-                            <span style={{ fontSize: "11px", color: "#9AA3B2" }}>
-                              {new Date(item.publishedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}
-                            </span>
-                          )}
-                        </div>
-                        <div style={{ fontSize: "15.5px", fontWeight: 700, color: "#111827", lineHeight: 1.4, marginBottom: item.whyMatters ? "6px" : 0 }}>
-                          {item.title}
-                        </div>
-                        {item.whyMatters && (
-                          <div style={{ fontSize: "13px", color: "#6B7280", lineHeight: 1.5, fontStyle: "italic" }}>
-                            {item.whyMatters}
-                          </div>
-                        )}
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
+        {sources.length > 1 && (
+          <section style={{ borderTop: "1px solid var(--line)" }}>
+            <div className="wrap" style={{ paddingTop: "18px", paddingBottom: "18px" }}>
+              <nav aria-label="Signal sources" className="site-links">
+                <Link href="/radar" aria-current={!active ? "page" : undefined}>All</Link>
+                {sources.map((s) => (
+                  <Link key={s} href={"/radar?source=" + encodeURIComponent(s)} aria-current={active === s ? "page" : undefined}>{s}</Link>
+                ))}
+              </nav>
+            </div>
+          </section>
         )}
+
+        <section style={{ borderTop: "1px solid var(--line)" }}>
+          <div className="wrap stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 8fr) minmax(0, 4fr)", gap: "72px", alignItems: "start", paddingTop: "72px", paddingBottom: "104px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "64px" }}>
+              {days.length === 0 && <p className="intro">Nothing published yet. Check back soon.</p>}
+              {days.map((day) => (
+                <div key={day.key}>
+                  <h2 style={{ fontSize: "34px", letterSpacing: "-0.01em", marginBottom: "8px" }}>{dayHeading(day.date)}</h2>
+                  <div style={{ borderTop: "1px solid var(--ink)" }}>
+                    {day.items.map((item) => {
+                      const cat = SIGNAL_CATEGORIES.find((c) => c.value === item.category);
+                      return (
+                        <article key={item.id} className="row stack" style={{ gridTemplateColumns: "150px minmax(0, 1fr)", gap: "28px", padding: "30px 0", alignItems: "start" }}>
+                          <span className="lab" style={{ paddingTop: "6px" }}>
+                            {item.source}
+                            {cat && <span style={{ display: "block", color: "var(--teal)" }}>{cat.label}</span>}
+                          </span>
+                          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                            <a href={item.url} target="_blank" rel="noopener noreferrer">
+                              <h3 className="t" style={{ fontSize: "26px", lineHeight: 1.3, color: "inherit" }}>{item.title}</h3>
+                            </a>
+                            {item.whyMatters && (
+                              <p className="body">
+                                <span style={{ fontWeight: 600, color: "var(--teal)" }}>Architect&rsquo;s read.</span> {item.whyMatters}
+                              </p>
+                            )}
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <aside className="body" style={{ borderTop: "1px solid var(--ink)", paddingTop: "20px", display: "flex", flexDirection: "column", gap: "10px", fontSize: "15px" }}>
+              <span className="lab">Sources</span>
+              {SIGNAL_FEEDS.map((f) => <span key={f.source}>{f.source}</span>)}
+            </aside>
+          </div>
+        </section>
       </main>
       <SiteFooter />
-
-      <style>{`
-        @keyframes radar-ping {
-          0% { transform: scale(1); opacity: 0.5; }
-          75%, 100% { transform: scale(2.8); opacity: 0; }
-        }
-        a.card:hover {
-          box-shadow: 0 4px 16px rgba(14,27,51,.08);
-          transform: translateY(-1px);
-        }
-        @media (prefers-reduced-motion: reduce) {
-          [style*="radar-ping"] { animation: none !important; }
-        }
-      `}</style>
     </div>
   );
 }

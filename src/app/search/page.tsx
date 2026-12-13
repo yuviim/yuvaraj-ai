@@ -3,7 +3,8 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ContentStream } from "@/components/ContentStream";
+import { LibraryBar } from "@/components/LibraryBar";
+import { EntryList } from "@/components/EntryList";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export default async function SearchPage({
 }: {
   searchParams: { q?: string };
 }) {
-  const q = (searchParams.q || "").trim();
+  const q = (typeof searchParams.q === "string" ? searchParams.q : "").trim();
 
   const results = q.length > 0
     ? await prisma.contentItem.findMany({
@@ -33,25 +34,27 @@ export default async function SearchPage({
 
   return (
     <div>
-      <SiteHeader active="none" />
-      <main className="wrap" style={{ paddingTop: "48px", paddingBottom: "72px" }}>
-        <div className="eyebrow">Search</div>
-        <h1 style={{ fontSize: "28px", marginBottom: "8px" }}>
-          {q ? <>Results for &ldquo;{q}&rdquo;</> : "Search the library"}
-        </h1>
-        <p style={{ color: "#6B7280", fontSize: "14px", marginBottom: "24px" }}>
-          {q
-            ? results.length + (results.length === 1 ? " item" : " items") + " found across articles, videos, notes, and diagrams."
-            : "Type a keyword in the search bar above — e.g. federation, governance, MCP, virtual schema."}
-        </p>
-
-        {q && results.length === 0 && (
-          <div style={{ textAlign: "center", padding: "60px 0", color: "#6B7280" }}>
-            <p>No results for &ldquo;{q}&rdquo;. Try a broader term, or browse the <Link href="/" style={{ color: "#0B6B5B", fontWeight: 600 }}>Architecture Library</Link>.</p>
+      <SiteHeader active="library" />
+      <main>
+        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "56px" }}>
+          <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", alignItems: "end" }}>
+            <div className="lab">
+              Search{q ? <> &middot; {results.length} {results.length === 1 ? "result" : "results"}</> : null}
+            </div>
+            <h1 className="d-band">{q ? <>Results for &ldquo;{q}&rdquo;</> : "Search the library."}</h1>
           </div>
-        )}
-
-        <ContentStream items={results} />
+        </section>
+        <LibraryBar query={q} />
+        <section className="wrap" style={{ paddingTop: "72px", paddingBottom: "104px" }}>
+          {results.length > 0 ? (
+            <EntryList items={results} showTopic />
+          ) : (
+            <p className="intro">
+              {q ? "Nothing matched. Try a broader term, or browse " : "Try a keyword such as federation, governance, MCP or virtual schema, or browse "}
+              <Link href="/articles" className="alink">the full library</Link>.
+            </p>
+          )}
+        </section>
       </main>
       <SiteFooter />
     </div>

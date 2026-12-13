@@ -223,7 +223,7 @@ export default function ConvoyPage() {
           <div className="eyebrow">Decisions I&rsquo;d Defend</div>
           <h2 style={{ marginBottom: "8px" }}>Trade-offs made on purpose, not by default.</h2>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "14px", marginBottom: "48px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "14px", marginBottom: "48px" }}>
           {decisions.map((d) => (
             <div key={d.t} className="card" style={{ padding: "18px 20px" }}>
               <h4 style={{ fontSize: "13.5px", fontWeight: 700, marginBottom: "8px" }}>{d.t}</h4>

@@ -2,8 +2,8 @@
 import React from "react";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
-import { PillarPill } from "@/components/PillarPill";
-import { SourceBadge } from "@/components/SourceBadge";
+import { FORMAT_LABELS, PILLAR_META, cleanTitle, formatDate, getSeries, youTubeId } from "@/lib/library";
+import { getHeadings } from "@/lib/headings";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -47,85 +47,114 @@ export default async function ArticlePage({ params }: { params: { slug: string }
 
   if (!item || !(await canView(item.status))) return notFound();
 
-  const formatLabel: Record<string, string> = {
-    ARTICLE: "Article",
-    VIDEO: "Video",
-    NOTE: "Note",
-    DIAGRAM: "Diagram",
-    RESEARCH: "Research",
-  };
-  const published = item.publishedAt
-    ? new Date(item.publishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })
-    : "Draft";
+  const siblings = await prisma.contentItem.findMany({
+    where: { pillar: item.pillar, status: "PUBLISHED" },
+    select: { id: true, title: true, slug: true, pillar: true, format: true, publishedAt: true },
+  });
+  const series = getSeries(item.pillar, siblings);
+  const at = series.findIndex((e) => e.item.id === item.id);
+  const current = at >= 0 ? series[at] : null;
+  const prev = at > 0 ? series[at - 1] : null;
+  const next = at >= 0 && at < series.length - 1 ? series[at + 1] : null;
+  const last = series.length > 0 ? series[series.length - 1].n : 0;
+  const episodeLabel = (n: number) => (n === 0 ? "Introduction" : "Episode " + n);
+
+  const topic = PILLAR_META[item.pillar];
+  const headings = getHeadings(item.body || "");
+  const hasVideo = Boolean(youTubeId(item.body));
+  const section = item.format === "VIDEO" ? "videos" : item.format === "RESEARCH" ? "research" : "library";
+  const tags = (item.tags || "").split(",").map((t: string) => t.trim()).filter(Boolean);
 
   return (
     <div>
-      <SiteHeader active="library" />
+      <SiteHeader active={section} />
 
-      <main style={{ paddingTop: "72px", paddingBottom: "96px", overflow: "visible" }}>
-        <header className="wrap-narrow" style={{ maxWidth: "880px", marginBottom: "48px" }}>
-          <div style={{ marginBottom: "40px" }}>
-            <Link href="/articles" className="ulink" style={{ fontSize: "14px", fontWeight: 600 }}>
-              &larr; Library
-            </Link>
-          </div>
-
-          <div style={{ display: "flex", gap: "18px", alignItems: "baseline", marginBottom: "22px", flexWrap: "wrap" }}>
-            <PillarPill pillar={item.pillar} />
-            <span className="lab">{formatLabel[item.format] || item.format}</span>
-            <SourceBadge source={item.source} />
-          </div>
-
-          <h1 className="article-title" style={{ marginBottom: "20px" }}>{item.title}</h1>
-
-          {item.subtitle ? (
-            <p className="lede" style={{ fontSize: "21px", fontFamily: "var(--serif)", fontStyle: "italic", color: "var(--body)", marginBottom: "28px" }}>
-              {item.subtitle}
-            </p>
-          ) : null}
-
-          <div
-            className="lab"
-            style={{ display: "flex", gap: "18px", alignItems: "baseline", flexWrap: "wrap", borderTop: "1px solid var(--ink)", borderBottom: "1px solid var(--line)", padding: "14px 0" }}
-          >
-            <span>By Yuvaraj</span>
-            <span>{published}</span>
-            {item.readingTimeMin ? <span>{item.readingTimeMin} min read</span> : null}
-            {item.sourceUrl ? (
-              <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="ulink" style={{ marginLeft: "auto", textTransform: "none", letterSpacing: 0, fontFamily: "var(--sans)", fontSize: "14px" }}>
-                View original
-              </a>
-            ) : null}
-          </div>
-        </header>
-
-        {/* ARTICLE BODY */}
-        <article className="wrap-narrow article-body" style={{ maxWidth: "720px", lineHeight: 1.75, color: "var(--body)" }}>
-          <MarkdownRenderer content={item.body || ""} />
-
-          {item.tags ? (
-            <div className="lab" style={{ marginTop: "56px", paddingTop: "18px", borderTop: "1px solid var(--line)", lineHeight: 1.9 }}>
-              {item.tags
-                .split(",")
-                .map((tag: string) => tag.trim())
-                .filter(Boolean)
-                .join(" \u00B7 ")}
+      <main>
+        <article>
+          <header className="wrap" style={{ paddingTop: "80px", paddingBottom: "64px" }}>
+            <div style={{ maxWidth: "920px", display: "flex", flexDirection: "column", gap: "28px" }}>
+              <nav aria-label="Breadcrumb" className="lab" style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+                <Link href="/articles">Library</Link>
+                <span aria-hidden>/</span>
+                <Link href={"/hub/" + item.pillar.toLowerCase()}>{topic?.title ?? item.pillar}</Link>
+                <span aria-hidden>/</span>
+                <span>{current ? (current.n === 0 ? "Introduction" : `Episode ${current.n} of ${last}`) : FORMAT_LABELS[item.format] || item.format}</span>
+              </nav>
+              <h1 className="d-article">{cleanTitle(item.title)}</h1>
+              {item.subtitle && (
+                <p className="body" style={{ fontFamily: "var(--serif)", fontStyle: "italic", fontSize: "26px", lineHeight: 1.4 }}>{item.subtitle}</p>
+              )}
+              <div className="body" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 28px", paddingTop: "12px", fontSize: "15px" }}>
+                <span style={{ fontWeight: 600, color: "var(--ink)" }}>Yuvaraj</span>
+                <span>{formatDate(item.publishedAt)}</span>
+                {item.readingTimeMin && item.format !== "VIDEO" ? <span>{item.readingTimeMin} min read</span> : null}
+                {hasVideo && item.format !== "VIDEO" && <a href="#video" className="alink">Watch the episode &rarr;</a>}
+                {item.sourceUrl && (
+                  <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="alink">View original</a>
+                )}
+              </div>
             </div>
-          ) : null}
+          </header>
 
-          <div style={{ marginTop: "56px", borderTop: "1px solid var(--ink)", paddingTop: "28px", display: "flex", justifyContent: "space-between", alignItems: "end", gap: "24px", flexWrap: "wrap" }}>
-            <div>
-              <span className="eyebrow">Continue reading</span>
-              <div style={{ fontFamily: "var(--serif)", fontSize: "26px", lineHeight: 1.2 }}>More from the library.</div>
-            </div>
-            <div style={{ display: "flex", gap: "24px", alignItems: "center", flexWrap: "wrap" }}>
-              <Link href={"/hub/" + item.pillar.toLowerCase()} className="ulink" style={{ fontSize: "15px", fontWeight: 600 }}>
-                This topic
-              </Link>
-              <Link href="/articles" className="btn btn-pri">Browse the library</Link>
+          <div className="wrap" style={{ paddingBottom: "96px" }}>
+            <div className="article-grid">
+              {headings.length > 1 ? (
+                <nav aria-label="In this article" className="toc hide-m">
+                  <span className="lab" style={{ marginBottom: "6px" }}>In this article</span>
+                  {headings.map((h, i) => <a key={h.id + i} href={"#" + h.id}>{h.text}</a>)}
+                </nav>
+              ) : (
+                <div className="hide-m" />
+              )}
+              <div className="reading article-body">
+                <MarkdownRenderer content={item.body || ""} />
+                {tags.length > 0 && (
+                  <div className="lab" style={{ marginTop: "56px", paddingTop: "18px", borderTop: "1px solid var(--line)", lineHeight: 1.9 }}>
+                    {tags.join(" \u00B7 ")}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </article>
+
+        {(prev || next) && (
+          <nav aria-label="Series" style={{ borderTop: "1px solid var(--line)" }}>
+            <div className="wrap stack" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
+              {prev ? (
+                <Link href={"/" + prev.item.slug} style={{ padding: "44px 40px 44px 0", display: "flex", flexDirection: "column", gap: "12px" }}>
+                  <span className="lab">&larr; {episodeLabel(prev.n)}</span>
+                  <span className="t" style={{ fontFamily: "var(--serif)", fontSize: "28px", lineHeight: 1.25 }}>{cleanTitle(prev.item.title)}</span>
+                </Link>
+              ) : (
+                <span className="hide-m" />
+              )}
+              {next && (
+                <Link href={"/" + next.item.slug} className="ta-r series-next" style={{ padding: "44px 0 44px 40px", display: "flex", flexDirection: "column", gap: "12px" }}>
+                  <span className="lab">{episodeLabel(next.n)} &rarr;</span>
+                  <span className="t" style={{ fontFamily: "var(--serif)", fontSize: "28px", lineHeight: 1.25 }}>{cleanTitle(next.item.title)}</span>
+                </Link>
+              )}
+            </div>
+          </nav>
+        )}
+
+        <section style={{ borderTop: "1px solid var(--line)" }}>
+          <div className="wrap stack" style={{ display: "grid", gridTemplateColumns: "120px minmax(0, 1fr) auto", gap: "32px", alignItems: "center", paddingTop: "72px", paddingBottom: "96px" }}>
+            <img src="/images/yuvaraj-profile.png" alt="" style={{ width: "120px", height: "150px", objectFit: "cover", display: "block" }} />
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px", maxWidth: "620px" }}>
+              <span style={{ fontFamily: "var(--serif)", fontSize: "26px", lineHeight: 1.2 }}>Yuvaraj</span>
+              <span className="body" style={{ lineHeight: 1.6 }}>
+                Enterprise AI &amp; Platform Architect at Exasol and founding member of its India team. 18 years
+                designing data and AI systems.
+              </span>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "12px", fontSize: "15px" }}>
+              <Link href="/about" className="alink">About me</Link>
+              <Link href="/contact" className="alink">Get in touch</Link>
+            </div>
+          </div>
+        </section>
       </main>
 
       <SiteFooter />

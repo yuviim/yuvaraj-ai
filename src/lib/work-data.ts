@@ -9,6 +9,12 @@ export interface Project {
   stack: string[];
   diagram: string;
   diagramAlt: string;
+  // Short version shown in the case-study row
+  name: string;
+  sector: string;
+  summary: string;
+  tools: string;
+  outcome: string;
 }
 
 export const enterpriseProjects: Project[] = [
@@ -25,6 +31,11 @@ export const enterpriseProjects: Project[] = [
     stack: ["Python", "Azure", "React", "LangChain", "LangGraph", "OpenAI", "Power Automate"],
     diagram: "/images/projects/vendor-intelligence.png",
     diagramAlt: "Vendor Intelligence Automation — Knowledge Bot architecture flow",
+    name: "Vendor Intelligence Automation",
+    sector: "Financial services",
+    summary: "Faster vendor decisions and multi-channel communications on one AI platform.",
+    tools: "Python · Azure · React · LangChain",
+    outcome: "$3M+ saved a year · +85% decision speed",
   },
   {
     title: "Document Intelligence Platform",
@@ -39,6 +50,11 @@ export const enterpriseProjects: Project[] = [
     stack: ["Python", "LangChain", "OpenAI", "Document AI", "Vertex AI", "Neo4j", "React"],
     diagram: "/images/projects/document-intelligence.png",
     diagramAlt: "Document Intelligence Platform — Google Cloud architecture",
+    name: "Document Intelligence Platform",
+    sector: "Multi-geography compliance",
+    summary: "Multi-tenant document intelligence for onboarding across regions.",
+    tools: "Python · LangChain · OpenAI · Document AI",
+    outcome: "−60% onboarding time",
   },
   {
     title: "Invoice Intelligence Platform",
@@ -54,6 +70,11 @@ export const enterpriseProjects: Project[] = [
     stack: ["Python", "GCP", "React", "Gemini Flash", "Document AI", "BigQuery", "SQL", "Cloud Logging"],
     diagram: "/images/projects/invoice-intelligence.png",
     diagramAlt: "Invoice Intelligence Platform — SharePoint to GCP multi-cloud architecture",
+    name: "Invoice Intelligence Platform",
+    sector: "Finance automation",
+    summary: "A fully manual invoice process that took days per cycle, moved to SharePoint, GCP Document AI and BigQuery.",
+    tools: "Python · GCP · React · Gemini Flash",
+    outcome: "$1.5M saved a year · −70% manual effort · +40% accuracy",
   },
   {
     title: "GenAI Rule Platform — US Healthcare",
@@ -68,6 +89,11 @@ export const enterpriseProjects: Project[] = [
     stack: ["AWS", "React", "FlanT5 Model", "Textract", "SQL", "Python"],
     diagram: "/images/projects/genai-rule-platform.png",
     diagramAlt: "GenAI Rule Platform — AWS healthcare automation architecture",
+    name: "GenAI Rule Platform",
+    sector: "US healthcare",
+    summary: "Automating policy logic creation and medical reviews for claims.",
+    tools: "AWS · React · FlanT5 · Textract",
+    outcome: "−90% cycle time · +70% efficiency",
   },
   {
     title: "Recommendation Engine — Fintech SaaS",
@@ -82,6 +108,11 @@ export const enterpriseProjects: Project[] = [
     stack: ["Python", "AWS", "Decision Tree", "Collaborative Filtering", "React", "Power BI"],
     diagram: "/images/projects/recommendation-engine.png",
     diagramAlt: "Recommendation Engine — Fintech SaaS platform architecture",
+    name: "Recommendation Engine",
+    sector: "Fintech SaaS, 7+ banks",
+    summary: "An enterprise recommendation engine delivered across banking clients.",
+    tools: "Python · AWS · Collaborative filtering",
+    outcome: "AED 4M+ revenue · +20% client retention",
   },
   {
     title: "ML Lending Platform — B2C Fintech",
@@ -97,6 +128,11 @@ export const enterpriseProjects: Project[] = [
     stack: ["Python", "Scikit-Learn", "Gradient Boost", "Logistic Regression", "React", "SQL"],
     diagram: "/images/projects/lending-platform.png",
     diagramAlt: "ML-Powered Loan Underwriting Workflow",
+    name: "ML Lending Platform",
+    sector: "B2C fintech",
+    summary: "ML-powered loan underwriting, delivered with teams of 60+.",
+    tools: "Python · scikit-learn · Gradient boosting",
+    outcome: "−20% default rate · −35% post-launch issues",
   },
 ];
 

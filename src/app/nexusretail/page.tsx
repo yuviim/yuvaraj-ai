@@ -175,7 +175,7 @@ export default function NexusRetailPage() {
           <div className="eyebrow">Decisions I&rsquo;d Defend</div>
           <h2 style={{ marginBottom: "8px" }}>Trade-offs made on purpose, not by default.</h2>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "14px", marginBottom: "48px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "14px", marginBottom: "48px" }}>
           {decisions.map((d) => (
             <div key={d.t} className="card" style={{ padding: "18px 20px" }}>
               <h4 style={{ fontSize: "13.5px", fontWeight: 700, marginBottom: "8px" }}>{d.t}</h4>
@@ -190,7 +190,7 @@ export default function NexusRetailPage() {
           <h2 style={{ marginBottom: "18px" }}>What it runs on.</h2>
         </div>
         <div className="card" style={{ padding: "22px 24px", marginBottom: "48px" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "18px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "18px" }}>
             <div>
               <div style={{ fontSize: "11px", fontWeight: 700, color: "#9AA3B2", marginBottom: "8px", textTransform: "uppercase", letterSpacing: "0.05em" }}>Cloud &amp; IaC</div>
               <p style={{ fontSize: "12.5px", color: "#374151", lineHeight: 1.7 }}>

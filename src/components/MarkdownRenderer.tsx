@@ -2,6 +2,7 @@
 "use client";
 
 import React from "react";
+import { headingText, slugify } from "@/lib/headings";
 
 interface MarkdownRendererProps {
   content: string;
@@ -119,6 +120,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
   const lines = content.split("\n");
   const elements: React.ReactNode[] = [];
   let key = 0;
+  let videoSeen = false;
   let inCodeBlock = false;
   let codeLines: string[] = [];
 
@@ -162,7 +164,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     const youtubeId = getYouTubeId(line.trim());
     if (youtubeId && line.trim().length < 100) {
       elements.push(
-        <div key={key++} style={{ margin: "32px 0", border: "1px solid var(--line)", overflow: "hidden", aspectRatio: "16/9" }}>
+        <div key={key++} id={videoSeen ? undefined : "video"} style={{ margin: "32px 0", border: "1px solid var(--line)", overflow: "hidden", aspectRatio: "16/9" }}>
           <iframe
             width="100%"
             height="100%"
@@ -173,6 +175,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           />
         </div>
       );
+      videoSeen = true;
       continue;
     }
 
@@ -182,21 +185,13 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
       continue;
     }
 
-    // Heading 1: # text
-    if (line.startsWith("# ")) {
+    // Section headings: "# text", "## text", or a bold line written as a title.
+    // The page title is the only h1, so "# " renders as a section heading too.
+    const section = headingText(line);
+    if (section) {
       elements.push(
-        <h1 key={key++} style={{ fontSize: "38px", margin: "56px 0 18px", lineHeight: 1.15 }}>
-          {parseInline(line.slice(2))}
-        </h1>
-      );
-      continue;
-    }
-
-    // Heading 2: ## text
-    if (line.startsWith("## ")) {
-      elements.push(
-        <h2 key={key++} style={{ fontSize: "31px", margin: "52px 0 16px", lineHeight: 1.2 }}>
-          {parseInline(line.slice(3))}
+        <h2 key={key++} id={slugify(section)} style={{ fontSize: "26px", fontWeight: 600, margin: "52px 0 16px", lineHeight: 1.3, letterSpacing: "-0.01em" }}>
+          {parseInline(section)}
         </h2>
       );
       continue;
@@ -205,7 +200,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     // Heading 3: ### text
     if (line.startsWith("### ")) {
       elements.push(
-        <h3 key={key++} style={{ fontSize: "24px", margin: "40px 0 12px", lineHeight: 1.3 }}>
+        <h3 key={key++} style={{ fontSize: "21px", fontWeight: 600, margin: "40px 0 12px", lineHeight: 1.3 }}>
           {parseInline(line.slice(4))}
         </h3>
       );
@@ -218,14 +213,14 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         <blockquote
           key={key++}
           style={{
-            borderLeft: "2px solid var(--teal)",
-            paddingLeft: "24px",
+            borderLeft: "1px solid var(--ink)",
+            padding: "8px 0 8px 32px",
             color: "var(--ink)",
-            margin: "32px 0",
+            margin: "36px 0",
             fontStyle: "italic",
             fontFamily: "var(--serif)",
-            fontSize: "23px",
-            lineHeight: 1.45,
+            fontSize: "clamp(25px, 2.6vw, 34px)",
+            lineHeight: 1.3,
           }}
         >
           {parseInline(line.slice(2))}
