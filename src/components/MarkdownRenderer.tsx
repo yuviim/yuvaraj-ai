@@ -2,6 +2,7 @@
 "use client";
 
 import React from "react";
+import { parseTable } from "@/lib/tables";
 
 interface MarkdownRendererProps {
   content: string;
@@ -304,6 +305,44 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           )}
         </figure>
       );
+      continue;
+    }
+
+    // Table: header row, separator row, then body rows
+    const table = parseTable(lines, i);
+    if (table) {
+      const cell = (c: number): React.CSSProperties => ({
+        padding: "10px 16px 10px 0",
+        minWidth: "110px",
+        textAlign: table.align[c] ?? "left",
+        verticalAlign: "top",
+        borderBottom: "1px solid var(--line)",
+      });
+      elements.push(
+        <div key={key++} role="region" aria-label="Table" tabIndex={0} style={{ overflowX: "auto", margin: "28px 0" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.88em", lineHeight: 1.5 }}>
+            <thead>
+              <tr>
+                {table.header.map((text, c) => (
+                  <th key={c} scope="col" style={{ ...cell(c), fontWeight: 600, color: "var(--ink)", borderBottom: "1px solid var(--ink)" }}>
+                    {parseInline(text)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row, r) => (
+                <tr key={r}>
+                  {row.map((text, c) => (
+                    <td key={c} style={cell(c)}>{parseInline(text)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      i = table.end;
       continue;
     }
 

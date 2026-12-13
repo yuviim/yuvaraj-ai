@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { MarkdownRenderer } from "@/components/MarkdownRenderer";
+import { toMarkdownTable } from "@/lib/tables";
 
 const pillarColors: Record<string, string> = {
   DP: "#2563EB", ES: "#7C3AED", AA: "#F59E0B", SV: "#10B981", KX: "#00B894",
@@ -322,6 +324,9 @@ export default function ContentStudio() {
       case "quote":
         insertAtCursor("\n> " + (selected || "Quote text") + "\n");
         break;
+      case "table":
+        insertAtCursor("\n" + toMarkdownTable(selected) + "\n");
+        break;
       case "link": {
         const linkUrl = window.prompt("Enter URL:", "https://");
         if (linkUrl) {
@@ -355,84 +360,13 @@ export default function ContentStudio() {
     { label: "H1", cmd: "h1" }, { label: "H2", cmd: "h2" },
     { label: "\u2022 List", cmd: "ul" }, { label: "1. List", cmd: "ol" },
     { label: "</> Code", cmd: "code" }, { label: "\u275D Quote", cmd: "quote" },
+    { label: "Table", cmd: "table" },
     { label: "\uD83D\uDD17 Link", cmd: "link" }, { label: "\uD83D\uDDBC Upload Image", cmd: "image" },
   ];
 
   const specialButtons = [
     { label: "\u25B6 YouTube Embed", cmd: "youtube" },
   ];
-
-  const renderPreviewLine = (line: string, i: number) => {
-    if (line.trim().length === 0) return <br key={i} />;
-    if (line.startsWith("## ")) return <h2 key={i} style={{ fontSize: "22px", fontWeight: 800, margin: "28px 0 12px" }}>{line.slice(3)}</h2>;
-    if (line.startsWith("# ")) return <h1 key={i} style={{ fontSize: "28px", fontWeight: 800, margin: "28px 0 12px" }}>{line.slice(2)}</h1>;
-    if (line.startsWith("- ")) return <li key={i} style={{ marginLeft: "20px", marginBottom: "6px" }}>{renderInline(line.slice(2))}</li>;
-    if (line.startsWith("> ")) return <blockquote key={i} style={{ borderLeft: "3px solid #2563EB", paddingLeft: "16px", color: "#6B7280", margin: "16px 0" }}>{line.slice(2)}</blockquote>;
-
-    const ytId = extractYouTubeId(line.trim());
-    if (ytId && line.trim().length < 100) {
-      return (
-        <div key={i} style={{ margin: "20px 0", borderRadius: "12px", overflow: "hidden", aspectRatio: "16/9", maxWidth: "640px" }}>
-          <iframe width="100%" height="100%" src={"https://www.youtube.com/embed/" + ytId} style={{ border: "none" }} allowFullScreen />
-        </div>
-      );
-    }
-
-    const imgMatch = line.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
-    if (imgMatch) {
-      return (
-        <div key={i} style={{ margin: "16px 0", textAlign: "center" }}>
-          <img src={imgMatch[2]} alt={imgMatch[1]} style={{ width: "100%", maxWidth: "620px", borderRadius: "10px", border: "1px solid #E7EAF0" }} />
-          {imgMatch[1] && <div style={{ fontSize: "12px", color: "#9AA3B2", marginTop: "6px", textAlign: "center" }}>{imgMatch[1]}</div>}
-        </div>
-      );
-    }
-
-    return <p key={i} style={{ marginBottom: "14px" }}>{renderInline(line)}</p>;
-  };
-
-  const renderInline = (text: string): React.ReactNode => {
-    const parts: React.ReactNode[] = [];
-    let remaining = text;
-    let key = 0;
-
-    while (remaining.length > 0) {
-      const boldIdx = remaining.indexOf("**");
-      if (boldIdx !== -1) {
-        const endBold = remaining.indexOf("**", boldIdx + 2);
-        if (endBold !== -1) {
-          if (boldIdx > 0) parts.push(remaining.substring(0, boldIdx));
-          parts.push(<strong key={key++}>{remaining.substring(boldIdx + 2, endBold)}</strong>);
-          remaining = remaining.substring(endBold + 2);
-          continue;
-        }
-      }
-      const linkMatch = remaining.match(/\[([^\]]+)\]\(([^)]+)\)/);
-      if (linkMatch && linkMatch.index !== undefined) {
-        if (linkMatch.index > 0) parts.push(remaining.substring(0, linkMatch.index));
-        parts.push(<a key={key++} href={linkMatch[2]} target="_blank" rel="noopener noreferrer" style={{ color: "#2563EB", fontWeight: 600 }}>{linkMatch[1]}</a>);
-        remaining = remaining.substring(linkMatch.index + linkMatch[0].length);
-        continue;
-      }
-      const codeMatch = remaining.match(/`([^`]+)`/);
-      if (codeMatch && codeMatch.index !== undefined) {
-        if (codeMatch.index > 0) parts.push(remaining.substring(0, codeMatch.index));
-        parts.push(<code key={key++} style={{ background: "#F3F4F6", padding: "2px 6px", borderRadius: "4px", fontSize: "0.9em", fontFamily: "monospace" }}>{codeMatch[1]}</code>);
-        remaining = remaining.substring(codeMatch.index + codeMatch[0].length);
-        continue;
-      }
-      const italicMatch = remaining.match(/\*([^*]+)\*/);
-      if (italicMatch && italicMatch.index !== undefined) {
-        if (italicMatch.index > 0) parts.push(remaining.substring(0, italicMatch.index));
-        parts.push(<em key={key++}>{italicMatch[1]}</em>);
-        remaining = remaining.substring(italicMatch.index + italicMatch[0].length);
-        continue;
-      }
-      parts.push(remaining);
-      break;
-    }
-    return parts.length === 1 ? parts[0] : <>{parts}</>;
-  };
 
   return (
     <div>
@@ -572,7 +506,7 @@ export default function ContentStudio() {
                   </div>
                   <h1 style={{ fontSize: "32px", fontWeight: 800, letterSpacing: "-0.02em", marginBottom: "20px", lineHeight: 1.2 }}>{content.title || "Untitled"}</h1>
                   <div style={{ fontSize: "15px", lineHeight: 1.8, color: "#374151" }}>
-                    {content.body.split("\n").map((line, i) => renderPreviewLine(line, i))}
+                    <MarkdownRenderer content={content.body} />
                   </div>
                 </div>
               ) : (
