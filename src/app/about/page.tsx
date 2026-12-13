@@ -48,7 +48,7 @@ export default function AboutPage() {
           <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 5fr) minmax(0, 7fr)", gap: "48px 80px", alignItems: "start" }}>
             <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: "14px" }}>
               <img
-                src="/images/yuvaraj-profile.png"
+                src="/images/yuvaraj-portrait.jpg"
                 alt="Portrait of Yuvaraj"
                 style={{ width: "100%", aspectRatio: "4 / 5", objectFit: "cover", display: "block", background: "#E6E1D6" }}
               />

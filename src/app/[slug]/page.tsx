@@ -139,7 +139,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
 
         <section style={{ borderTop: "1px solid var(--line)" }}>
           <div className="wrap stack" style={{ display: "grid", gridTemplateColumns: "120px minmax(0, 1fr) auto", gap: "32px", alignItems: "center", paddingTop: "72px", paddingBottom: "96px" }}>
-            <img src="/images/yuvaraj-profile.png" alt="" style={{ width: "120px", height: "150px", objectFit: "cover", display: "block" }} />
+            <img src="/images/yuvaraj-portrait.jpg" alt="" style={{ width: "120px", height: "150px", objectFit: "cover", display: "block" }} />
             <div style={{ display: "flex", flexDirection: "column", gap: "10px", maxWidth: "620px" }}>
               <span style={{ fontFamily: "var(--serif)", fontSize: "26px", lineHeight: 1.2 }}>Yuvaraj</span>
               <span className="body" style={{ lineHeight: 1.6 }}>

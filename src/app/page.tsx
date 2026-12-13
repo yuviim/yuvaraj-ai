@@ -69,7 +69,7 @@ export default async function Home() {
             </div>
             <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: "14px" }}>
               <img
-                src="/images/yuvaraj-profile.png"
+                src="/images/yuvaraj-portrait.jpg"
                 alt="Portrait of Yuvaraj"
                 style={{ width: "100%", aspectRatio: "4 / 5", objectFit: "cover", display: "block", background: "#E6E1D6" }}
               />
