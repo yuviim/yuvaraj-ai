@@ -1,8 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { getLatestContent } from "@/lib/content";
-import { prisma } from "@/lib/db";
-import { PILLARS, PILLAR_META, cleanTitle, entryMeta, formatDate, getSeries } from "@/lib/library";
+import { PILLARS, PILLAR_META, cleanTitle, entryMeta, formatDate } from "@/lib/library";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -16,42 +15,37 @@ const OUTCOMES = [
   { value: "AED 4M+", text: "in revenue from a recommendation engine delivered to more than seven banks." },
 ];
 
+const PROJECTS = [
+  {
+    href: "/nexusiq",
+    title: "NexusIQ",
+    text: "Multi-agent AI with federated query across Databricks, Snowflake, MySQL and Exasol, with role-based governance.",
+    label: "Flagship platform",
+  },
+  {
+    href: "/firstpass",
+    title: "FirstPass",
+    text: "Predicts, explains and fixes healthcare claim denials before submission, with machine learning inside the database.",
+    label: "Healthcare AI",
+  },
+  {
+    href: "/nexusretail",
+    title: "NexusRetail",
+    text: "VPC, ECS Fargate, Cognito, WAF, Textract and CI/CD, designed, deployed and operated in a real AWS account.",
+    label: "Built solo on AWS",
+  },
+  {
+    href: "/convoy",
+    title: "Convoy",
+    text: "Fleet re-optimisation with live MongoDB federation and an XGBoost demand model, running on one machine.",
+    label: "Local-first",
+  },
+];
+
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
 export default async function Home() {
   const latest = await getLatestContent(4);
-  const agentic = await prisma.contentItem.findMany({
-    where: { pillar: "AA", format: "ARTICLE", status: "PUBLISHED" },
-    select: { title: true, slug: true, pillar: true, format: true, publishedAt: true },
-  });
-  const seriesStart = getSeries("AA", agentic)[0]?.item;
-
-  const startHere = [
-    {
-      href: seriesStart ? "/" + seriesStart.slug : "/hub/aa",
-      title: "Building Enterprise Agentic AI Systems",
-      text: "A 9-layer reference architecture for enterprise agents. Part 1 of the deep-dive series.",
-      label: "Series · Article",
-    },
-    {
-      href: "/nexusiq",
-      title: "NexusIQ",
-      text: "Multi-agent AI with federated query across Databricks, Snowflake, MySQL and Exasol, with role-based governance.",
-      label: "Flagship platform",
-    },
-    {
-      href: "/nexusretail",
-      title: "NexusRetail",
-      text: "VPC, ECS Fargate, Cognito, WAF, Textract and CI/CD, designed, deployed and operated in a real AWS account.",
-      label: "Built solo on AWS",
-    },
-    {
-      href: "/work#enterprise",
-      title: "Systems I’ve designed and delivered",
-      text: "Six production systems in financial services, healthcare and fintech, with architecture, stack and measured impact.",
-      label: "Enterprise work",
-    },
-  ];
 
   return (
     <>
@@ -69,8 +63,8 @@ export default async function Home() {
                 Platform Architect at Exasol.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 32px" }}>
-                {latest[0] && <Link href={"/" + latest[0].slug} className="alink">Read the latest article &rarr;</Link>}
-                <Link href="/work" className="alink">See selected work</Link>
+                <a href="#projects" className="alink">See my projects &darr;</a>
+                {latest[0] && <Link href={"/" + latest[0].slug} className="alink">Read the latest article</Link>}
               </div>
             </div>
             <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -96,13 +90,13 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="wrap" style={{ paddingTop: "120px", paddingBottom: "120px" }}>
+        <section id="projects" className="wrap" style={{ paddingTop: "96px", paddingBottom: "120px" }}>
           <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", marginBottom: "48px" }}>
-            <div className="lab">Start here</div>
-            <h2 className="d-section">Four ways into the library, from first principles to production systems.</h2>
+            <div className="lab">Independent projects</div>
+            <h2 className="d-section">Four platforms I designed and built on my own, end to end.</h2>
           </div>
           <div style={{ borderTop: "1px solid var(--ink)" }}>
-            {startHere.map((s, i) => (
+            {PROJECTS.map((s, i) => (
               <Link key={s.title} href={s.href} className="row stack" style={{ gridTemplateColumns: "72px minmax(0, 5fr) minmax(0, 5fr) 170px", gap: "32px", padding: "34px 0" }}>
                 <span className="lab">{num(i)}</span>
                 <span className="t" style={{ fontSize: "30px", lineHeight: 1.2 }}>{s.title}</span>
@@ -111,6 +105,7 @@ export default async function Home() {
               </Link>
             ))}
           </div>
+          <Link href="/work#enterprise" className="alink" style={{ display: "inline-block", marginTop: "36px" }}>Enterprise systems I&rsquo;ve delivered &rarr;</Link>
         </section>
 
         <section className="navy">
