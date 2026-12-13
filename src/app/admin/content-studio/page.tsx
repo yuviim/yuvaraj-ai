@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { FORMAT_LABELS, PILLARS, PILLAR_META, formatDate } from "@/lib/library";
+import { toMarkdownTable } from "@/lib/tables";
 
 const pillarLabels: Record<string, string> = Object.fromEntries(
   PILLARS.map((p) => [p, PILLAR_META[p].short])
@@ -318,6 +319,9 @@ export default function ContentStudio() {
       case "quote":
         insertAtCursor("\n> " + (selected || "Quote text") + "\n");
         break;
+      case "table":
+        insertAtCursor("\n" + toMarkdownTable(selected) + "\n");
+        break;
       case "link": {
         const linkUrl = window.prompt("Enter URL:", "https://");
         if (linkUrl) {
@@ -351,7 +355,8 @@ export default function ContentStudio() {
     { label: "B", cmd: "bold" }, { label: "I", cmd: "italic" },
     { label: "Link", cmd: "link" }, { label: "Quote", cmd: "quote" },
     { label: "Code", cmd: "code" }, { label: "List", cmd: "ul" },
-    { label: "Numbered", cmd: "ol" }, { label: "Image", cmd: "image" },
+    { label: "Numbered", cmd: "ol" }, { label: "Table", cmd: "table" },
+    { label: "Image", cmd: "image" },
     { label: "Video", cmd: "youtube" },
   ];
 
