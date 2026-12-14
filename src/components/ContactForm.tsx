@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 
-const TOPICS = ["A role", "Architecture advice", "Exasol", "Speaking", "Something else"];
+const TOPICS = ["Architecture advice", "Exasol", "Speaking", "Something else"];
 
 // There is no mail backend: the form composes an email in the visitor's own mail app.
 export function ContactForm({ email }: { email: string }) {

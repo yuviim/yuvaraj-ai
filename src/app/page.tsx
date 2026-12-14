@@ -75,7 +75,6 @@ export default async function Home() {
               />
               <figcaption className="lab" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "4px 12px" }}>
                 <span>Chennai, India</span>
-                <span>Open to roles in India and abroad</span>
               </figcaption>
             </figure>
           </div>
@@ -173,10 +172,10 @@ export default async function Home() {
         <section className="band" style={{ borderTop: "1px solid var(--line)" }}>
           <div className="wrap stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 8fr) minmax(0, 4fr)", gap: "40px 72px", alignItems: "end", paddingTop: "112px", paddingBottom: "112px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-              <div className="lab">Availability</div>
-              <h2 className="d-band">Open to enterprise AI architecture roles, in India and abroad.</h2>
+              <div className="lab">Contact</div>
+              <h2 className="d-band">Have an enterprise AI or data platform question? Let&rsquo;s talk.</h2>
               <p className="body" style={{ fontSize: "18px", lineHeight: 1.6 }}>
-                18+ years across architecture and enterprise delivery. Product companies, global capability centres and enterprise teams.
+                18+ years across architecture and enterprise delivery.
               </p>
             </div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "18px", fontSize: "18px" }}>

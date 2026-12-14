@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About Yuvaraj",
   description:
-    "18+ years across solution architecture, technology delivery and enterprise transformation. Enterprise AI and data platform architect, Product Evangelist at Exasol, builder of NexusIQ, open to senior AI architecture roles in India and abroad.",
+    "18+ years across solution architecture, technology delivery and enterprise transformation. Enterprise AI and data platform architect, Product Evangelist at Exasol, builder of NexusIQ.",
   openGraph: {
     title: "About Yuvaraj | Enterprise AI Architect",
     description: "18+ years across solution architecture, technology delivery and enterprise transformation. Based in Chennai.",
@@ -78,14 +78,14 @@ export default function AboutPage() {
 
         <section className="navy">
           <div className="wrap stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", paddingTop: "104px", paddingBottom: "104px" }}>
-            <h2 className="lab">Where I&rsquo;m headed</h2>
+            <h2 className="lab">What I design for</h2>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "28px" }}>
               <p style={{ fontFamily: "var(--serif)", fontSize: "clamp(27px, 3.2vw, 40px)", lineHeight: 1.3, letterSpacing: "-0.015em" }}>
-                Senior AI platform architecture, in India or abroad. Banks, healthcare companies and global capability
+                Banks, healthcare companies and global capability
                 centres are moving from pilots to real systems, and that is exactly what I design for: governed,
                 auditable, policy-aware AI.
               </p>
-              <Link href="/contact" className="alink">Talk to me about a role &rarr;</Link>
+              <Link href="/contact" className="alink">Get in touch &rarr;</Link>
             </div>
           </div>
         </section>

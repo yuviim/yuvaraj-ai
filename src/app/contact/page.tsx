@@ -7,13 +7,13 @@ import { ContactForm } from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Yuvaraj about senior enterprise AI and data platform architecture roles in India and abroad, collaborations or architecture conversations.",
+    "Get in touch with Yuvaraj about enterprise AI and data platform architecture, collaborations or Exasol demos.",
 };
 
 const EMAIL = "yuvarajarch17@gmail.com";
 
 const REASONS = [
-  "Enterprise AI architecture roles, in India and abroad",
+  "Enterprise AI architecture",
   "Data platform strategy and federation",
   "AI governance and sovereign AI",
   "Exasol evaluations and demos",
@@ -38,7 +38,7 @@ export default function ContactPage() {
               <div className="lab">Contact</div>
               <h1 className="d-page">Let&rsquo;s talk about architecture.</h1>
               <p className="intro" style={{ maxWidth: "520px" }}>
-                Hiring for an AI architecture role, weighing a data platform decision, or curious how Exasol fits
+                Weighing a data platform decision, planning an enterprise AI system, or curious how Exasol fits
                 your stack. Write a few lines and I&rsquo;ll come back to you.
               </p>
               <div style={{ borderTop: "1px solid var(--ink)", paddingTop: "20px" }}>
