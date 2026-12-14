@@ -143,7 +143,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
             <div style={{ display: "flex", flexDirection: "column", gap: "10px", maxWidth: "620px" }}>
               <span style={{ fontFamily: "var(--serif)", fontSize: "26px", lineHeight: 1.2 }}>Yuvaraj</span>
               <span className="body" style={{ lineHeight: 1.6 }}>
-                Enterprise AI &amp; Platform Architect at Exasol and founding member of its India team. 18 years
+                Enterprise AI and data platform architect. Product Evangelist at Exasol and founding member of its India team. 18 years
                 designing data and AI systems.
               </span>
             </div>

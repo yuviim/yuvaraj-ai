@@ -59,8 +59,8 @@ export default async function Home() {
               <h1 className="d-hero">Practical reference architectures for enterprise AI.</h1>
               <p className="intro" style={{ maxWidth: "600px" }}>
                 Eighteen years of building data and AI systems in financial services, healthcare and fintech,
-                written down as reference designs, deep-dives and videos. I&rsquo;m Yuvaraj, Enterprise AI &amp;
-                Platform Architect at Exasol.
+                written down as reference designs, deep-dives and videos. I&rsquo;m Yuvaraj, an enterprise AI
+                and data platform architect, and Product Evangelist at Exasol.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 32px" }}>
                 <a href="#projects" className="alink">See my projects &darr;</a>

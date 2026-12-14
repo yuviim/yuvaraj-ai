@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About Yuvaraj",
   description:
-    "18+ years building enterprise data and AI systems. Enterprise AI & Platform Architect at Exasol, builder of NexusIQ, open to senior AI architecture roles in India and abroad.",
+    "18+ years building enterprise data and AI systems. Enterprise AI and data platform architect, Product Evangelist at Exasol, builder of NexusIQ, open to senior AI architecture roles in India and abroad.",
   openGraph: {
     title: "About Yuvaraj | Enterprise AI Architect",
     description: "18+ years building enterprise data and AI systems. Based in Chennai.",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const CAREER = [
-  { period: "Apr 2026 \u2013 now", org: "Exasol", role: "Enterprise AI & Platform Architect", detail: "Founding member of the India team. Technical content for the Know Exasol series, internal demo platforms, and a federated query demo with Virtual Schema." },
+  { period: "Apr 2026 \u2013 now", org: "Exasol", role: "Product Evangelist \u00B7 Solution architecture and technical pre-sales", detail: "Founding member of the India team. Technical content for the Know Exasol series, internal demo platforms, and a federated query demo with Virtual Schema." },
   { period: "2025 \u2013 2026", org: "Maveric Systems", role: "AI Architect \u00B7 Financial services", detail: "RAG platforms on LangChain, LangGraph and Azure OpenAI. Multi-cloud invoice extraction saving $1.5M a year." },
   { period: "2023 \u2013 2025", org: "EXL Services", role: "Senior Manager, AI/ML Product Delivery \u00B7 Healthcare", detail: "GenAI claims automation with LLM-based rule creation and anomaly detection. $11M in revenue through cloud migration." },
   { period: "2021 \u2013 2023", org: "Crayon Data", role: "Senior Program Manager \u00B7 Fintech SaaS", detail: "Seven-plus banking implementations of an enterprise recommendation engine." },
@@ -58,8 +58,8 @@ export default function AboutPage() {
               <div className="lab">About</div>
               <h1 className="d-page">Data is the foundation of every technology.</h1>
               <p className="intro">
-                I&rsquo;ve spent 18 years in enterprise architecture. Today I&rsquo;m Enterprise AI &amp; Platform
-                Architect at Exasol and a founding member of its India team. I design end-to-end AI systems,
+                I&rsquo;ve spent 18 years in enterprise architecture. Today I&rsquo;m Product Evangelist
+                at Exasol and a founding member of its India team. I design end-to-end AI systems,
                 cloud-native deployments and enterprise integrations across AWS, Azure and GCP.
               </p>
               <p className="intro">
