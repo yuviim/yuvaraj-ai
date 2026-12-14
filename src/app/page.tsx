@@ -10,9 +10,9 @@ export const revalidate = 60;
 const EMPLOYERS = ["Exasol", "Maveric Systems", "EXL", "Crayon Data", "Applied Data Finance", "Accenture"];
 
 const OUTCOMES = [
-  { value: "$1.5M", text: "saved each year by moving a manual invoice cycle onto GCP Document AI and BigQuery." },
+  { value: "$1.5M", text: "in annual savings supported by moving a manual invoice cycle onto GCP Document AI and BigQuery." },
   { value: "−90%", text: "cycle time on policy logic and medical reviews, with a GenAI rule platform for US healthcare." },
-  { value: "AED 4M+", text: "in revenue from a recommendation engine delivered to more than seven banks." },
+  { value: "AED 4M", text: "in incremental and affiliate revenue, supported by a recommendation engine delivered to more than seven banks." },
 ];
 
 const PROJECTS = [
@@ -58,7 +58,7 @@ export default async function Home() {
               <div className="lab">Enterprise AI Architecture Library</div>
               <h1 className="d-hero">Practical reference architectures for enterprise AI.</h1>
               <p className="intro" style={{ maxWidth: "600px" }}>
-                Eighteen years of building data and AI systems in financial services, healthcare and fintech,
+                Eighteen years across architecture and technology delivery in banking, healthcare and fintech,
                 written down as reference designs, deep-dives and videos. I&rsquo;m Yuvaraj, an enterprise AI
                 and data platform architect, and Product Evangelist at Exasol.
               </p>
@@ -176,7 +176,7 @@ export default async function Home() {
               <div className="lab">Availability</div>
               <h2 className="d-band">Open to enterprise AI architecture roles, in India and abroad.</h2>
               <p className="body" style={{ fontSize: "18px", lineHeight: 1.6 }}>
-                18 years of enterprise delivery. Product companies, global capability centres and enterprise teams.
+                18+ years across architecture and enterprise delivery. Product companies, global capability centres and enterprise teams.
               </p>
             </div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "18px", fontSize: "18px" }}>

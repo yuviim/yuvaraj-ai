@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Independent reference platforms (NexusIQ, FirstPass, NexusRetail, Convoy) and six enterprise AI and data systems delivered across financial services, healthcare and fintech.",
   openGraph: {
     title: "Work | Yuvaraj, Enterprise AI Architect",
-    description: "Reference platforms built end to end, and enterprise AI systems delivered in production.",
+    description: "Reference platforms built end to end, and enterprise AI and data platforms delivered for clients.",
     images: ["/og-image.png"],
   },
 };
@@ -69,7 +69,7 @@ export default function WorkPage() {
             <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
               <h1 className="d-page">Systems I&rsquo;ve designed and delivered.</h1>
               <p className="intro" style={{ maxWidth: "640px" }}>
-                Six production systems in financial services, healthcare and fintech, and four platforms I built
+                Six enterprise AI and data platforms in financial services, healthcare and fintech, and four platforms I built
                 on my own, from architecture to a running deployment.
               </p>
             </div>
@@ -132,7 +132,7 @@ export default function WorkPage() {
         <section className="wrap" id="enterprise" style={{ paddingBottom: "104px" }}>
           <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", marginBottom: "32px" }}>
             <div className="lab">Enterprise case studies</div>
-            <h2 className="d-section">Six production systems, $16M+ in measured business impact.</h2>
+            <h2 className="d-section">Six enterprise platforms, contributing to $4.5M+ in annual savings.</h2>
           </div>
           <div style={{ borderTop: "1px solid var(--ink)" }}>
             {enterpriseProjects.map((p, i) => (

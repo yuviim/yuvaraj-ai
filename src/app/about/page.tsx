@@ -7,33 +7,35 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About Yuvaraj",
   description:
-    "18+ years building enterprise data and AI systems. Enterprise AI and data platform architect, Product Evangelist at Exasol, builder of NexusIQ, open to senior AI architecture roles in India and abroad.",
+    "18+ years across solution architecture, technology delivery and enterprise transformation. Enterprise AI and data platform architect, Product Evangelist at Exasol, builder of NexusIQ, open to senior AI architecture roles in India and abroad.",
   openGraph: {
     title: "About Yuvaraj | Enterprise AI Architect",
-    description: "18+ years building enterprise data and AI systems. Based in Chennai.",
+    description: "18+ years across solution architecture, technology delivery and enterprise transformation. Based in Chennai.",
     images: ["/og-image.png"],
   },
 };
 
 const CAREER = [
-  { period: "Apr 2026 \u2013 now", org: "Exasol", role: "Product Evangelist \u00B7 Solution architecture and technical pre-sales", detail: "Founding member of the India team. Technical content for the Know Exasol series, internal demo platforms, and a federated query demo with Virtual Schema." },
-  { period: "2025 \u2013 2026", org: "Maveric Systems", role: "AI Architect \u00B7 Financial services", detail: "RAG platforms on LangChain, LangGraph and Azure OpenAI. Multi-cloud invoice extraction saving $1.5M a year." },
-  { period: "2023 \u2013 2025", org: "EXL Services", role: "Senior Manager, AI/ML Product Delivery \u00B7 Healthcare", detail: "GenAI claims automation with LLM-based rule creation and anomaly detection. $11M in revenue through cloud migration." },
-  { period: "2021 \u2013 2023", org: "Crayon Data", role: "Senior Program Manager \u00B7 Fintech SaaS", detail: "Seven-plus banking implementations of an enterprise recommendation engine." },
-  { period: "2016 \u2013 2021", org: "Applied Data Finance", role: "Senior Manager, Product Delivery \u00B7 B2C fintech", detail: "An ML underwriting platform delivered across teams of 60+, cutting loan defaults by 20%." },
-  { period: "2007 \u2013 2016", org: "Accenture", role: "Delivery Lead", detail: "Enterprise transformation programmes for US clients, including large data warehouses and ETL." },
+  { period: "2026 \u2013 now", org: "Exasol", role: "Product Evangelist \u00B7 Solution architecture and technical pre-sales", detail: "Founding member of the India team. Use-case-driven solution architectures, proofs of concept and client demos, plus the Know Exasol technical series." },
+  { period: "2025 \u2013 2026", org: "Maveric Systems", role: "AI Architect \u00B7 Financial services", detail: "Led architecture and delivery across three enterprise AI platforms with a 30-member team, contributing to $4.5M+ in annual savings." },
+  { period: "2023 \u2013 2025", org: "EXL Services", role: "Senior Manager, AI/ML Product Delivery \u00B7 Healthcare", detail: "Led delivery of a GenAI platform that turns medical policy into claims rules. Cloud migration and vendor consolidation contributing to $11M in revenue." },
+  { period: "2021 \u2013 2023", org: "Crayon Data", role: "Senior Program Manager \u00B7 Fintech SaaS", detail: "Seven-plus banking implementations of an ML recommendation engine on AWS, contributing to AED 4M in revenue." },
+  { period: "2016 \u2013 2021", org: "Applied Data Finance", role: "Senior Manager, Product Delivery \u00B7 B2C fintech", detail: "Led a 60-person program for an ML underwriting platform that helped reduce loan defaults by 20%." },
+  { period: "2007 \u2013 2016", org: "Accenture", role: "Delivery Lead / Project Manager", detail: "Enterprise transformation programs for US clients across analytics, data platforms and application modernization." },
 ];
 
 const CERTS = [
+  ["Post Graduate Program in AI", "Texas McCombs"],
   ["Generative AI with LLMs", "DeepLearning.AI"],
-  ["Cloud Practitioner Fundamentals", "Google Cloud"],
-  ["SAFe 6.0", "Scaled Agile"],
-  ["PMP", "PMI"],
+  ["SAFe 6.0", "Scaled Agile, 2023\u20132024"],
+  ["PMP", "PMI, 2021\u20132024"],
   ["MBA, Operations Management", "NIBM"],
+  ["BSc", "Bharathidasan University"],
+  ["AWS Solutions Architect \u2013 Associate", "In progress"],
 ];
 
 const STACK = [
-  ["AI / ML", "LangChain, LangGraph, CrewAI, LlamaIndex, LangSmith, RAG, agentic AI"],
+  ["AI / ML", "RAG, multi-agent systems, MCP, LangChain, LangGraph, LangSmith"],
   ["Cloud", "AWS, Azure, GCP, multi-cloud patterns"],
   ["Data", "Exasol, Databricks, Snowflake, BigQuery, PostgreSQL, Neo4j"],
   ["Engineering", "FastAPI, React, Next.js, TypeScript, Python, MCP"],
@@ -58,7 +60,7 @@ export default function AboutPage() {
               <div className="lab">About</div>
               <h1 className="d-page">Data is the foundation of every technology.</h1>
               <p className="intro">
-                I&rsquo;ve spent 18 years in enterprise architecture. Today I&rsquo;m Product Evangelist
+                I have 18+ years across solution architecture, technology delivery and enterprise transformation. Today I&rsquo;m Product Evangelist
                 at Exasol and a founding member of its India team. I design end-to-end AI systems,
                 cloud-native deployments and enterprise integrations across AWS, Azure and GCP.
               </p>
@@ -91,7 +93,7 @@ export default function AboutPage() {
         <section className="wrap" style={{ paddingTop: "104px", paddingBottom: "104px" }}>
           <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", marginBottom: "32px" }}>
             <div className="lab">Career</div>
-            <h2 className="d-section">From data warehouses to agentic AI, in six roles.</h2>
+            <h2 className="d-section">From enterprise delivery to agentic AI.</h2>
           </div>
           <div style={{ borderTop: "1px solid var(--ink)" }}>
             {CAREER.map((c) => (

@@ -26,7 +26,7 @@ export const enterpriseProjects: Project[] = [
     impact: "Scaled to enterprise deployment, transforming how leadership accesses vendor intelligence across the organisation.",
     metrics: [
       { label: "Annual savings", value: "$3M+" },
-      { label: "Decision speed", value: "+85%" },
+      { label: "Decision time", value: "-85%" },
     ],
     stack: ["Python", "Azure", "React", "LangChain", "LangGraph", "OpenAI", "Power Automate"],
     diagram: "/images/projects/vendor-intelligence.png",
@@ -35,7 +35,7 @@ export const enterpriseProjects: Project[] = [
     sector: "Financial services",
     summary: "Faster vendor decisions and multi-channel communications on one AI platform.",
     tools: "Python · Azure · React · LangChain",
-    outcome: "$3M+ saved a year · +85% decision speed",
+    outcome: "$3M+ in annual savings · −85% decision time",
   },
   {
     title: "Document Intelligence Platform",
@@ -74,7 +74,7 @@ export const enterpriseProjects: Project[] = [
     sector: "Finance automation",
     summary: "A fully manual invoice process that took days per cycle, moved to SharePoint, GCP Document AI and BigQuery.",
     tools: "Python · GCP · React · Gemini Flash",
-    outcome: "$1.5M saved a year · −70% manual effort · +40% accuracy",
+    outcome: "$1.5M in annual savings · −70% manual effort · +40% accuracy",
   },
   {
     title: "GenAI Rule Platform — US Healthcare",
@@ -100,10 +100,10 @@ export const enterpriseProjects: Project[] = [
     category: "Fintech SaaS",
     description:
       "Enterprise SaaS Recommendation Engine for banking clients. Managed end-to-end delivery: API design, data governance, model orchestration with decision trees and collaborative filtering, and deployment patterns across 7+ banking implementations.",
-    impact: "Drove measurable revenue uplift and retention improvement across banking client portfolio.",
+    impact: "Drove measurable revenue uplift and higher satisfaction across banking client portfolio.",
     metrics: [
-      { label: "Revenue generated", value: "AED 4M+" },
-      { label: "Client retention", value: "+20%" },
+      { label: "Revenue generated", value: "AED 4M" },
+      { label: "Client satisfaction", value: "+30%" },
     ],
     stack: ["Python", "AWS", "Decision Tree", "Collaborative Filtering", "React", "Power BI"],
     diagram: "/images/projects/recommendation-engine.png",
@@ -112,13 +112,13 @@ export const enterpriseProjects: Project[] = [
     sector: "Fintech SaaS, 7+ banks",
     summary: "An enterprise recommendation engine delivered across banking clients.",
     tools: "Python · AWS · Collaborative filtering",
-    outcome: "AED 4M+ revenue · +20% client retention",
+    outcome: "AED 4M in revenue · +30% client satisfaction",
   },
   {
     title: "ML Lending Platform — B2C Fintech",
     category: "B2C Fintech",
     description:
-      "ML-powered underwriting platform using decision trees, gradient boosting, and logistic regression. Managed 60+ person cross-functional team across engineering, data science, and operations. Built model monitoring, A/B testing framework, and continuous improvement pipelines.",
+      "ML-powered underwriting platform using decision trees, gradient boosting, and logistic regression. Managed a 60-person cross-functional team across engineering, data science, and operations. Built model monitoring, A/B testing framework, and continuous improvement pipelines.",
     impact: "Directly reduced financial risk while improving product stability and user adoption.",
     metrics: [
       { label: "Default rate reduction", value: "-20%" },
@@ -130,7 +130,7 @@ export const enterpriseProjects: Project[] = [
     diagramAlt: "ML-Powered Loan Underwriting Workflow",
     name: "ML Lending Platform",
     sector: "B2C fintech",
-    summary: "ML-powered loan underwriting, delivered with teams of 60+.",
+    summary: "ML-powered loan underwriting, delivered with a 60-person team.",
     tools: "Python · scikit-learn · Gradient boosting",
     outcome: "−20% default rate · −35% post-launch issues",
   },
