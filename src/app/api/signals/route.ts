@@ -7,8 +7,8 @@ export async function GET(request: NextRequest) {
 
   const items = await prisma.signalItem.findMany({
     where: { status },
-    orderBy: [{ feedPublishedAt: "desc" }, { createdAt: "desc" }],
-    take: 100,
+    orderBy: [{ feedPublishedAt: { sort: "desc", nulls: "last" } }, { createdAt: "desc" }],
+    take: 500,
   });
 
   return NextResponse.json(items);

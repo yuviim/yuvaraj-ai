@@ -14,6 +14,7 @@ interface SignalItem {
   status: string;
   feedPublishedAt: string | null;
   publishedAt: string | null;
+  createdAt: string;
 }
 
 interface ToastMsg {
@@ -29,11 +30,7 @@ export default function SignalAdminPage() {
   const [drafts, setDrafts] = useState<Record<string, { category: string; whyMatters: string }>>({});
   const [syncing, setSyncing] = useState(false);
   const [toasts, setToasts] = useState<ToastMsg[]>([]);
-  const [collapsedSources, setCollapsedSources] = useState<Record<string, boolean>>({});
-
-  const toggleSource = (source: string) => {
-    setCollapsedSources((prev) => ({ ...prev, [source]: !prev[source] }));
-  };
+  const [sourceFilter, setSourceFilter] = useState<string>("ALL");
 
   const showToast = useCallback((text: string, type: ToastMsg["type"] = "success") => {
     const id = Date.now() + Math.random();
@@ -166,13 +163,16 @@ export default function SignalAdminPage() {
 
   const list = tab === "pending" ? pending : published;
 
-  // Group by source so a large pending queue reads as sections
-  // (AWS, OpenAI, etc.) instead of one long undifferentiated list.
-  const grouped = list.reduce<Record<string, SignalItem[]>>((acc, item) => {
-    (acc[item.source] = acc[item.source] || []).push(item);
-    return acc;
-  }, {});
-  const sourceOrder = Object.keys(grouped).sort((a, b) => grouped[b].length - grouped[a].length);
+  // One list, newest first, with the sources as filters across the top.
+  const when = (i: SignalItem) => new Date(i.feedPublishedAt || i.createdAt).getTime();
+  const counts = list.reduce<Record<string, number>>((acc, i) => ((acc[i.source] = (acc[i.source] || 0) + 1), acc), {});
+  const sources = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+  const activeSource = sourceFilter !== "ALL" && counts[sourceFilter] ? sourceFilter : "ALL";
+  const shown = list.filter((i) => activeSource === "ALL" || i.source === activeSource).sort((a, b) => when(b) - when(a));
+  const chip = (on: boolean) => ({
+    fontSize: "12.5px", fontWeight: 600, padding: "6px 12px", borderRadius: "0", cursor: "pointer",
+    border: "1px solid " + (on ? "#0E1621" : "#D8D3C8"), background: on ? "#0E1621" : "#fff", color: on ? "#fff" : "#3A4350",
+  });
 
   return (
     <div style={{ minHeight: "100vh", background: "#F7F5F0" }}>
@@ -194,7 +194,7 @@ export default function SignalAdminPage() {
         </button>
       </header>
 
-      <div style={{ maxWidth: "820px", margin: "0 auto", padding: "32px 24px" }}>
+      <div style={{ maxWidth: "960px", margin: "0 auto", padding: "32px 24px" }}>
         <div style={{ display: "flex", gap: "8px", marginBottom: "24px" }}>
           <button
             onClick={() => setTab("pending")}
@@ -222,45 +222,40 @@ export default function SignalAdminPage() {
           </div>
         )}
 
-        {sourceOrder.map((source) => {
-          const items = grouped[source];
-          const collapsed = !!collapsedSources[source];
-          return (
-            <div key={source} style={{ marginBottom: "22px" }}>
-              <button
-                onClick={() => toggleSource(source)}
-                style={{
-                  display: "flex", alignItems: "center", gap: "8px", width: "100%",
-                  background: "none", border: "none", cursor: "pointer", padding: "0 0 10px 0",
-                  textAlign: "left",
-                }}
-              >
-                <span style={{ fontSize: "11px", color: "#8A8F98", transform: collapsed ? "rotate(-90deg)" : "none", display: "inline-block", transition: "transform .15s" }}>▾</span>
-                <span style={{ fontSize: "13px", fontWeight: 700, color: "#0E1621", textTransform: "uppercase", letterSpacing: "0.05em" }}>{source}</span>
-                <span style={{ fontSize: "11.5px", fontWeight: 600, color: "#5E6672", background: "#D8D3C8", borderRadius: "0", padding: "2px 9px" }}>{items.length}</span>
-              </button>
-              {tab === "pending" && (
-                <div style={{ marginBottom: "10px" }}>
-                  <button
-                    onClick={() => handleDiscardSection(source, items)}
-                    style={{ fontSize: "11px", fontWeight: 600, color: "#EF4444", background: "none", border: "none", cursor: "pointer", padding: "0" }}
-                  >
-                    Discard all in this section
-                  </button>
-                </div>
-              )}
+        {list.length > 0 && (
+          <div style={{ marginBottom: "20px", display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+              <button onClick={() => setSourceFilter("ALL")} style={chip(activeSource === "ALL")}>All ({list.length})</button>
+              {sources.map((src) => (
+                <button key={src} onClick={() => setSourceFilter(src)} style={chip(activeSource === src)}>
+                  {src} ({counts[src]})
+                </button>
+              ))}
+            </div>
+            {tab === "pending" && activeSource !== "ALL" && (
+              <div>
+                <button
+                  onClick={() => handleDiscardSection(activeSource, shown)}
+                  style={{ fontSize: "12px", fontWeight: 600, color: "#EF4444", background: "none", border: "none", cursor: "pointer", padding: "0" }}
+                >
+                  Discard all {shown.length} from {activeSource}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
 
-              {!collapsed && items.map((item) => {
+        <div>
+              {shown.map((item) => {
                 const draft = drafts[item.id] || { category: "", whyMatters: "" };
                 return (
                   <div key={item.id} style={{ background: "#fff", borderRadius: "0", border: "1px solid #D8D3C8", padding: "18px 20px", marginBottom: "14px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", gap: "12px", marginBottom: "8px" }}>
-                      <div>
-                        {item.feedPublishedAt && (
-                          <span style={{ fontSize: "11px", color: "#8A8F98" }}>
-                            {new Date(item.feedPublishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
-                          </span>
-                        )}
+                      <div style={{ display: "flex", gap: "10px", alignItems: "baseline" }}>
+                        <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#0E1621", textTransform: "uppercase", letterSpacing: "0.05em" }}>{item.source}</span>
+                        <span style={{ fontSize: "11.5px", color: "#8A8F98" }}>
+                          {new Date(item.feedPublishedAt || item.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                        </span>
                       </div>
                     </div>
                     <a href={item.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: "15px", fontWeight: 700, color: "#0E1621", lineHeight: 1.4, display: "block", marginBottom: "6px" }}>
@@ -340,9 +335,7 @@ export default function SignalAdminPage() {
                   </div>
                 );
               })}
-            </div>
-          );
-        })}
+        </div>
       </div>
 
       <div style={{ position: "fixed", bottom: "22px", right: "22px", zIndex: 200, display: "flex", flexDirection: "column", gap: "8px" }}>
