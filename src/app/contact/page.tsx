@@ -17,7 +17,8 @@ const REASONS = [
   "Data platform strategy and federation",
   "AI governance and sovereign AI",
   "Exasol evaluations and demos",
-  "Talks and podcasts",
+  "Architecture collaboration",
+  "Conference talks, meetups and podcasts",
 ];
 
 const LINKS = [

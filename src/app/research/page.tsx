@@ -19,7 +19,13 @@ export const metadata: Metadata = {
   },
 };
 
-const SCOPE = ["Technology deep-dives", "Architecture comparisons", "Experiment logs and results", "Paper notes and summaries", "Tool evaluations"];
+const SCOPE = [
+  "Industry trends and technology shifts",
+  "Enterprise architecture challenges",
+  "Technology and platform comparisons",
+  "Architectural opinions and trade-offs",
+  "Emerging technologies and their implications",
+];
 
 const part = (d: Date, opts: Intl.DateTimeFormatOptions) => d.toLocaleDateString("en-GB", { ...opts, timeZone: "Asia/Kolkata" });
 

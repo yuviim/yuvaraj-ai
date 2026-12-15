@@ -42,7 +42,7 @@ export default async function VideosPage() {
           <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "14px" }}>
             <div className="lab page-lab">Showcase &middot; {groups.length} series</div>
             <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-              <h1 className="d-page">How technology works in practice, shown through working demos rather than slides.</h1>
+              <h1 className="d-page">Bringing architecture to life through demonstrations, experiments and technical walkthroughs.</h1>
               <p className="page-intro">
                 Recorded demonstrations, hands-on experiments, technical walkthroughs and working proofs of concept that
                 bring architectural ideas to life.

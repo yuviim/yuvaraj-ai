@@ -22,7 +22,7 @@ export function LibraryBar({ active, query = "" }: { active?: string; query?: st
             name="q"
             type="search"
             defaultValue={query}
-            placeholder="Articles, videos, diagrams"
+            placeholder="Notes, videos and perspectives"
             style={{ border: 0, background: "transparent", font: "inherit", fontSize: "15px", color: "var(--ink)", flex: 1, minWidth: 0 }}
           />
         </form>

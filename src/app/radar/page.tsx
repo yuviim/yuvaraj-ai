@@ -19,17 +19,33 @@ function dayHeading(d: Date) {
   return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: sameYear ? undefined : "numeric", timeZone: TZ });
 }
 
-export default async function SignalsPage({ searchParams }: { searchParams: { source?: string; topic?: string } }) {
-  const all = await prisma.signalItem.findMany({
-    where: { status: "PUBLISHED" },
-    orderBy: { publishedAt: "desc" },
-    take: 60,
-  });
-  const sources = Array.from(new Set(all.map((i) => i.source))).sort();
+const PAGE = 40;
+
+export default async function SignalsPage({ searchParams }: { searchParams: { source?: string; topic?: string; older?: string } }) {
+  const published = { status: "PUBLISHED" };
+  // Filters are built from every published item, not only this page.
+  const [sourceRows, topicRows] = await Promise.all([
+    prisma.signalItem.findMany({ where: published, distinct: ["source"], select: { source: true } }),
+    prisma.signalItem.findMany({ where: published, distinct: ["category"], select: { category: true } }),
+  ]);
+  const sources = sourceRows.map((r) => r.source).sort();
   const active = sources.find((s) => s === searchParams.source);
-  const topics = SIGNAL_TOPICS.filter((t) => all.some((i) => i.category === t.value));
+  const topics = SIGNAL_TOPICS.filter((t) => topicRows.some((r) => r.category === t.value));
   const activeTopic = topics.find((t) => t.value === searchParams.topic);
-  const items = all.filter((i) => (!active || i.source === active) && (!activeTopic || i.category === activeTopic.value));
+
+  // "Show older" pages through the feed from the last item shown, so nothing drops off.
+  const after = typeof searchParams.older === "string" ? searchParams.older : undefined;
+  const page = await prisma.signalItem.findMany({
+    where: { ...published, ...(active && { source: active }), ...(activeTopic && { category: activeTopic.value }) },
+    orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
+    take: PAGE + 1,
+    ...(after && { cursor: { id: after }, skip: 1 }),
+  });
+  const items = page.slice(0, PAGE);
+  const olderHref =
+    page.length > PAGE
+      ? "/radar?" + new URLSearchParams({ ...(active && { source: active }), ...(activeTopic && { topic: activeTopic.value }), older: items[items.length - 1].id }).toString()
+      : null;
 
   const days: { key: string; date: Date; items: typeof items }[] = [];
   for (const item of items) {
@@ -45,10 +61,10 @@ export default async function SignalsPage({ searchParams }: { searchParams: { so
       <SiteHeader active="signals" />
       <main>
         <section className="wrap" style={{ paddingTop: "48px", paddingBottom: "28px" }}>
-          <div className="lab page-lab" style={{ marginBottom: "14px" }}>Tech Radar &middot; Curated daily</div>
+          <div className="lab page-lab" style={{ marginBottom: "14px" }}>Tech Radar &middot; Curated by hand</div>
           <h1 className="d-page">What is changing in technology, and what it means for enterprise architecture.</h1>
           <p className="page-intro" style={{ marginTop: "16px" }}>
-            Daily curated developments across AI, databases, data platforms, cloud, infrastructure and emerging
+            Curated developments across AI, databases, data platforms, cloud, infrastructure and emerging
             technologies, accompanied by concise architectural insights on why they matter.
           </p>
           {topics.length > 0 && (
@@ -103,6 +119,12 @@ export default async function SignalsPage({ searchParams }: { searchParams: { so
                   </div>
                 </div>
               ))}
+              {(olderHref || after) && (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 32px" }}>
+                  {olderHref && <Link href={olderHref} className="alink">Show older &darr;</Link>}
+                  {after && <Link href="/radar" className="alink">Back to the latest</Link>}
+                </div>
+              )}
             </div>
             <aside className="body" style={{ borderTop: "1px solid var(--ink)", paddingTop: "20px", display: "flex", flexDirection: "column", gap: "10px", fontSize: "15px" }}>
               <span className="lab">Sources</span>
