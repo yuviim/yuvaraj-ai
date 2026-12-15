@@ -424,12 +424,12 @@ a.row:hover .t, a:hover > .t, a:hover .t { color: var(--teal); }
 .case-more summary:hover { color: var(--teal); }
 
 /* Article: contents list on the left, reading column on the right */
-.article-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 56px; align-items: start; }
+.article-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 72px; align-items: start; }
 .toc { position: sticky; top: 32px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.45; color: var(--body); border-top: 1px solid var(--ink); padding-top: 18px; }
 .toc a:hover { color: var(--teal); }
-.reading { max-width: 680px; min-width: 0; font-size: 21px; line-height: 1.7; color: #1E2733; overflow-wrap: break-word; }
+.reading { max-width: 1040px; min-width: 0; font-size: 21px; line-height: 1.7; color: #1E2733; overflow-wrap: break-word; }
 .reading h2, .reading h3 { font-family: var(--sans); scroll-margin-top: 32px; }
-.reading .article-diagram { margin: 20px -150px 24px 0 !important; }
+.reading .article-diagram { margin: 20px 0 24px 0 !important; }
 
 @media (max-width: 1180px) {
   .reading .article-diagram { margin-right: 0 !important; }

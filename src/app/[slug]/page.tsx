@@ -72,10 +72,10 @@ export default async function ArticlePage({ params }: { params: { slug: string }
 
       <main>
         <article>
-          <header className="wrap" style={{ paddingTop: "80px", paddingBottom: "64px" }}>
-            <div style={{ maxWidth: "920px", display: "flex", flexDirection: "column", gap: "28px" }}>
+          <header className="wrap" style={{ paddingTop: "48px", paddingBottom: "48px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
               <nav aria-label="Breadcrumb" className="lab" style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-                <Link href="/articles">Technical Notes</Link>
+                {section === "research" ? <Link href="/research">Perspectives</Link> : section === "videos" ? <Link href="/videos">Showcase</Link> : <Link href="/articles">Technical Notes</Link>}
                 <span aria-hidden>/</span>
                 <Link href={"/hub/" + item.pillar.toLowerCase()}>{topic?.title ?? item.pillar}</Link>
                 <span aria-hidden>/</span>

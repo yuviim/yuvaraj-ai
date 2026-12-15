@@ -480,7 +480,7 @@ export default function ContentStudio() {
             <main className="cs-main">
               <div className="lab">Library / {pillarLabels[content.pillar]} / {editingId ? "Editing" : "New entry"}</div>
               {preview ? (
-                <div style={{ maxWidth: "720px" }}>
+                <div style={{ maxWidth: "1040px" }}>
                   <h2 style={{ fontSize: "44px", lineHeight: 1.15, marginBottom: "24px" }}>{content.title || "Untitled"}</h2>
                   <div className="reading article-body"><MarkdownRenderer content={content.body} /></div>
                 </div>
