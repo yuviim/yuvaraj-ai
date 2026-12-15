@@ -16,7 +16,7 @@ const FORMAT_LABELS: Record<string, string> = {
   VIDEO: "Video",
   NOTE: "Note",
   DIAGRAM: "Diagram",
-  RESEARCH: "Research",
+  RESEARCH: "Perspective",
 };
 
 interface ContentCardProps {

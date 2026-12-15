@@ -59,7 +59,7 @@ export const FORMAT_LABELS: Record<string, string> = {
   VIDEO: "Video",
   NOTE: "Note",
   DIAGRAM: "Diagram",
-  RESEARCH: "Research",
+  RESEARCH: "Perspective",
 };
 
 // Series aren't stored in the database yet, so they are derived here: every
