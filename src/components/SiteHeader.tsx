@@ -30,11 +30,11 @@ const KEY_MAP: Record<string, string> = {
 };
 
 const NAV: { href: string; label: string; key: string }[] = [
-  { href: "/work", label: "Work", key: "work" },
-  { href: "/articles", label: "Library", key: "library" },
-  { href: "/videos", label: "Videos", key: "videos" },
-  { href: "/research", label: "Research", key: "research" },
-  { href: "/radar", label: "Signals", key: "signals" },
+  { href: "/work", label: "Case Studies", key: "work" },
+  { href: "/articles", label: "Technical Notes", key: "library" },
+  { href: "/videos", label: "Showcase", key: "videos" },
+  { href: "/research", label: "Perspectives", key: "research" },
+  { href: "/radar", label: "Tech Radar", key: "signals" },
   { href: "/about", label: "About", key: "about" },
 ];
 

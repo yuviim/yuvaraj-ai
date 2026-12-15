@@ -9,11 +9,11 @@ import { SiteFooter } from "@/components/SiteFooter";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Research — Technology Exploration",
+  title: "Perspectives: How I See the Industry Evolving",
   description:
     "Field notes on emerging technologies — AI architectures, data systems, agent frameworks, vector databases, and experiment logs.",
   openGraph: {
-    title: "Research — Technology Exploration | Yuvaraj",
+    title: "Perspectives | Yuvaraj",
     description: "Field notes on emerging technologies — AI architectures, data systems, agent frameworks.",
     images: ["/og-image.png"],
   },
@@ -34,20 +34,20 @@ export default async function ResearchPage() {
     <div>
       <SiteHeader active="research" />
       <main>
-        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "88px" }}>
-          <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", alignItems: "end" }}>
-            <div className="lab">Research &middot; Field notes</div>
+        <section className="wrap" style={{ paddingTop: "48px", paddingBottom: "88px" }}>
+          <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "14px" }}>
+            <div className="lab page-lab">Perspectives &middot; Independent analysis</div>
             <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-              <h1 className="d-page">Thinking out loud on emerging AI and data systems.</h1>
-              <p className="intro" style={{ maxWidth: "640px" }}>
-                Paper breakdowns, experiment logs, technology comparisons and architecture sketches. Shorter and
-                rougher than an article, on purpose.
+              <h1 className="d-page">Looking beyond the technology to understand what it means for enterprise architecture.</h1>
+              <p className="page-intro">
+                Independent perspectives on industry shifts, emerging technologies, architectural challenges and the
+                decisions shaping modern enterprise systems.
               </p>
             </div>
           </div>
         </section>
 
-        <section className="wrap" style={{ paddingBottom: "104px" }}>
+        <section className="wrap" style={{ paddingBottom: "72px" }}>
           <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "56px 72px", alignItems: "start" }}>
             <aside style={{ display: "flex", flexDirection: "column", gap: "40px", fontSize: "15px" }}>
               <div className="body" style={{ borderTop: "1px solid var(--ink)", paddingTop: "20px", display: "flex", flexDirection: "column", gap: "12px" }}>

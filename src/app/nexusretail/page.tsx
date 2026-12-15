@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { RelatedContent, PROJECTS } from "@/components/RelatedContent";
 
 export const metadata: Metadata = {
   title: "NexusRetail — End-to-End AWS Build with AI Invoice Reconciliation | Yuvaraj",
@@ -149,7 +150,7 @@ export default function NexusRetailPage() {
         <div style={{ marginBottom: "16px" }}>
           <div className="eyebrow">Reference Architecture</div>
           <h2 style={{ marginBottom: "8px" }}>Every layer, built and operated end to end.</h2>
-          <p style={{ color: "#6B7280", fontSize: "14px", maxWidth: "640px", marginBottom: "22px" }}>
+          <p style={{ color: "#6B7280", fontSize: "14px", maxWidth: "860px", marginBottom: "22px" }}>
             A custom VPC across two availability zones keeps the database and application containers off the public
             internet entirely. ECS Fargate runs behind an ALB fronted by WAF, RDS Postgres sits in the private subnet,
             and Cognito handles tenant-scoped auth. The invoice pipeline flows from S3 through Textract and fuzzy PO
@@ -234,6 +235,12 @@ export default function NexusRetailPage() {
           <Link href="/contact" className="btn btn-pri">Get in touch &#8594;</Link>
         </section>
       </main>
+      <RelatedContent
+        heading="Related"
+        keywords={["NexusRetail"]}
+        pillars={PROJECTS.find((p) => p.name === "NexusRetail")!.pillars}
+        projects={PROJECTS.filter((p) => p.name !== "NexusRetail")}
+      />
       <SiteFooter />
     </div>
   );

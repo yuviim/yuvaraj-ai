@@ -32,7 +32,7 @@ export default function ContactPage() {
     <div>
       <SiteHeader active="contact" />
       <main>
-        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "112px" }}>
+        <section className="wrap" style={{ paddingTop: "48px", paddingBottom: "80px" }}>
           <div className="stack" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "40px 96px", alignItems: "start" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
               <div className="lab">Contact</div>

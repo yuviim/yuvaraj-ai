@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { ADMIN_COOKIE, isValidAdminCookie } from "@/lib/adminAuth";
+import { RelatedContent, PROJECTS } from "@/components/RelatedContent";
 
 // Published items are public. Drafts render only for a signed-in admin, so the
 // "View" link in Content Studio still works as a preview. cookies() is only
@@ -74,7 +75,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           <header className="wrap" style={{ paddingTop: "80px", paddingBottom: "64px" }}>
             <div style={{ maxWidth: "920px", display: "flex", flexDirection: "column", gap: "28px" }}>
               <nav aria-label="Breadcrumb" className="lab" style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-                <Link href="/articles">Library</Link>
+                <Link href="/articles">Technical Notes</Link>
                 <span aria-hidden>/</span>
                 <Link href={"/hub/" + item.pillar.toLowerCase()}>{topic?.title ?? item.pillar}</Link>
                 <span aria-hidden>/</span>
@@ -136,6 +137,14 @@ export default async function ArticlePage({ params }: { params: { slug: string }
             </div>
           </nav>
         )}
+
+        <RelatedContent
+          heading="Related"
+          pillars={[item.pillar]}
+          excludeIds={[item.id, prev?.item.id, next?.item.id].filter((x): x is string => Boolean(x))}
+          limit={3}
+          projects={PROJECTS.filter((p) => new RegExp("\\b" + p.name + "\\b", "i").test(item.title + " " + (item.body || "")))}
+        />
 
         <section style={{ borderTop: "1px solid var(--line)" }}>
           <div className="wrap stack" style={{ display: "grid", gridTemplateColumns: "120px minmax(0, 1fr) auto", gap: "32px", alignItems: "center", paddingTop: "72px", paddingBottom: "96px" }}>

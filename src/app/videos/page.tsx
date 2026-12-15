@@ -10,7 +10,7 @@ import { VideoThumb } from "@/components/VideoThumb";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Videos: architecture deep-dives and demos",
+  title: "Showcase: demos, experiments and walkthroughs",
   description: "Deep-dives and live demos on enterprise AI, agentic systems, sovereign AI and Exasol, grouped into series.",
 };
 
@@ -38,13 +38,14 @@ export default async function VideosPage() {
     <div>
       <SiteHeader active="videos" />
       <main>
-        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "88px" }}>
-          <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", alignItems: "end" }}>
-            <div className="lab">Videos &middot; {groups.length} series</div>
+        <section className="wrap" style={{ paddingTop: "48px", paddingBottom: "88px" }}>
+          <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "14px" }}>
+            <div className="lab page-lab">Showcase &middot; {groups.length} series</div>
             <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-              <h1 className="d-page">Architecture, explained on camera.</h1>
-              <p className="intro" style={{ maxWidth: "620px" }}>
-                Deep-dives and live demos, grouped into series, from the Exasol engine to agents in production.
+              <h1 className="d-page">How technology works in practice, shown through working demos rather than slides.</h1>
+              <p className="page-intro">
+                Recorded demonstrations, hands-on experiments, technical walkthroughs and working proofs of concept that
+                bring architectural ideas to life.
               </p>
             </div>
           </div>

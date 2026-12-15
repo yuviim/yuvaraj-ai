@@ -6,25 +6,37 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { enterpriseProjects } from "@/lib/work-data";
 
 export const metadata: Metadata = {
-  title: "Work: Enterprise AI and Data Systems",
+  title: "Case Studies: What I Design and Build",
   description:
     "Independent reference platforms (NexusIQ, FirstPass, NexusRetail, Convoy) and six enterprise AI and data systems delivered across financial services, healthcare and fintech.",
   openGraph: {
-    title: "Work | Yuvaraj, Enterprise AI Architect",
+    title: "Case Studies | Yuvaraj, Enterprise AI Architect",
     description: "Reference platforms built end to end, and enterprise AI and data platforms delivered for clients.",
     images: ["/og-image.png"],
   },
 };
 
-const LAYERS = [
-  { name: "Interface", detail: "Chat · Knowledge · Data" },
-  { name: "Agents", detail: "Text-to-SQL · RAG", accent: true },
-  { name: "Governance", detail: "Role-based access · Sovereign routing" },
-  { name: "Federated query", detail: "Exasol Virtual Schema" },
+// The flagship: NexusRetail's layers, as deployed in a real AWS account.
+const LAYERS: { name: string; detail: string; accent?: boolean }[] = [
+  { name: "Edge", detail: "Route 53 · CloudFront · WAF" },
+  { name: "Identity", detail: "Cognito tenant isolation", accent: true },
+  { name: "Compute", detail: "ALB · ECS Fargate · two availability zones" },
+  { name: "Data", detail: "RDS PostgreSQL · S3 · Textract" },
+  { name: "Operations", detail: "CloudWatch · SNS alarms · GitHub Actions" },
 ];
-const ENGINES = ["Databricks", "Snowflake", "MySQL", "Exasol"];
+const ENGINES = ["Terraform", "Secrets Manager", "ECR", "ACM"];
 
 const BUILDS = [
+  {
+    href: "/nexusiq",
+    label: "Independent builds · Multi-agent AI",
+    title: "NexusIQ",
+    text: "A multi-agent AI control plane. Text-to-SQL, RAG and federated query across four data platforms, with role-based governance and sovereign AI request classification.",
+    facts: [
+      ["Agents", "Text-to-SQL, RAG"], ["Governance", "Role-based access"], ["Routing", "Sovereign AI"],
+      ["Federation", "Exasol Virtual Schema"], ["Engines", "Databricks, Snowflake, MySQL"], ["Interface", "Chat"],
+    ],
+  },
   {
     href: "/firstpass",
     label: "Independent builds · Healthcare AI",
@@ -33,16 +45,6 @@ const BUILDS = [
     facts: [
       ["Database", "Exasol Personal"], ["Models", "XGBoost, LightGBM"], ["Explainability", "TreeSHAP"],
       ["Federation", "PostgreSQL, FHIR"], ["Streaming", "Kafka"], ["AI agent", "Claude over MCP"],
-    ],
-  },
-  {
-    href: "/nexusretail",
-    label: "Independent builds · On AWS",
-    title: "NexusRetail",
-    text: "A full AWS system, not just a diagram. Every layer designed, deployed and operated in a real account.",
-    facts: [
-      ["Network", "VPC"], ["Compute", "ECS Fargate"], ["Identity", "Cognito"],
-      ["Edge", "WAF"], ["Documents", "Textract"], ["Delivery", "CI/CD"],
     ],
   },
   {
@@ -63,32 +65,48 @@ export default function WorkPage() {
       <SiteHeader active="work" />
 
       <main>
-        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "88px" }}>
-          <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", alignItems: "end" }}>
-            <div className="lab">Work</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
-              <h1 className="d-page">Systems I&rsquo;ve designed and delivered.</h1>
-              <p className="intro" style={{ maxWidth: "640px" }}>
-                Six enterprise AI and data platforms in financial services, healthcare and fintech, and four platforms I built
-                on my own, from architecture to a running deployment.
+        <section className="wrap" style={{ paddingTop: "48px", paddingBottom: "56px" }}>
+          <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 8fr) minmax(0, 4fr)", gap: "32px 72px", alignItems: "end" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+              <div className="lab page-lab">Case Studies</div>
+              <h1 className="d-page">What I design and build.</h1>
+              <p className="page-intro" style={{ marginTop: "14px" }}>
+                A collection of independent projects, enterprise solutions, architecture designs, real-world use cases,
+                architectural decisions and working implementations.
               </p>
             </div>
+            <nav aria-label="On this page" style={{ borderTop: "1px solid var(--ink)" }}>
+              {[
+                ["#independent", "4", "Independent builds", "Designed, built and run on my own"],
+                ["#enterprise", "6", "Enterprise case studies", "Architecture and delivery for clients"],
+              ].map(([href, n, t, d]) => (
+                <a key={href} href={href} className="row" style={{ gridTemplateColumns: "56px minmax(0, 1fr) auto", gap: "16px", padding: "20px 0", alignItems: "center" }}>
+                  <span style={{ fontFamily: "var(--serif)", fontSize: "34px", lineHeight: 1 }}>{n}</span>
+                  <span style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                    <span className="t" style={{ fontSize: "21px" }}>{t}</span>
+                    <span className="body" style={{ fontSize: "14px" }}>{d}</span>
+                  </span>
+                  <span aria-hidden="true">&darr;</span>
+                </a>
+              ))}
+            </nav>
           </div>
         </section>
 
         <section className="navy" id="independent">
-          <div className="wrap" style={{ paddingTop: "104px", paddingBottom: "104px" }}>
+          <div className="wrap" style={{ paddingTop: "72px", paddingBottom: "72px" }}>
             <div className="lab" style={{ marginBottom: "40px" }}>Independent builds &middot; Flagship</div>
             <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 5fr) minmax(0, 7fr)", gap: "48px 72px", alignItems: "start" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-                <h2 className="d-page">NexusIQ</h2>
+                <h2 className="d-page">NexusRetail</h2>
                 <p style={{ fontSize: "18px", lineHeight: 1.65, color: "var(--navy-muted)" }}>
-                  A multi-agent AI control plane. Text-to-SQL, RAG and federated query across four data platforms,
-                  with role-based governance and sovereign AI request classification.
+                  A multi-tenant SaaS platform, designed, deployed and operated on my own in a real AWS account.
+                  Every layer is defined in Terraform, with tenant isolation in Cognito, a two-zone network and
+                  monitoring wired to alarms.
                 </p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 28px", paddingTop: "8px" }}>
-                  <Link href="/nexusiq" className="alink">Architecture walkthrough &rarr;</Link>
-                  <Link href="/videos#es" className="alink">Watch the demo</Link>
+                  <Link href="/nexusretail" className="alink">Architecture walkthrough &rarr;</Link>
+                  <a href="https://www.youtube.com/watch?v=K_kagA2orUU" target="_blank" rel="noopener noreferrer" className="alink">Watch the demo</a>
                 </div>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -108,7 +126,7 @@ export default function WorkPage() {
           </div>
         </section>
 
-        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "104px", display: "flex", flexDirection: "column", gap: "88px" }}>
+        <section className="wrap" style={{ paddingTop: "48px", paddingBottom: "72px", display: "flex", flexDirection: "column", gap: "88px" }}>
           {BUILDS.map((b) => (
             <div key={b.href} className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 5fr) minmax(0, 7fr)", gap: "40px 72px", alignItems: "start", borderTop: "1px solid var(--ink)", paddingTop: "40px" }}>
               <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "18px" }}>
@@ -129,7 +147,7 @@ export default function WorkPage() {
           ))}
         </section>
 
-        <section className="wrap" id="enterprise" style={{ paddingBottom: "104px" }}>
+        <section className="wrap" id="enterprise" style={{ paddingBottom: "72px" }}>
           <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", marginBottom: "32px" }}>
             <div className="lab">Enterprise case studies</div>
             <h2 className="d-section">Six enterprise platforms, contributing to $4.5M+ in annual savings.</h2>

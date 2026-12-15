@@ -9,12 +9,12 @@ import { LibraryBar } from "@/components/LibraryBar";
 import { EntryList } from "@/components/EntryList";
 
 export const metadata: Metadata = {
-  title: "Library: articles, videos and diagrams",
+  title: "Technical Notes: articles and implementation guides",
   description:
-    "Every article, video, and diagram published on yuvarajai.com — data platforms, agentic AI, sovereign AI, governance, and Exasol internals.",
+    "Technical articles on AI engineering, data platforms, databases, cloud and architectural patterns.",
   openGraph: {
-    title: "Library | Yuvaraj — Enterprise AI Architecture Library",
-    description: "Every article, video, and diagram published on yuvarajai.com.",
+    title: "Technical Notes | Yuvaraj — Enterprise AI Architecture Library",
+    description: "Technical articles on AI engineering, data platforms, databases, cloud and architectural patterns.",
     images: ["/og-image.png"],
   },
 };
@@ -25,7 +25,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: { to
   if (PILLAR_META[topic]) redirect("/hub/" + topic.toLowerCase());
 
   const items = await prisma.contentItem.findMany({
-    where: { status: "PUBLISHED" },
+    where: { status: "PUBLISHED", format: "ARTICLE" },
     orderBy: [{ publishedAt: { sort: "desc", nulls: "last" } }, { createdAt: "desc" }],
   });
 
@@ -33,16 +33,20 @@ export default async function LibraryPage({ searchParams }: { searchParams: { to
     <div>
       <SiteHeader active="library" />
       <main>
-        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "56px" }}>
-          <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", alignItems: "end" }}>
-            <div className="lab">Library &middot; {items.length} entries</div>
-            <h1 className="d-page">Everything I&rsquo;ve written, filmed and drawn, in one index.</h1>
+        <section className="wrap" style={{ paddingTop: "48px", paddingBottom: "56px" }}>
+          <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "14px" }}>
+            <div className="lab page-lab">Technical Notes &middot; {items.length} articles</div>
+            <h1 className="d-page">What I explore, learn and explain about the systems behind modern enterprise technology.</h1>
+            <p className="page-intro">
+              Technical articles covering AI engineering, data platforms, databases, cloud technologies, architectural
+              patterns, engineering concepts and implementation guides.
+            </p>
           </div>
         </section>
         <LibraryBar active="ALL" />
-        <section className="wrap" style={{ paddingTop: "72px", paddingBottom: "104px" }}>
+        <section className="wrap" style={{ paddingTop: "72px", paddingBottom: "72px" }}>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "16px", marginBottom: "28px" }}>
-            <span className="lab">Every entry</span>
+            <span className="lab">Every article</span>
             <span className="lab">Newest first</span>
           </div>
           <EntryList items={items} showTopic />

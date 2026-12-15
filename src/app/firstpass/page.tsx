@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { RelatedContent, PROJECTS } from "@/components/RelatedContent";
 import { prisma } from "@/lib/db";
 
 export const revalidate = 60;
@@ -54,7 +55,7 @@ export default async function FirstPassPage() {
   return (
     <div>
       <SiteHeader active="work" />
-      <main className="wrap" style={{ paddingTop: "88px", paddingBottom: "104px", display: "flex", flexDirection: "column", gap: "88px" }}>
+      <main className="wrap" style={{ paddingTop: "48px", paddingBottom: "72px", display: "flex", flexDirection: "column", gap: "88px" }}>
         <section style={{ maxWidth: "860px", display: "flex", flexDirection: "column", gap: "24px" }}>
           <div className="lab">Independent build &middot; Healthcare AI</div>
           <h1 className="d-page">FirstPass: stop claim denials before they happen.</h1>
@@ -142,6 +143,12 @@ export default async function FirstPassPage() {
           <Link href="/contact" className="alink" style={{ fontSize: "18px" }}>Get in touch &rarr;</Link>
         </section>
       </main>
+      <RelatedContent
+        heading="Related"
+        keywords={["FirstPass"]}
+        pillars={PROJECTS.find((p) => p.name === "FirstPass")!.pillars}
+        projects={PROJECTS.filter((p) => p.name !== "FirstPass")}
+      />
       <SiteFooter />
     </div>
   );

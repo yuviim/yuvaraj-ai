@@ -46,7 +46,7 @@ export default function AboutPage() {
     <div>
       <SiteHeader active="about" />
       <main>
-        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "104px" }}>
+        <section className="wrap" style={{ paddingTop: "48px", paddingBottom: "72px" }}>
           <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 5fr) minmax(0, 7fr)", gap: "48px 80px", alignItems: "start" }}>
             <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: "14px" }}>
               <img
@@ -57,8 +57,8 @@ export default function AboutPage() {
               <figcaption className="lab">Yuvaraj &middot; Chennai, India</figcaption>
             </figure>
             <div style={{ display: "flex", flexDirection: "column", gap: "32px", paddingTop: "24px" }}>
-              <div className="lab">About</div>
-              <h1 className="d-page">Data is the foundation of every technology.</h1>
+              <div className="lab page-lab">About</div>
+              <h1 className="d-page">Designing enterprise systems at the intersection of data, AI and cloud.</h1>
               <p className="intro">
                 I have 18+ years across solution architecture, technology delivery and enterprise transformation. Today I&rsquo;m Product Evangelist
                 at Exasol and a founding member of its India team. I design end-to-end AI systems,
@@ -77,7 +77,7 @@ export default function AboutPage() {
         </section>
 
         <section className="navy">
-          <div className="wrap stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", paddingTop: "104px", paddingBottom: "104px" }}>
+          <div className="wrap stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", paddingTop: "72px", paddingBottom: "72px" }}>
             <h2 className="lab">What I design for</h2>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "28px" }}>
               <p style={{ fontFamily: "var(--serif)", fontSize: "clamp(27px, 3.2vw, 40px)", lineHeight: 1.3, letterSpacing: "-0.015em" }}>
@@ -90,7 +90,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="wrap" style={{ paddingTop: "104px", paddingBottom: "104px" }}>
+        <section className="wrap" style={{ paddingTop: "72px", paddingBottom: "72px" }}>
           <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", marginBottom: "32px" }}>
             <div className="lab">Career</div>
             <h2 className="d-section">From enterprise delivery to agentic AI.</h2>
@@ -109,7 +109,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="wrap" style={{ paddingBottom: "104px" }}>
+        <section className="wrap" style={{ paddingBottom: "72px" }}>
           <div className="stack" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "56px 72px" }}>
             <div style={{ borderTop: "1px solid var(--ink)", paddingTop: "24px" }}>
               <h2 className="lab" style={{ marginBottom: "20px" }}>Credentials</h2>

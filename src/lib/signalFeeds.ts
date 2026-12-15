@@ -24,3 +24,15 @@ export const SIGNAL_CATEGORIES = [
   { value: "INDUSTRY", label: "Industry", color: "#185FA5", bg: "#E6F1FB" },
   { value: "CAREER", label: "Career", color: "#854F0B", bg: "#FAEEDA" },
 ] as const;
+
+// Technology topics for the public Tech Radar filter. An item gets one topic,
+// stored in the same category field; the older tags above still display.
+export const SIGNAL_TOPICS = [
+  { value: "AI_ML", label: "AI & ML", color: "#4B3F8F", bg: "#E3E1F0" },
+  { value: "DATA", label: "Data & Databases", color: "#0B6B5B", bg: "#DCE8E4" },
+  { value: "CLOUD", label: "Cloud", color: "#21566F", bg: "#DCE7ED" },
+  { value: "INFRA", label: "Infrastructure", color: "#8A4B12", bg: "#F1E5D3" },
+  { value: "SECURITY", label: "Security", color: "#8F2D2D", bg: "#F2DEDC" },
+] as const;
+
+export const ALL_SIGNAL_TAGS = [...SIGNAL_TOPICS, ...SIGNAL_CATEGORIES];

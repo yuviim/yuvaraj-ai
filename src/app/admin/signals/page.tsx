@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { SIGNAL_CATEGORIES } from "@/lib/signalFeeds";
+import { ALL_SIGNAL_TAGS } from "@/lib/signalFeeds";
 
 interface SignalItem {
   id: string;
@@ -284,7 +284,7 @@ export default function SignalAdminPage() {
                           >
                             No tag
                           </button>
-                          {SIGNAL_CATEGORIES.map((cat) => (
+                          {ALL_SIGNAL_TAGS.map((cat) => (
                             <button
                               key={cat.value}
                               onClick={() => updateDraft(item.id, "category", cat.value)}
@@ -326,7 +326,7 @@ export default function SignalAdminPage() {
                     ) : (
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "8px" }}>
                         <span style={{ fontSize: "11.5px", color: "#8A8F98" }}>
-                          {item.category ? SIGNAL_CATEGORIES.find((c) => c.value === item.category)?.label : "No tag"}
+                          {item.category ? ALL_SIGNAL_TAGS.find((c) => c.value === item.category)?.label : "No tag"}
                           {item.whyMatters ? " — " + item.whyMatters : ""}
                         </span>
                         <button

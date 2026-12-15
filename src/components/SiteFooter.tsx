@@ -5,16 +5,16 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Explore",
     links: [
-      { href: "/work", label: "Work" },
-      { href: "/articles", label: "Library" },
-      { href: "/videos", label: "Videos" },
+      { href: "/work", label: "Case Studies" },
+      { href: "/articles", label: "Technical Notes" },
+      { href: "/videos", label: "Showcase" },
     ],
   },
   {
     title: "Notes",
     links: [
-      { href: "/research", label: "Research" },
-      { href: "/radar", label: "Signals" },
+      { href: "/research", label: "Perspectives" },
+      { href: "/radar", label: "Tech Radar" },
       { href: "/about", label: "About" },
     ],
   },

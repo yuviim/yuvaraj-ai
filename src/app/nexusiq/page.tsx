@@ -3,8 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { getContentByPillar } from "@/lib/content";
-import { ContentStream } from "@/components/ContentStream";
+import { RelatedContent, PROJECTS } from "@/components/RelatedContent";
 
 export const revalidate = 60;
 
@@ -72,7 +71,6 @@ function VideoEmbed() {
 }
 
 export default async function NexusIQPage() {
-  const related = await getContentByPillar("ES", 6);
 
   return (
     <div>
@@ -80,7 +78,7 @@ export default async function NexusIQPage() {
       <main className="wrap" style={{ paddingTop: "48px", paddingBottom: "72px" }}>
         {/* HERO */}
         <div style={{ maxWidth: "720px", marginBottom: "40px" }}>
-          <div className="eyebrow">Flagship Reference Platform</div>
+          <div className="eyebrow">Reference Platform</div>
           <h1 style={{ marginBottom: "14px" }}>NexusIQ &mdash; Multi-Agent AI Governance Platform</h1>
           <p style={{ color: "#6B7280", fontSize: "15px", lineHeight: 1.7 }}>
             NexusIQ is a working reference implementation of an enterprise AI control plane: multi-agent
@@ -104,7 +102,7 @@ export default async function NexusIQPage() {
         <div style={{ marginBottom: "16px" }}>
           <div className="eyebrow">Reference Architecture</div>
           <h2 style={{ marginBottom: "8px" }}>How the layers fit together.</h2>
-          <p style={{ color: "#6B7280", fontSize: "14px", maxWidth: "640px", marginBottom: "22px" }}>
+          <p style={{ color: "#6B7280", fontSize: "14px", maxWidth: "860px", marginBottom: "22px" }}>
             Requests flow from the experience layer through the FastAPI gateway, are routed to specialized
             agents, pass through the governance engine, and execute against MCP tools and the federated data plane.
           </p>
@@ -122,15 +120,6 @@ export default async function NexusIQPage() {
           <VideoEmbed />
         </div>
 
-        {/* RELATED CONTENT */}
-        {related.length > 0 && (
-          <>
-            <div className="eyebrow">From the Library</div>
-            <h2 style={{ marginBottom: "18px" }}>Articles &amp; videos about NexusIQ.</h2>
-            <ContentStream items={related} />
-          </>
-        )}
-
         {/* CTA */}
         <section className="card" style={{ display: "flex", alignItems: "center", gap: "24px", justifyContent: "space-between", padding: "26px 30px", margin: "56px 0 0", flexWrap: "wrap" }}>
           <div>
@@ -142,6 +131,7 @@ export default async function NexusIQPage() {
           <Link href="/contact" className="btn btn-pri">Get in touch &#8594;</Link>
         </section>
       </main>
+      <RelatedContent heading="Related" keywords={["NexusIQ"]} pillars={["ES", "AA"]} projects={PROJECTS.filter((p) => p.name !== "NexusIQ")} />
       <SiteFooter />
     </div>
   );

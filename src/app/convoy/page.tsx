@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { RelatedContent, PROJECTS } from "@/components/RelatedContent";
 
 export const metadata: Metadata = {
   title: "Convoy — Fleet Re-Optimization on Exasol Personal | Yuvaraj",
@@ -198,7 +199,7 @@ export default function ConvoyPage() {
         <div style={{ marginBottom: "16px" }}>
           <div className="eyebrow">Reference Architecture</div>
           <h2 style={{ marginBottom: "8px" }}>Two databases, each doing the job it's good at.</h2>
-          <p style={{ color: "#6B7280", fontSize: "14px", maxWidth: "640px", marginBottom: "22px" }}>
+          <p style={{ color: "#6B7280", fontSize: "14px", maxWidth: "860px", marginBottom: "22px" }}>
             MongoDB owns live vehicle position and takes the write churn of telematics updates every few seconds.
             Exasol Personal owns the analytical and operational side \u2014 zones, assignments, run history, and the
             re-optimization UDF itself \u2014 reading vehicle position from Mongo through a Virtual Schema rather than
@@ -243,6 +244,12 @@ export default function ConvoyPage() {
           <Link href="/contact" className="btn btn-pri">Get in touch &#8594;</Link>
         </section>
       </main>
+      <RelatedContent
+        heading="Related"
+        keywords={["Convoy"]}
+        pillars={PROJECTS.find((p) => p.name === "Convoy")!.pillars}
+        projects={PROJECTS.filter((p) => p.name !== "Convoy")}
+      />
       <SiteFooter />
     </div>
   );

@@ -36,7 +36,7 @@ export default async function SearchPage({
     <div>
       <SiteHeader active="library" />
       <main>
-        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "56px" }}>
+        <section className="wrap" style={{ paddingTop: "48px", paddingBottom: "56px" }}>
           <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", alignItems: "end" }}>
             <div className="lab">
               Search{q ? <> &middot; {results.length} {results.length === 1 ? "result" : "results"}</> : null}
@@ -45,7 +45,7 @@ export default async function SearchPage({
           </div>
         </section>
         <LibraryBar query={q} />
-        <section className="wrap" style={{ paddingTop: "72px", paddingBottom: "104px" }}>
+        <section className="wrap" style={{ paddingTop: "72px", paddingBottom: "72px" }}>
           {results.length > 0 ? (
             <EntryList items={results} showTopic />
           ) : (

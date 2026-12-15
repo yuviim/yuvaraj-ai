@@ -38,7 +38,7 @@ export default async function HubPage({ params }: { params: { pillar: string } }
     <div>
       <SiteHeader active="library" />
       <main>
-        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "72px" }}>
+        <section className="wrap" style={{ paddingTop: "48px", paddingBottom: "72px" }}>
           <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 5fr) minmax(0, 7fr)", gap: "24px 72px", alignItems: "start" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
               <span className="lab">Topic hub &middot; {num(pillar)} &middot; {pillar}</span>
@@ -67,7 +67,7 @@ export default async function HubPage({ params }: { params: { pillar: string } }
           </section>
         )}
 
-        <section className="wrap" style={{ paddingTop: "72px", paddingBottom: "104px" }}>
+        <section className="wrap" style={{ paddingTop: "72px", paddingBottom: "72px" }}>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: "16px", marginBottom: "28px" }}>
             <span className="lab">Every entry in this topic</span>
             <span className="lab">Newest first &middot; {items.length} {items.length === 1 ? "entry" : "entries"}</span>
