@@ -23,7 +23,9 @@ export interface SignalSyncResult {
 export async function syncSignalFeeds(): Promise<SignalSyncResult> {
   const results: SignalSyncResult["results"] = {};
 
-  for (const feed of SIGNAL_FEEDS) {
+  // Feeds are fetched in parallel so a slow one cannot push the run past the
+  // function's time limit; each feed's own items are still added in order.
+  await Promise.all(SIGNAL_FEEDS.map(async (feed) => {
     try {
       const parsed = await parser.parseURL(feed.url);
       const items = (parsed.items || []).slice(0, MAX_ITEMS_PER_FEED);
@@ -45,7 +47,8 @@ export async function syncSignalFeeds(): Promise<SignalSyncResult> {
           ? new Date(item.pubDate)
           : null;
 
-        await prisma.signalItem.create({
+        // Another feed may have added the same link a moment ago; skip it then.
+        const created = await prisma.signalItem.create({
           data: {
             title: item.title || "Untitled",
             url,
@@ -54,15 +57,15 @@ export async function syncSignalFeeds(): Promise<SignalSyncResult> {
             status: "PENDING",
             feedPublishedAt,
           },
-        });
-        added++;
+        }).catch(() => null);
+        if (created) added++;
       }
 
       results[feed.source] = { added };
     } catch (err) {
       results[feed.source] = { added: 0, error: err instanceof Error ? err.message : "Unknown error" };
     }
-  }
+  }));
 
   return { synced: new Date().toISOString(), results };
 }

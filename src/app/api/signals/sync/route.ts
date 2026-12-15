@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { syncSignalFeeds } from "@/lib/signalSync";
 
-// Seven feeds fetched one after another, each with a 10s timeout.
+// Feeds are fetched in parallel, each with a 10s timeout.
 export const maxDuration = 60;
 
 function isAuthorized(request: NextRequest): boolean {

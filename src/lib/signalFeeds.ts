@@ -1,6 +1,7 @@
 // Verified RSS sources for the AI signal radar.
-// Anthropic and Perplexity have no official RSS feed — deliberately excluded
-// from auto-ingestion rather than scraping their site. Add manually if needed.
+// Anthropic, Perplexity and Mistral have no official RSS feed, and Exasol's
+// blocks automated requests: they are left out rather than scraped. Add their
+// news by hand if needed.
 
 export interface SignalFeedSource {
   source: string;
@@ -15,6 +16,11 @@ export const SIGNAL_FEEDS: SignalFeedSource[] = [
   { source: "Google Cloud", url: "https://cloud.google.com/blog/products/ai-machine-learning/rss" },
   { source: "Azure", url: "https://azure.microsoft.com/en-us/blog/feed/" },
   { source: "Snowflake", url: "https://www.snowflake.com/en/blog/feed/" },
+  { source: "Databricks", url: "https://www.databricks.com/feed" },
+  { source: "Google AI", url: "https://blog.google/technology/ai/rss/" },
+  { source: "Microsoft Research", url: "https://www.microsoft.com/en-us/research/feed/" },
+  { source: "NVIDIA", url: "https://blogs.nvidia.com/feed/" },
+  { source: "Meta Engineering", url: "https://engineering.fb.com/feed/" },
 ];
 
 // Categories for curated signal items. NEXUSIQ is only for direct, specific
