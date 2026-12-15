@@ -42,33 +42,26 @@ export default async function SignalsPage({ searchParams }: { searchParams: { so
     <div>
       <SiteHeader active="signals" />
       <main>
-        <section className="wrap" style={{ paddingTop: "88px", paddingBottom: "72px" }}>
-          <div className="stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 4fr) minmax(0, 8fr)", gap: "24px 72px", alignItems: "end" }}>
-            <div className="lab">Signals &middot; Curated by hand</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-              <h1 className="d-page">What shipped in AI, and what it means for enterprise architecture.</h1>
-              <p className="intro" style={{ maxWidth: "640px" }}>
-                Picked from vendor release notes and research feeds. What changed, and why an architect should care.
-              </p>
-            </div>
-          </div>
+        <section className="wrap" style={{ paddingTop: "48px", paddingBottom: "28px" }}>
+          <div className="lab" style={{ marginBottom: "14px" }}>Signals &middot; Curated by hand</div>
+          <h1 style={{ fontFamily: "var(--serif)", fontWeight: 400, fontSize: "clamp(30px, 3.4vw, 42px)", lineHeight: 1.15, letterSpacing: "-0.015em", maxWidth: "900px" }}>
+            What shipped in AI, and what it means for enterprise architecture.
+          </h1>
+          <p className="body" style={{ marginTop: "12px", maxWidth: "720px" }}>
+            Picked from vendor release notes and research feeds. What changed, and why an architect should care.
+          </p>
+          {sources.length > 1 && (
+            <nav aria-label="Signal sources" className="site-links" style={{ marginTop: "24px" }}>
+              <Link href="/radar" aria-current={!active ? "page" : undefined}>All</Link>
+              {sources.map((s) => (
+                <Link key={s} href={"/radar?source=" + encodeURIComponent(s)} aria-current={active === s ? "page" : undefined}>{s}</Link>
+              ))}
+            </nav>
+          )}
         </section>
 
-        {sources.length > 1 && (
-          <section style={{ borderTop: "1px solid var(--line)" }}>
-            <div className="wrap" style={{ paddingTop: "18px", paddingBottom: "18px" }}>
-              <nav aria-label="Signal sources" className="site-links">
-                <Link href="/radar" aria-current={!active ? "page" : undefined}>All</Link>
-                {sources.map((s) => (
-                  <Link key={s} href={"/radar?source=" + encodeURIComponent(s)} aria-current={active === s ? "page" : undefined}>{s}</Link>
-                ))}
-              </nav>
-            </div>
-          </section>
-        )}
-
         <section style={{ borderTop: "1px solid var(--line)" }}>
-          <div className="wrap stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 8fr) minmax(0, 4fr)", gap: "72px", alignItems: "start", paddingTop: "72px", paddingBottom: "104px" }}>
+          <div className="wrap stack" style={{ display: "grid", gridTemplateColumns: "minmax(0, 8fr) minmax(0, 4fr)", gap: "72px", alignItems: "start", paddingTop: "40px", paddingBottom: "104px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "64px" }}>
               {days.length === 0 && <p className="intro">Nothing published yet. Check back soon.</p>}
               {days.map((day) => (
