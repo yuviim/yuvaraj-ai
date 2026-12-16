@@ -29,6 +29,11 @@ export const SIGNAL_FEEDS: SignalFeedSource[] = [
     url: "https://www.postgresql.org/news.rss",
     match: /^PostgreSQL \d|\b(security|CVE|pgvector|vector|AI|agents?|agentic|LLMs?|embeddings?)\b/i,
   },
+  {
+    source: "EDB",
+    url: "https://www.enterprisedb.com/blog/rss.xml",
+    match: /\b(AI|agents?|agentic|governance|Postgres\w*|lakehouse|semantic|security|data|vector|sovereign\w*|LLMs?)\b/i,
+  },
 ];
 
 // Categories for curated signal items. NEXUSIQ is only for direct, specific
