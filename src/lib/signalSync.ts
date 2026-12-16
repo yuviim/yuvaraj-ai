@@ -34,6 +34,7 @@ export async function syncSignalFeeds(): Promise<SignalSyncResult> {
       for (const item of items) {
         const url = item.link;
         if (!url) continue;
+        if (feed.match && !feed.match.test(item.title || "")) continue;
 
         const existing = await prisma.signalItem.findUnique({ where: { url } });
         if (existing) continue;
