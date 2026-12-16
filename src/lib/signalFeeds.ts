@@ -6,8 +6,8 @@
 export interface SignalFeedSource {
   source: string;
   url: string;
-  // Only items whose title matches are added (for busy feeds such as
-  // PostgreSQL's, where most news is small tool releases).
+  // Only items whose title matches are added (for blogs that
+  // also post company news, such as EDB's).
   match?: RegExp;
 }
 
@@ -24,11 +24,6 @@ export const SIGNAL_FEEDS: SignalFeedSource[] = [
   { source: "Microsoft Research", url: "https://www.microsoft.com/en-us/research/feed/" },
   { source: "NVIDIA", url: "https://blogs.nvidia.com/feed/" },
   { source: "Meta Engineering", url: "https://engineering.fb.com/feed/" },
-  {
-    source: "PostgreSQL",
-    url: "https://www.postgresql.org/news.rss",
-    match: /^PostgreSQL \d|\b(security|CVE|pgvector|vector|AI|agents?|agentic|LLMs?|embeddings?)\b/i,
-  },
   {
     source: "EDB",
     url: "https://www.enterprisedb.com/blog/rss.xml",
