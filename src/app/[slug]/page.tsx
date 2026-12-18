@@ -114,10 +114,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
                 )}
                 <div style={{ marginTop: tags.length > 0 ? "28px" : "56px", padding: "22px 26px", border: "1px solid var(--line)", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "14px 24px", fontFamily: "var(--sans)", fontSize: "16px" }}>
                   <span>New articles and perspectives are shared on LinkedIn first.</span>
-                  <span style={{ display: "flex", gap: "20px", alignItems: "center" }}>
-                    <a href="https://www.linkedin.com/in/yuvim/" target="_blank" rel="noopener noreferrer" className="alink" style={{ fontWeight: 600 }}>Follow on LinkedIn &rarr;</a>
-                    <a href="/feed.xml" className="alink">RSS feed</a>
-                  </span>
+                  <a href="https://www.linkedin.com/in/yuvim/" target="_blank" rel="noopener noreferrer" className="alink" style={{ fontWeight: 600 }}>Follow on LinkedIn &rarr;</a>
                 </div>
               </div>
             </div>
