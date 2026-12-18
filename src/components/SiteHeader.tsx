@@ -58,6 +58,17 @@ export function SiteHeader({ active = "none" }: SiteHeaderProps) {
             </Link>
           ))}
         </nav>
+        <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
+        <a
+          href="https://www.linkedin.com/in/yuvim/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="alink"
+          style={{ fontSize: "15px" }}
+          title="Follow on LinkedIn for new articles"
+        >
+          Follow
+        </a>
         <Link
           href="/contact"
           className="alink"
@@ -66,6 +77,7 @@ export function SiteHeader({ active = "none" }: SiteHeaderProps) {
         >
           Contact
         </Link>
+        </div>
       </div>
     </header>
   );

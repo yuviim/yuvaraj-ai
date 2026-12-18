@@ -3,6 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yuvarajai.com"),
+  alternates: { types: { "application/rss+xml": "/feed.xml" } },
   title: {
     default: "Yuvaraj \u2014 Enterprise AI Architecture Library",
     template: "%s | Yuvaraj \u2014 Enterprise AI Architecture Library",

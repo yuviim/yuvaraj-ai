@@ -25,6 +25,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "https://www.youtube.com/@yuvarajplatforms", label: "YouTube" },
       { href: "https://github.com/yuviim", label: "GitHub" },
       { href: "https://medium.com/@yuvii336_72159", label: "Medium" },
+      { href: "https://www.yuvarajai.com/feed.xml", label: "RSS feed" },
     ],
   },
 ];
