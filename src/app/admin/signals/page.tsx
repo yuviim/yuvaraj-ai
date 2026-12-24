@@ -78,7 +78,7 @@ export default function SignalAdminPage() {
           (sum, r) => sum + r.added,
           0
         );
-        showToast(`Synced — ${totalAdded} new item${totalAdded === 1 ? "" : "s"} added`, "success");
+        showToast(`Synced — ${totalAdded} new item${totalAdded === 1 ? "" : "s"} added${data.removedStale ? `, ${data.removedStale} older than 8 days removed` : ""}`, "success");
         fetchItems();
       } else {
         sessionStorage.removeItem("signal_admin_pw");

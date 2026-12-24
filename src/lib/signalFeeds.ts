@@ -1,7 +1,8 @@
 // Verified RSS sources for the AI signal radar.
-// Anthropic, Perplexity and Mistral have no official RSS feed, and Exasol's
-// blocks automated requests: they are left out rather than scraped. Add their
-// news by hand if needed.
+// Perplexity and Mistral have no official RSS feed, and Exasol's blocks
+// automated requests: they are left out rather than scraped. Add their news by
+// hand if needed. Anthropic's feed covers its Claude articles only; posts on
+// anthropic.com/news (company, policy, research) have no feed.
 
 export interface SignalFeedSource {
   source: string;
@@ -9,21 +10,34 @@ export interface SignalFeedSource {
   // Only items whose title matches are added (for blogs that
   // also post company news, such as EDB's).
   match?: RegExp;
+  // General company blogs also post about gaming, events and culture: their
+  // items are kept only when they match SIGNAL_RELEVANT.
+  filter?: boolean;
 }
+
+// Pending items older than this are not added, and are removed on each sync.
+// Published items are never touched.
+export const SIGNAL_MAX_AGE_DAYS = 8;
+
+export const SIGNAL_RELEVANT = /\b(AI|agent(s|ic)?|LLMs?|models?|inference|GPUs?|data|database|lakehouse|warehouse|analytics|cloud|security|privacy|governance|RAG|retrieval|ML|machine learning|generative|GenAI|Gemini|GPT|Claude|Llama|Copilot|reasoning|training|fine-tun\w*|open[- ]source|enterprise|semantic|vector|embedding\w*|compute|kubernetes|serverless|MCP|robot\w*|automation|Azure|Fabric|Spark|SQL|Postgres|Iceberg|Delta|CUDA|accelerat\w*|supercomput\w*|neural|quantum)\b/i;
+
+// Never relevant, from any source.
+export const SIGNAL_OFF_TOPIC = /\b(GeForce|GFN Thursday|gaming|games?|esports|gift guide|Santa|recipes?)\b/i;
 
 export const SIGNAL_FEEDS: SignalFeedSource[] = [
   { source: "OpenAI", url: "https://openai.com/news/rss.xml" },
+  { source: "Anthropic", url: "https://claude.com/resources/articles/rss.xml" },
   { source: "Google DeepMind", url: "https://deepmind.google/blog/feed/basic/" },
   { source: "Hugging Face", url: "https://huggingface.co/blog/feed.xml" },
   { source: "AWS", url: "https://aws.amazon.com/blogs/machine-learning/feed/" },
   { source: "Google Cloud", url: "https://cloud.google.com/blog/products/ai-machine-learning/rss" },
-  { source: "Azure", url: "https://azure.microsoft.com/en-us/blog/feed/" },
-  { source: "Snowflake", url: "https://www.snowflake.com/en/blog/feed/" },
-  { source: "Databricks", url: "https://www.databricks.com/feed" },
+  { source: "Azure", url: "https://azure.microsoft.com/en-us/blog/feed/", filter: true },
+  { source: "Snowflake", url: "https://www.snowflake.com/en/blog/feed/", filter: true },
+  { source: "Databricks", url: "https://www.databricks.com/feed", filter: true },
   { source: "Google AI", url: "https://blog.google/technology/ai/rss/" },
-  { source: "Microsoft Research", url: "https://www.microsoft.com/en-us/research/feed/" },
-  { source: "NVIDIA", url: "https://blogs.nvidia.com/feed/" },
-  { source: "Meta Engineering", url: "https://engineering.fb.com/feed/" },
+  { source: "Microsoft Research", url: "https://www.microsoft.com/en-us/research/feed/", filter: true },
+  { source: "NVIDIA", url: "https://blogs.nvidia.com/feed/", filter: true },
+  { source: "Meta Engineering", url: "https://engineering.fb.com/feed/", filter: true },
   {
     source: "EDB",
     url: "https://www.enterprisedb.com/blog/rss.xml",
